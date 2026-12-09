@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbine · Facturación y cobros (prototipo)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { brand: { 50:'#eff6ff', 100:'#dbeafe', 600:'#2563eb', 700:'#1d4ed8' } } } } }</script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 bg-white p-2">Saltar al contenido</a>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toasts" class="fixed bottom-20 md:bottom-4 right-4 z-[60] space-y-2" aria-live="polite"></div>
+<script type="module" src="/js/shell.js"></script>
+<noscript>Turbine necesita JavaScript.</noscript>
+</body>
+</html>

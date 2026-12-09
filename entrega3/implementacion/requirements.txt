@@ -1,1 +1,8 @@
-pytest>=8
+# Prototipo completo de Turbine (entrega 3)
+fastapi>=0.110
+uvicorn>=0.29
+fpdf2>=2.7
+python-multipart>=0.0.9
+# pruebas
+pytest>=8.0
+httpx>=0.27

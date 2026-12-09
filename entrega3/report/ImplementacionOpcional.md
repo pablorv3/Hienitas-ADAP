@@ -4,69 +4,86 @@
 
 ## 1. Alcance
 
-Se implementa un **prototipo vertical y acotado** de las partes del diseño donde el informe de revisión de la Entrega 2 pedía precisión y donde el comportamiento es comprobable con pruebas automáticas:
+La primera versión de esta implementación fue un prototipo vertical acotado (conciliación, tarifa y estados). Se ha evolucionado a un **prototipo funcional autocontenido**: una aplicación web con API REST, base de datos SQLite, datos de demostración, tres roles y una interfaz que cubre las pantallas UI-01 a UI-23 y las vistas móviles UI-M1/UI-M2 de [`DisenoInterfaz.md`](DisenoInterfaz.md). Sigue siendo un **prototipo académico**: no es un producto desplegable.
 
 | Parte del diseño | Casos de uso / requisitos | Qué se implementa |
 |---|---|---|
-| Conciliación de cobros de pasarela (PD-05, DS-03) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Procesamiento idempotente y atómico de un evento de pago: UK `(fuente, eventoExternoId)`, transacción única cobro + versión de factura + auditoría, resultado `CONCILIADO`, `POR_CONCILIAR` o `YA_PROCESADO` |
-| Cálculo de tarifa (PD-02) | UC-08, UC-14; FR-041, FR-042; A-16 | Strategy: estándar, prorrateo de alta (regla A-16 / RB-02 validada por el cliente), excepción comercial por decoración |
-| Ciclo de vida de la factura (PD-01) | UC-12, UC-15, UC-16; A-14 | Transiciones válidas e inválidas entre estados de documento |
-| Persistencia | Modelo físico de la Entrega 2 | Subconjunto de `CLIENTE`, `FACTURA`, `COBRO`, `AUDITORIA_LOG` con las mismas restricciones (UK, `version`, auditoría de solo inserción) |
+| Acceso y roles (UI-01) | UC-01, UC-02; RB-14, NFR-15, NFR-29 | Login solo `@turbine.com`, mensaje genérico, bloqueo tras intentos fallidos, caducidad por inactividad, recuperación de contraseña con enlace temporal (en la demo se muestra en pantalla), accesos rápidos por rol |
+| Clientes (UI-03..UI-05, UI-07) | UC-06, UC-07, UC-10; RB-09, RB-12, RB-15 | Listado con filtros, etiquetas y favoritos; alta/edición con validación fiscal y borrador; baja que conserva la deuda; importación CSV con mapeo, vista previa, duplicados sin fusión automática; ámbito por cartera (titular/suplente) |
+| Suscripciones (UI-06, UI-14) | UC-08, UC-09, UC-14; A-16 / RB-02, K-02 | Una suscripción por cliente, vista previa en vivo del prorrateo (`890 × 10 / 31 = 287,10 €`), excepción comercial con aprobación, pausa/reanudación, revisión anual de tarifa, barrido mensual idempotente |
+| Facturas (UI-08, UI-09) | UC-11..UC-13, UC-15, UC-18, UC-19; A-14 | Borradores con líneas e IVA decimal exacto, vista previa con bloqueos fiscales, emisión con serie y correlativo sin huecos, bloqueo de edición tras emitir, rectificativa por aprobación, incobrable, envío por correo/WhatsApp simulados, reenvío tras corregir contacto, pausa de recordatorios, PDF real (borrador con marca de agua; definitivo numerado) |
+| Aprobaciones (UI-10) | UC-16; RB-05 | Bandeja con motivo, sin autoaprobación, rechazo con motivo obligatorio |
+| Cobros (UI-11) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Conciliación idempotente y atómica (UK `(fuente, eventoExternoId)`), detección de discrepancias (faltante, sobrante, sin asociar), resolución manual, reversión auditada, webhook simulado y «Simular evento externo» (exacto, parcial, duplicado, sin factura, rebote) |
+| Notificaciones e incidencias (UI-12, UI-13) | UC-20..UC-22 | Notificaciones con acción pendiente, campana, barrido de recordatorios a 3 y 5 días; incidencias con comentarios (restringidos, menciones `@`) y adjuntos (lista de extensiones, 5 MB) |
+| Administración (UI-15..UI-22) | UC-02..UC-05, UC-25..UC-28 | Asignaciones masivas y activación de suplentes (Command por lote), informes y CSV, dashboard con explicación de cada cifra, cierre y reapertura de periodos con comprobaciones, visor de auditoría con antes/después, plantillas versionadas con variables, usuarios y roles, parámetros y tarifas |
+| Sistema (UI-23) | UC-29, UC-30 | Comprobaciones de coherencia, estado de integraciones simuladas, ejecución manual de barridos, API de consulta de deuda con clave y registro de llamadas |
+| Persistencia | ER de la Entrega 2 (con K-02) | Esquema completo en SQLite: claves foráneas, UK, índices únicos de numeración y de factura por suscripción y periodo, `version` (AD-10), triggers de auditoría de solo inserción (AD-09), borrado lógico |
 
-**Exclusiones.** No hay interfaz gráfica, API HTTP, autenticación ni Proxy (PD-10), no hay Command (PD-09), PDF, envío de correo, planificador ni workers; los resultados de rendimiento no se miden. No se implementa el cierre de periodo (RB-08) en la conciliación. Stripe no se simula con un adaptador: el servicio recibe directamente un `EventoPago` ya traducido.
+### Patrones de diseño implementados
+
+| Patrón | Dónde | Cómo |
+|---|---|---|
+| PD-01 State | `turbine/estados.py` | Transiciones de la factura; las inválidas lanzan `TransicionInvalida` |
+| PD-02 Strategy | `turbine/tarifas.py` | Estándar, prorrateo de alta (A-16), excepción comercial |
+| PD-03 Factory Method | `turbine/patrones.py` | Facturas recurrente, puntual y rectificativa |
+| PD-04 Observer | `turbine/patrones.py` | `EventBus`: la auditoría se escribe en la misma transacción; las notificaciones se derivan del evento |
+| PD-05 Adapter | `turbine/patrones.py` | `PasarelaAdapter` traduce un evento tipo Stripe a `EventoPago`/`EventoRebote` |
+| PD-06 Adapter | `turbine/patrones.py` | Canales de correo y WhatsApp simulados tras una interfaz común |
+| PD-07 Decorator | `turbine/patrones.py` | PDF: marca de agua BORRADOR, numeración definitiva, cabecera de auditoría |
+| PD-08 Facade | `turbine/servicio.py` | `FacturacionFacade` única entrada a los servicios |
+| PD-09 Command | `turbine/patrones.py` | Reasignar cliente y activar suplente, ejecutados en lote, cada uno en su transacción |
+| PD-10 Protection Proxy | `turbine/proxy.py` | Todo acceso pasa por una tabla de reglas con denegación por defecto: rol, cartera y periodo cerrado; las denegaciones se auditan |
 
 ## 2. Código e instrucciones de ejecución
 
-Código en [`implementacion/`](../implementacion/) (misma estructura que el repositorio https://github.com/pablorv3/Hienitas-ADAP).
-
-```
-implementacion/
-  turbine/db.py            esquema SQLite (subconjunto del ER de la Entrega 2)
-  turbine/tarifas.py       Strategy de cálculo de tarifa
-  turbine/estados.py       State de la factura
-  turbine/conciliacion.py  servicio de conciliación idempotente y atómico
-  tests/                   19 pruebas
-  demo.py                  demostración
-  requirements.txt         solo pytest
-```
-
-Requisitos: Python 3.11 o superior (probado con 3.13). Dependencias: ninguna salvo `pytest` para las pruebas; no hay secretos ni configuración.
+Código en [`implementacion/`](../implementacion/). Las instrucciones completas, los usuarios de demostración y los recorridos sugeridos están en [`implementacion/README.md`](../implementacion/README.md).
 
 ```
 cd implementacion
-pip install -r requirements.txt      # solo para las pruebas
-python3 demo.py                      # demostración
-python3 -m pytest -v                 # 19 pruebas
+pip install -r requirements.txt      # fastapi, uvicorn, fpdf2, python-multipart, pytest, httpx
+python -m turbine                    # http://127.0.0.1:8000
+python -m pytest -q                  # 70 pruebas
 ```
+
+Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz carga Tailwind desde su CDN, por lo que el navegador necesita conexión. Usuarios demo (contraseña `Turbine2026!`): `ana.operativa@`, `marta.admin@` y `sergio.super@` `turbine.com`.
 
 ## 3. Uso de herramientas de IA
 
 - **Herramienta:** Claude (Anthropic), con acceso a las Entregas 1 y 2, al informe de revisión y a un entorno de ejecución.
-- **Tareas delegadas en la IA:** redacción del código y de las pruebas, y de este documento, a partir del diseño existente (ER, clases, DS-03, requisitos).
-- **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones; la IA no ha añadido funcionalidad nueva al diseño.
-- **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor de pruebas; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; usuario de auditoría «SISTEMA-PASARELA».
+- **Tareas delegadas en la IA:** redacción del código, de la interfaz, de los datos de demostración, de las pruebas y de este documento, a partir del diseño existente (ER, clases, secuencias, requisitos, DisenoInterfaz).
+- **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones PD-01..PD-10, catálogo de pantallas; la IA no ha añadido funcionalidad nueva al diseño.
+- **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; rectificativa como copia en negativo del total emitida al aprobarse; solo ADMIN y SUPERADMIN resuelven aprobaciones; los administradores cierran periodos y solo el superadministrador los reabre; el barrido mensual emite y envía si los datos fiscales están completos y, si no, deja el borrador y notifica; sesiones en memoria; usuario de auditoría «SISTEMA-PASARELA».
+- **Datos de demostración:** inventados para el prototipo (NIF, nombres, importes); no proceden del cliente ni del equipo.
 - **Revisión humana:** ⚠ CONFIRMAR por el equipo quién ha revisado el código, la fecha y el resultado de esa revisión. Hasta que conste, este informe no declara que haya habido revisión humana.
 
 ## 4. Coherencia y validación
 
-Salida de las pruebas guardada en [`implementacion/salida_pruebas.txt`](../implementacion/salida_pruebas.txt) (19 aprobadas) y de la demostración en `implementacion/salida_demo.txt`.
+Salida de las pruebas guardada en [`implementacion/salida_pruebas.txt`](../implementacion/salida_pruebas.txt) (70 aprobadas) y de la demostración de consola en `implementacion/salida_demo.txt`. Además se recorrieron las pantallas de los tres roles y un flujo completo (alta de cliente → suscripción → factura → emisión) con un navegador automático (Chromium) sin errores de JavaScript; esa comprobación **no** forma parte de las pruebas versionadas.
 
 | Caso de uso | Evidencia de ejecución o prueba | Resultado | Limitaciones |
 |---|---|---|---|
-| UC-17 Conciliar cobros | `test_concilia_y_deja_auditoria`, `test_pago_parcial_y_resto` | Cobro conciliado; saldo derivado y estado de cobro correctos; una auditoría por cobro | Solo un evento de un cobro por llamada |
-| UC-17 (FR-067.1) evento duplicado | `test_evento_duplicado_responde_procesado_sin_duplicar`, `test_uk_en_bd_protege_aunque_falle_la_comprobacion_previa` | Segunda entrega → `YA_PROCESADO`; un único cobro y saldo sin doble descuento; la UK protege aunque la comprobación previa no vea el cobro | — |
-| UC-17 fallo de escritura | `test_fallo_en_escritura_revierte_todo_y_reintento_funciona` | Con fallo simulado entre cobro y auditoría no queda cobro, ni auditoría, ni cambio de versión; el reintento concilia | El fallo se simula por inyección, no por caída real del disco |
-| UC-17 concurrencia | `test_entregas_simultaneas_del_mismo_evento` (6 hilos, 6 conexiones) | 1 `CONCILIADO` y 5 `YA_PROCESADO`; un solo cobro | Probado solo con SQLite; el control de versión de la factura (AD-10) se incrementa pero no se prueba un editor concurrente |
-| UC-17 (FR-068) importe distinto | `test_importe_superior_al_saldo_queda_por_conciliar`, `test_factura_desconocida_o_no_emitida_por_conciliar` | Quedan `POR_CONCILIAR`, sin cambiar saldo ni versión | Regla de importe inferior/superior simplificada; la resolución manual (UI-11) no está implementada |
-| AD-09 auditoría | `test_auditoria_es_append_only` | UPDATE y DELETE en `AUDITORIA_LOG` rechazados por triggers | No se prueba la cadena de custodia ni los permisos de BD |
-| UC-08, UC-14 / A-16 | `test_prorrateo_a16_caso_del_enunciado` y otras 4 en `test_tarifas.py` | 890 × 10 / 31 = 287,10 €; descuento del 10 % → 258,39 € | Regla A-16 / RB-02 validada oficialmente por el cliente (días naturales exactos, redondeo `HALF_UP` a 2 decimales); sin limitaciones adicionales de la regla |
-| UC-12, UC-16 estados | `test_estados.py` (5 pruebas) | Transiciones válidas aceptadas; las inválidas lanzan `TransicionInvalida` | Solo seis estados de documento; el estado de cobro se deriva en `conciliacion.py` |
+| UC-01 acceso | `test_api.py`: login, mensaje genérico, bloqueo, sesión caducada | Dominio y credenciales sin revelar qué falla; bloqueo tras intentos; 401 con aviso de caducidad | Sesiones en memoria; no se prueba la recuperación de contraseña de extremo a extremo |
+| UC-02/UC-03, RB-12 roles y cartera | `test_api.py` (roles, ámbito), `test_proxy.py` | Operativo sin acceso a administración; ámbito por titular/suplente; todo método público de la Facade tiene regla o está en la lista de internos | La lista de internos se mantiene a mano |
+| PD-10 Proxy | `test_proxy.py` (8 pruebas) | Denegación por defecto, solo superadmin reabre, periodo cerrado → 423, denegación auditada | — |
+| UC-06/UC-07/UC-10 clientes | `test_api.py`: alta, duplicado 409, baja con deuda, CSV | NIF validado; duplicado nunca se fusiona; la importación no guarda nada hasta confirmar | La confirmación de importación no tiene prueba propia |
+| UC-08 / A-16 (K-02) | `test_suscripcion_preview_a16_validada`, `test_una_suscripcion_por_cliente_k02`, `test_descuento_sobre_umbral_requiere_aprobacion`, 5 en `test_tarifas.py` | 890 × 10 / 31 = 287,10 €; una suscripción por cliente; descuento sobre el umbral → aprobación | Regla A-16 / RB-02 validada oficialmente por el cliente (días naturales exactos, `HALF_UP` a 2 decimales) |
+| UC-11..UC-13 facturas | `test_facturacion.py`: numeración, doble emisión, edición tras emitir, concurrencia, IVA decimal, datos fiscales | Correlativo sin huecos; doble emisión → 409 sin consumir número; versión obsoleta → 409 | La concurrencia de versión se prueba de forma secuencial, no con hilos |
+| UC-15/UC-16 rectificativa y aprobaciones | `test_facturacion.py` (3 pruebas) | Aprobación por administrador; sin autoaprobación; rechazo con motivo | — |
+| UC-27 / RB-08 cierre | `test_facturacion.py` (2 pruebas) | Borrador en periodo cerrado → 423; no se cierra con pendientes; reabrir solo superadmin; queda auditado | Solo trimestres; el cierre mensual no está implementado |
+| UC-17 conciliación | `test_conciliacion.py` (9), `test_facturacion.py` (webhook, parcial/sobrante, resolver y revertir, rebote) | Idempotencia por evento, atomicidad, discrepancias, reversión auditada, secreto del webhook | Probado solo con SQLite |
+| UC-14/UC-21 barridos | `test_barrido_mensual_es_idempotente`, `test_recordatorios_a_3_y_5_dias` | Segunda ejecución no emite nada | Sin planificador: se lanzan a mano |
+| PDF (PD-07) | `test_pdf_borrador_y_definitivo`, `test_decorators_pdf_…` | `%PDF`; marca BORRADOR solo en borrador; numeración solo en definitivo | No se compara el aspecto visual del PDF |
+| UC-20 adjuntos / comentarios | `test_api.py` | `.exe` rechazado; `.txt` subido y descargado; comentarios restringidos | — |
+| UC-30 API de deuda | `test_api_externa_deuda_requiere_clave` | 401 sin clave; 200 con clave; 404 para NIF desconocido | — |
+| AD-09 auditoría | `test_auditoria_es_append_only_ad09` | UPDATE y DELETE rechazados por triggers | No se prueban permisos de BD |
+| UC-12, UC-16 estados | `test_estados.py` (5) | Transiciones válidas e inválidas | — |
 
 ## 5. Desviaciones del diseño y limitaciones
 
-- **Subconjunto del ER:** solo cuatro tablas, sin `SERIE`, `LINEA_FACTURA`, `USUARIO` ni claves foráneas de usuario; `AUDITORIA_LOG.usuarioId` guarda un texto, no una FK, porque no existe `USUARIO` en el prototipo. Los importes se guardan como texto (SQLite no tiene DECIMAL); en un motor relacional real serían `DECIMAL(12,2)` como en el ER.
-- **Saldo derivado:** el ER no define una columna de saldo; se calcula, por lo que el «cambio de saldo» es el propio cobro conciliado. Coherente con A-14.
-- **Adapter no implementado:** el servicio recibe un `EventoPago` ya traducido; PD-05 queda sin código.
-- **Control de versión (AD-10):** `FACTURA.version` se incrementa al conciliar, pero con `BEGIN IMMEDIATE` los escritores se serializan; el conflicto de versión está previsto en el código y **no se ha probado**.
-- **No cubierto:** periodos cerrados, reintento automático por un planificador, Proxy, Command, notificaciones (Observer), PDF, envío, API, interfaz. Ningún resultado de rendimiento ni de carga se afirma.
-- **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo y revisar el aislamiento transaccional de ese motor.
+- **Integraciones simuladas:** Stripe, correo y WhatsApp no se conectan a ningún servicio real; el rebote se simula con direcciones que contienen «rebote».
+- **Importes:** SQLite no tiene `DECIMAL`; se guardan como texto y se operan con `Decimal`. En un motor relacional real serían `DECIMAL(12,2)` como en el ER.
+- **Autenticación:** PBKDF2 y sesiones en memoria (se pierden al reiniciar); sin HTTPS, sin doble factor y sin renovación de token. No es una solución de seguridad para producción.
+- **Segundo plano:** no hay planificador ni cola; los barridos y la generación de informes son síncronos y se lanzan a mano. NFR de rendimiento y disponibilidad: **no medidos**.
+- **Interfaz:** UI-03 sin vistas guardadas ni exportación desde el listado; UI-12 sin preferencias de canal; la numeración UI-xx sigue el catálogo de `DisenoInterfaz.md`. Tailwind se carga por CDN. La verificación visual se hizo con Chromium automatizado; no hay pruebas de accesibilidad automáticas ni pruebas en otros navegadores.
+- **Pendientes del cliente:** Q-02, Q-03, Q-09 y Q-11 siguen abiertas; el prototipo usa valores configurables por defecto (por ejemplo, intentos de acceso y plazos) y los marca como parámetros.
+- **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo, sustituir las simulaciones por las integraciones reales y revisar seguridad, copias de seguridad y observabilidad.

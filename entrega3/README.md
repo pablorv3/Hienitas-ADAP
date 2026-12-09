@@ -13,7 +13,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 - `prototipos/`: bocetos exportados (PNG y SVG), su generador (`bocetos_lib.py`, `pantallas_*.py`, `generar_bocetos.py`) y [`README`](prototipos/README.md) con el índice.
 - `entrega2_updated/`: modelo ER, diagrama de clases y arquitectura actualizados y [`cambios_entrega2.md`](entrega2_updated/cambios_entrega2.md).
 - `informe-final/`: PDF consolidado de los documentos de la entrega.
-- `implementacion/`: implementación opcional con IA (conciliación idempotente y atómica, estrategia de tarifa con la regla A-16 validada por el cliente, estados de factura) y 19 pruebas. Véase [`ImplementacionOpcional.md`](report/ImplementacionOpcional.md).
+- `implementacion/`: prototipo funcional con IA (API FastAPI, interfaz web por roles UI-01..UI-23, SQLite con datos de demostración, patrones PD-01..PD-10, PDF de factura) y 70 pruebas. Instrucciones de arranque en [`implementacion/README.md`](implementacion/README.md) y alcance en [`ImplementacionOpcional.md`](report/ImplementacionOpcional.md).
 
 ## Documentos
 
