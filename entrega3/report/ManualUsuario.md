@@ -6,7 +6,7 @@
 
 Turbine permite al personal interno de la empresa gestionar sus clientes y suscripciones, preparar, emitir y enviar facturas, seguir los cobros y los impagos, resolver incidencias y aprobar excepciones, y obtener informes y cifras financieras que se pueden explicar hasta el detalle. Se dirige a tres perfiles: **usuario operativo**, **administrador** y **superadministrador**. No es una pasarela de pago ni un portal para los clientes de Turbine.
 
-> **Importante:** esta aplicación todavía no existe como programa ejecutable. Este manual describe el **diseño** de la interfaz y sus bocetos (`prototipos/`): los textos, botones y mensajes son los previstos en el diseño y podrán ajustarse al implementarlo. Las operaciones que dependen de valores aún sin decidir con el cliente (tiempo de inactividad de la sesión, número de intentos fallidos, regla de prorrateo) se indican como tales.
+> **Importante:** esta aplicación todavía no existe como programa ejecutable. Este manual describe el **diseño** de la interfaz y sus bocetos (`prototipos/`): los textos, botones y mensajes son los previstos en el diseño y podrán ajustarse al implementarlo. Las operaciones que dependen de valores aún sin decidir con el cliente (tiempo de inactividad de la sesión, número de intentos fallidos) se indican como tales. La regla de prorrateo del alta (A-16 / RB-02) está validada oficialmente por el cliente.
 
 ## 2. Primer acceso
 
@@ -191,7 +191,7 @@ Las operaciones se agrupan por perfil. Un administrador puede hacer también tod
 1. Desde la ficha, abre **Suscripción**.
 2. Revisa el **rango y la tarifa sugeridos** (puedes cambiarlos) y elige la **fecha de inicio**.
 3. Marca expresamente las **excepciones comerciales**, si las hay.
-4. Comprueba la **previsualización del cálculo**: por ejemplo, 890 € con alta con 10 días restantes en un mes de 31 días se muestra como 287,10 € (regla de prorrateo propuesta, aún pendiente de validar con el cliente).
+4. Comprueba la **previsualización del cálculo**: por ejemplo, 890 € con alta con 10 días restantes en un mes de 31 días se muestra como 287,10 € (prorrateo diario por días naturales exactos del mes de alta, con redondeo a 2 decimales; regla validada oficialmente por el cliente). A partir del día 1 del mes siguiente se factura la mensualidad completa.
 5. Pulsa **Confirmar alta**. Con **Pausar suscripción** detienes las mensualidades sin dar de baja al cliente.
 
 ![UI-06-suscripcion](../prototipos/UI-06-suscripcion.png)

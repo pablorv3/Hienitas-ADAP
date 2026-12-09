@@ -63,7 +63,7 @@ Respuesta al informe de revisión de la Entrega 2. Cada medida se clasifica: **D
 
 **Diagramas.** DS-03 (Entrega 2) no se ha redibujado; el complemento para evento duplicado y fallo de escritura se detalla en `sources/pd-05-conciliacion-secuencia.puml`. DS-01 y DS-08 siguen sin reflejar el proxy (véase §5).
 
-**Prorrateo A-16.** Sigue siendo una _propuesta pendiente de validar con el cliente_. Su impacto, si cambia, está acotado a `CalculoProrrateoAltaStrategy` y sus pruebas (tabla en `PatronesDiseno.md`, PD-02); UI-06 lo indica en pantalla.
+**Prorrateo A-16 / RB-02.** Regla **validada oficialmente por el cliente**: prorrateo diario proporcional a los días naturales exactos del mes de alta (`precioBase × días restantes incluido el de alta / días naturales del mes`), redondeo `HALF_UP` a 2 decimales (890,00 € × 10 / 31 = 287,10 €); desde el día 1 del mes siguiente, mensualidad completa; el no cobro del prorrateo o los descuentos solo mediante excepción comercial explícita (`CalculoExcepcionComercialStrategy`). La implementa `CalculoProrrateoAltaStrategy` (PD-02) y UI-06 la muestra antes de confirmar.
 
 ## 5. Pendientes y limitaciones
 
@@ -71,4 +71,4 @@ Respuesta al informe de revisión de la Entrega 2. Cada medida se clasifica: **D
 - **Documentación de la Entrega 2 no reescrita:** `documentacion/modelo_datos.md` (diccionario de datos y políticas `ON DELETE`), `diagrama_clases.md` y `arquitectura.md` siguen siendo los de la Entrega 2; este archivo y los `.puml` actualizados son la referencia vigente de los cambios.
 - **Diagramas de secuencia DS-01 a DS-08:** no se han redibujado. Los cambios (paso por el proxy, ejecución por lote) se muestran en las secuencias nuevas `pd-09-command-secuencia` y `pd-10-proxy-secuencia`.
 - **Matriz de trazabilidad** de `arquitectura.md`: no se ha ampliado con U-01 a U-09.
-- **A-16** (regla de prorrateo) sigue sin validar con el cliente, y Q-02, Q-03, Q-09 y Q-11 de la Entrega 1 siguen abiertas.
+- Q-02, Q-03, Q-09 y Q-11 de la Entrega 1 siguen abiertas. La regla de prorrateo A-16 / RB-02 ya no es un pendiente: está validada oficialmente por el cliente.

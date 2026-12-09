@@ -72,7 +72,8 @@ Tareas del Sprint 7 correspondientes al trabajo entregado. La columna «Responsa
 | Sprint 7 | El modelo de la Entrega 2 no cubría datos que la interfaz necesita (presupuestos, catálogo, delegación del suplente, revisión de tarifas, periodos de cierre, pausa por factura, exportaciones, preferencias de notificación) | Pantallas sin respaldo en el diseño; incoherencia entre entregas | Se ampliaron ER, clases y arquitectura (U-01 a U-09) y se documentó cada cambio | Resuelto (pendiente validar los `.puml` en PlantUML) |
 | Sprint 7 | Incoherencia previa: suplente opcional en el modelo pese a A-04 y RB-12 | Interfaz y modelo en desacuerdo | Corrección K-01 | Resuelto |
 | Sprint 7 | Algunos identificadores de requisitos y casos de uso estaban mal asociados en los primeros borradores de las pantallas de administración | Trazabilidad errónea | Revisión cruzada contra los documentos fuente y corrección | Resuelto |
-| Sprint 7 | A-16 (regla de prorrateo) sigue sin validar con el cliente; Q-02, Q-03, Q-09 y Q-11 abiertas | Cálculo y valores por defecto de sesión pueden cambiar | La estrategia de cálculo está aislada (PD-02) y los valores de sesión son configurables; se preguntará en la próxima revisión con el cliente | Abierto |
+| Sprint 7 | Riesgo A-16 (regla de prorrateo) | El cálculo de la cuota inicial podía cambiar | El cliente ha validado oficialmente la regla (A-16 / RB-02); la estrategia de cálculo está aislada (PD-02) | **Resuelto** |
+| Sprint 7 | Q-02, Q-03, Q-09 y Q-11 abiertas | Los valores por defecto de sesión pueden cambiar | Los valores de sesión son configurables; se preguntará en la próxima revisión con el cliente | Abierto |
 | ⚠ CONFIRMAR | ⚠ Otros problemas reales del equipo (reparto de tareas, conflictos en `main`, tiempos…) | ⚠ | ⚠ | ⚠ |
 
 ## 6. Revisión y retrospectiva
@@ -81,4 +82,4 @@ Tareas del Sprint 7 correspondientes al trabajo entregado. La columna «Responsa
 - **Problemas encontrados:** véase el apartado 5.
 - **Qué ha funcionado bien:** ⚠ CONFIRMAR (por ejemplo, la revisión cruzada de identificadores y el contraste de los bocetos con el modelo).
 - **Qué debería mejorarse:** ⚠ CONFIRMAR. Observación del propio trabajo: los diagramas en PlantUML deberían compilarse y revisarse antes de cerrar, y las pruebas con usuarios reales no se han hecho.
-- **Acciones de mejora y trabajo pendiente:** compilar y exportar los `.puml` con PlantUML; reescribir `documentacion/*.md` de la Entrega 2 con los cambios; redibujar DS-01 y DS-08 con el proxy; validar A-16 y Q-02, Q-03, Q-09 y Q-11 con el cliente; plan de implementación para la siguiente fase.
+- **Acciones de mejora y trabajo pendiente:** compilar y exportar los `.puml` con PlantUML; reescribir `documentacion/*.md` de la Entrega 2 con los cambios; redibujar DS-01 y DS-08 con el proxy; validar Q-02, Q-03, Q-09 y Q-11 con el cliente; plan de implementación para la siguiente fase.

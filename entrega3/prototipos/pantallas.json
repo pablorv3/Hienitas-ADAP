@@ -463,8 +463,8 @@
     4,
     "Previsualización del cálculo",
     "Días, regla de prorrateo, importe, impuesto, total y primera mensualidad completa",
-    "Se recalcula al cambiar fecha o excepciones; usa la misma estrategia que la factura real. La regla de prorrateo (A-16) es una propuesta pendiente de validar con el cliente.",
-    "Se ve antes de confirmar (FR-042); regla única documentada (A-16, pendiente de validar)."
+    "Se recalcula al cambiar fecha o excepciones; usa la misma estrategia que la factura real. La regla de prorrateo (A-16 / RB-02) está validada oficialmente por el cliente: días naturales exactos del mes de alta, redondeo HALF_UP a 2 decimales (890,00 € × 10 / 31 = 287,10 €).",
+    "Se ve antes de confirmar (FR-042); regla única documentada (A-16, validada por el cliente)."
    ],
    [
     5,

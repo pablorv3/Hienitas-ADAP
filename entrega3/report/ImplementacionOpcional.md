@@ -9,7 +9,7 @@ Se implementa un **prototipo vertical y acotado** de las partes del diseño dond
 | Parte del diseño | Casos de uso / requisitos | Qué se implementa |
 |---|---|---|
 | Conciliación de cobros de pasarela (PD-05, DS-03) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Procesamiento idempotente y atómico de un evento de pago: UK `(fuente, eventoExternoId)`, transacción única cobro + versión de factura + auditoría, resultado `CONCILIADO`, `POR_CONCILIAR` o `YA_PROCESADO` |
-| Cálculo de tarifa (PD-02) | UC-08, UC-14; FR-041, FR-042; A-16 | Strategy: estándar, prorrateo de alta (propuesta A-16), excepción comercial por decoración |
+| Cálculo de tarifa (PD-02) | UC-08, UC-14; FR-041, FR-042; A-16 | Strategy: estándar, prorrateo de alta (regla A-16 / RB-02 validada por el cliente), excepción comercial por decoración |
 | Ciclo de vida de la factura (PD-01) | UC-12, UC-15, UC-16; A-14 | Transiciones válidas e inválidas entre estados de documento |
 | Persistencia | Modelo físico de la Entrega 2 | Subconjunto de `CLIENTE`, `FACTURA`, `COBRO`, `AUDITORIA_LOG` con las mismas restricciones (UK, `version`, auditoría de solo inserción) |
 
@@ -59,7 +59,7 @@ Salida de las pruebas guardada en [`implementacion/salida_pruebas.txt`](../imple
 | UC-17 concurrencia | `test_entregas_simultaneas_del_mismo_evento` (6 hilos, 6 conexiones) | 1 `CONCILIADO` y 5 `YA_PROCESADO`; un solo cobro | Probado solo con SQLite; el control de versión de la factura (AD-10) se incrementa pero no se prueba un editor concurrente |
 | UC-17 (FR-068) importe distinto | `test_importe_superior_al_saldo_queda_por_conciliar`, `test_factura_desconocida_o_no_emitida_por_conciliar` | Quedan `POR_CONCILIAR`, sin cambiar saldo ni versión | Regla de importe inferior/superior simplificada; la resolución manual (UI-11) no está implementada |
 | AD-09 auditoría | `test_auditoria_es_append_only` | UPDATE y DELETE en `AUDITORIA_LOG` rechazados por triggers | No se prueba la cadena de custodia ni los permisos de BD |
-| UC-08, UC-14 / A-16 | `test_prorrateo_a16_caso_del_enunciado` y otras 4 en `test_tarifas.py` | 890 × 10 / 31 = 287,10 €; descuento del 10 % → 258,39 € | **A-16 es una propuesta pendiente de validar con el cliente**; el redondeo half-up es una suposición |
+| UC-08, UC-14 / A-16 | `test_prorrateo_a16_caso_del_enunciado` y otras 4 en `test_tarifas.py` | 890 × 10 / 31 = 287,10 €; descuento del 10 % → 258,39 € | Regla A-16 / RB-02 validada oficialmente por el cliente (días naturales exactos, redondeo `HALF_UP` a 2 decimales); sin limitaciones adicionales de la regla |
 | UC-12, UC-16 estados | `test_estados.py` (5 pruebas) | Transiciones válidas aceptadas; las inválidas lanzan `TransicionInvalida` | Solo seis estados de documento; el estado de cobro se deriva en `conciliacion.py` |
 
 ## 5. Desviaciones del diseño y limitaciones
