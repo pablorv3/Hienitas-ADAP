@@ -1,0 +1,12 @@
+@startuml pd01_estados
+title PD-01: transiciones permitidas del estado del documento
+hide empty description
+Borrador --> PendienteAprobacion : solicitarAprobacion
+Borrador --> Emitida : emitir sin excepciones
+Borrador --> Anulada : anular borrador
+PendienteAprobacion --> ListaEmitir : aprobar
+PendienteAprobacion --> Borrador : rechazar
+ListaEmitir --> Emitida : emitir
+Emitida --> Rectificada : rectificar
+Emitida --> Anulada : anular
+@enduml

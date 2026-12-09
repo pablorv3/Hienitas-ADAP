@@ -1,0 +1,44 @@
+@startuml pd09_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-09 Command: acciones masivas y reversibles (UI-15, UI-11)
+top to bottom direction
+interface IComandoOperacion <<Command>> {
+  + ejecutar(ctx : ContextoOperacion) : ResultadoComando
+  + puedeDeshacerse() : Boolean
+  + deshacer(u : Usuario, motivo : String) : ResultadoComando
+}
+class ReasignarClienteComando <<ConcreteCommand>> {
+  - cliente : Cliente
+  - nuevoTitular : Usuario
+  - nuevoSuplente : Usuario
+}
+class ConciliarCobroComando <<ConcreteCommand>> {
+  - cobro : Cobro
+  - factura : Factura
+}
+class ActivarSuplenteComando <<ConcreteCommand>> {
+  - cliente : Cliente
+  - motivo : String
+}
+class EjecutorDeLote <<Invoker>> {
+  + ejecutarLote(cs : List<IComandoOperacion>, u : Usuario) : ResultadoLote
+  + reintentarFallidos(l : ResultadoLote) : ResultadoLote
+}
+class ResultadoLote {
+  - correctos : Integer
+  - errores : List<ErrorComando>
+}
+class Cliente <<Receiver>> {
+}
+class Cobro <<Receiver>> {
+  + revertir(u : Usuario, motivo : String) : void
+}
+ReasignarClienteComando ..|> IComandoOperacion
+ConciliarCobroComando ..|> IComandoOperacion
+ActivarSuplenteComando ..|> IComandoOperacion
+EjecutorDeLote o-- IComandoOperacion
+EjecutorDeLote ..> ResultadoLote : devuelve
+ReasignarClienteComando ..> Cliente
+ConciliarCobroComando ..> Cobro
+@enduml

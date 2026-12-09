@@ -1,0 +1,27 @@
+@startuml pd02_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-02 Strategy: cálculo de la cuota
+top to bottom direction
+class Suscripcion {
+  - precioBase : Decimal
+  + calcularImportePeriodo(fecha : Date) : Decimal
+}
+interface IEstrategiaCalculoTarifa <<Strategy>> {
+  + calcular(s : Suscripcion, fecha : Date) : Decimal
+}
+class CalculoEstandarStrategy <<ConcreteStrategy>> {
+}
+class CalculoProrrateoAltaStrategy <<ConcreteStrategy>> {
+  + calcular(s : Suscripcion, fecha : Date) : Decimal
+}
+class CalculoExcepcionComercialStrategy <<ConcreteStrategy>> {
+}
+Suscripcion --> IEstrategiaCalculoTarifa : estrategiaTarifa
+CalculoEstandarStrategy ..|> IEstrategiaCalculoTarifa
+CalculoProrrateoAltaStrategy ..|> IEstrategiaCalculoTarifa
+CalculoExcepcionComercialStrategy ..|> IEstrategiaCalculoTarifa
+note right of CalculoProrrateoAltaStrategy
+  A-16: mensualidad x días restantes (con el de alta) / días del mes. 890 x 10 / 31 = 287,10 EUR
+end note
+@enduml

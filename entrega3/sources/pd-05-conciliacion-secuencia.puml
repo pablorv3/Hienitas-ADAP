@@ -1,0 +1,21 @@
+@startuml pd05_conc_seq
+title PD-05 / DS-03 (complemento): evento de pago duplicado y fallo al guardar (UI-11)
+autonumber
+participant "Pasarela / Adapter" as W
+participant "ServicioConciliacion" as S
+participant "Base de datos" as B
+W -> S : procesar(evento pi_0003)
+S -> B : existe (fuente, eventoExternoId)?
+alt ya existe
+S --> W : YA_PROCESADO (sin cambios)
+else no existe
+S -> B : BEGIN: INSERT COBRO, version+1 en FACTURA, INSERT AUDITORIA_LOG
+alt todo correcto
+B --> S : COMMIT
+S --> W : CONCILIADO
+else falla cualquier escritura
+B --> S : ROLLBACK (no queda cobro, saldo ni auditoria)
+S --> W : ERROR: reintentar el mismo evento
+end
+end
+@enduml

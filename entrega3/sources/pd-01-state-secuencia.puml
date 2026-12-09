@@ -1,0 +1,18 @@
+@startuml pd01_seq
+title PD-01: emitir una factura que requiere aprobación (UI-08, UI-10)
+autonumber
+participant "Usuario" as U
+participant "Factura" as F
+participant "EstadoBorrador" as E
+participant "SolicitudAprobacion" as S
+participant "EstadoListaEmitir" as L
+U -> F : emitir()
+F -> E : emitir(factura)
+E -> S : crear solicitud (descuento atípico)
+E -> F : cambiarEstado(EstadoPendienteAprobacion)
+F --> U : pendiente de aprobación
+U -> F : aprobar(admin)  [más tarde]
+F -> L : estadoActual = EstadoListaEmitir
+U -> F : emitir()
+note over F, L : asigna serie y número, genera PDF, estado Emitida
+@enduml

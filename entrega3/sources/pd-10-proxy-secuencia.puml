@@ -1,0 +1,14 @@
+@startuml pd10_seq
+title PD-10: un usuario operativo intenta emitir una factura de un cliente ajeno
+autonumber
+participant "Usuario operativo" as U
+participant "ServicioFacturacionProxy" as P
+participant "FacturacionFacade" as F
+U -> P : emitirYEnviarFactura(id)
+note over P, P : verificarPermisoYAmbito: no es titular ni suplente
+P --> U : AccesoDenegado (queda auditado)
+U -> P : emitirYEnviarFactura(id propia)
+note over P, P : permiso y ámbito OK; periodo abierto
+P -> F : emitirYEnviarFactura(id)
+F --> U : emitida
+@enduml

@@ -1,0 +1,30 @@
+@startuml pd03_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-03 Factory Method: creación de facturas
+top to bottom direction
+abstract class FacturaFactory <<Creator>> {
+  + crearFactura(c : Cliente) : Factura
+}
+class FacturaRecurrenteFactory <<ConcreteCreator>> {
+}
+class FacturaPuntualFactory <<ConcreteCreator>> {
+}
+class FacturaRectificativaFactory <<ConcreteCreator>> {
+}
+class FacturaDesdePresupuestoFactory <<ConcreteCreator>> {
+  + crearDesde(p : Presupuesto) : Factura
+}
+class Factura <<Product>> {
+  - tipo : String
+}
+class Presupuesto {
+  + lineasReutilizables() : List<LineaFactura>
+}
+FacturaRecurrenteFactory --|> FacturaFactory
+FacturaPuntualFactory --|> FacturaFactory
+FacturaRectificativaFactory --|> FacturaFactory
+FacturaDesdePresupuestoFactory --|> FacturaFactory
+FacturaFactory ..> Factura : crea
+FacturaDesdePresupuestoFactory ..> Presupuesto : lee líneas
+@enduml

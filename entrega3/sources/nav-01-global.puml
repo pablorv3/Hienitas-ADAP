@@ -1,0 +1,74 @@
+@startuml nav_global
+title Modelo de navegación global (UI-01 a UI-23)
+skinparam shadowing false
+skinparam rectangle {
+  RoundCorner 12
+}
+left to right direction
+package "Acceso" {
+  usecase "UI-01\nAcceso" as UI01 #E5E7EB
+  rectangle "Sesión caducada" as EXP #FEE2E2
+  rectangle "Acceso denegado" as DEN #FEE2E2
+}
+package "Operación" {
+  rectangle "UI-02\nTrabajo diario" as UI02
+  rectangle "UI-03\nBúsqueda y listados" as UI03
+  rectangle "UI-04\nAlta de cliente" as UI04
+  rectangle "UI-05\nFicha de cliente" as UI05
+  rectangle "UI-06\nSuscripción" as UI06
+  rectangle "UI-07\nImportar CSV" as UI07
+  rectangle "UI-08\nEditor de factura" as UI08
+  rectangle "UI-09\nDetalle de factura" as UI09
+  rectangle "UI-10\nAprobaciones" as UI10
+  rectangle "UI-11\nCobros y conciliación" as UI11
+  rectangle "UI-12\nNotificaciones" as UI12
+  rectangle "UI-13\nIncidencias" as UI13
+  rectangle "UI-14\nRevisión de tarifas" as UI14
+}
+package "Administración" {
+  rectangle "UI-15\nAsignaciones" as UI15
+  rectangle "UI-16\nInformes" as UI16
+  rectangle "UI-17\nDashboard" as UI17
+  rectangle "UI-18\nCierre de periodos" as UI18
+  rectangle "UI-19\nAuditoría" as UI19
+  rectangle "UI-20\nPlantillas" as UI20
+  rectangle "UI-23\nSalud del sistema" as UI23
+}
+package "Sistema" {
+  rectangle "UI-21\nUsuarios y roles" as UI21
+  rectangle "UI-22\nConfiguración" as UI22
+}
+UI01 --> UI02 : credenciales válidas
+EXP --> UI01 : volver a entrar
+DEN --> UI02 : volver
+UI02 --> UI03 : buscar
+UI03 --> UI05 : abrir cliente
+UI03 --> UI04 : + cliente
+UI04 --> UI05 : guardar
+UI03 --> UI07 : importar
+UI07 --> UI03 : resultado
+UI05 --> UI06 : suscripción
+UI06 --> UI05 : guardar o cancelar
+UI05 --> UI08 : nueva factura
+UI05 --> UI09 : ver factura
+UI08 --> UI09 : emitir
+UI08 --> UI10 : requiere aprobación
+UI10 --> UI09 : aprobada
+UI09 --> UI13 : rebote o incidencia
+UI09 --> UI11 : ver cobros
+UI11 --> UI09 : conciliada
+UI02 --> UI10 : aprobaciones
+UI02 --> UI11 : cobros
+UI02 --> UI13 : incidencias
+UI02 --> UI14 : revisión anual
+UI02 --> UI12 : campana
+UI12 --> UI09 : abrir elemento
+UI14 --> UI10 : solicita aprobación
+UI05 --> UI15 : reasignar
+UI21 --> UI15 : desactivar con clientes
+UI02 --> UI17 : administración
+UI17 --> UI16 : ver detalle
+UI18 --> UI19 : queda auditado
+UI22 --> UI14 : tarifas
+UI23 --> UI13 : incoherencia
+@enduml

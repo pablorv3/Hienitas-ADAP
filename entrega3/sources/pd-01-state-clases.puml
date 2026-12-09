@@ -1,0 +1,39 @@
+@startuml pd01_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-01 State: ciclo de vida del documento Factura
+top to bottom direction
+class Factura {
+  - numero : String
+  - total : Decimal
+  + emitir() : void
+  + estadoCobro() : EstadoCobro
+}
+interface IEstadoFactura <<State>> {
+  + editarLineas(f : Factura, l : LineaFactura) : void
+  + solicitarAprobacion(f : Factura, motivo : String) : void
+  + aprobar(f : Factura, aprobador : Usuario) : void
+  + emitir(f : Factura) : void
+  + anular(f : Factura, motivo : String) : void
+  + rectificar(f : Factura) : Factura
+}
+class EstadoBorrador <<ConcreteState>> {
+}
+class EstadoPendienteAprobacion <<ConcreteState>> {
+}
+class EstadoListaEmitir <<ConcreteState>> {
+}
+class EstadoEmitida <<ConcreteState>> {
+}
+class EstadoAnulada <<ConcreteState>> {
+}
+class EstadoRectificada <<ConcreteState>> {
+}
+Factura --> IEstadoFactura : estadoActual
+EstadoBorrador ..|> IEstadoFactura
+EstadoPendienteAprobacion ..|> IEstadoFactura
+EstadoListaEmitir ..|> IEstadoFactura
+EstadoEmitida ..|> IEstadoFactura
+EstadoAnulada ..|> IEstadoFactura
+EstadoRectificada ..|> IEstadoFactura
+@enduml

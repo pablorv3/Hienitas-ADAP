@@ -1,0 +1,30 @@
+@startuml pd08_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-08 Facade: punto único de entrada de los procesos de facturación
+left to right direction
+class FacturacionFacade <<Facade>> {
+  + generarFacturacionMensual(fecha : Date) : ResumenEjecucion
+  + emitirYEnviarFactura(id : UUID) : void
+  + conciliarCobrosConfirmados(desde : Timestamp) : ResumenEjecucion
+  + exportarFacturaPDF(id : UUID, borrador : Boolean) : byte[]
+  + consultarEstadoDeudaCliente(nif : String) : ResumenDeuda
+}
+abstract class FacturaFactory {
+}
+interface IEstadoFactura {
+}
+interface IConsultarCobroExterno {
+}
+interface ICanalMensajeria {
+}
+interface IDocumentoPDF {
+}
+class GestorEventosDominio {
+}
+FacturacionFacade ..> FacturaFactory
+FacturacionFacade ..> IConsultarCobroExterno
+FacturacionFacade ..> ICanalMensajeria
+FacturacionFacade ..> IDocumentoPDF
+FacturacionFacade --> GestorEventosDominio
+@enduml

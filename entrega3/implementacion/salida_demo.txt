@@ -1,0 +1,4 @@
+Factura prorrateada (A-16): base 287.10 + IVA 60.29 = 347.39
+Entrega 1 del evento evt_001 -> CONCILIADO | saldo: 0.00
+Entrega 2 del evento evt_001 -> YA_PROCESADO | saldo: 0.00
+Cobros: 1 | auditorías: 1

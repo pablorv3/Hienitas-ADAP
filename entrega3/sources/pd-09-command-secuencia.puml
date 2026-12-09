@@ -1,0 +1,20 @@
+@startuml pd09_seq
+title PD-09: reasignar 20 clientes con dos errores (UI-15)
+autonumber
+participant "UI-15" as UI
+participant "EjecutorDeLote" as X
+participant "ReasignarClienteComando" as R
+participant "GestorEventosDominio" as G
+UI -> X : ejecutarLote(20 comandos, admin)
+alt para cada comando
+X -> R : ejecutar(ctx)
+alt válido
+R --> X : correcto
+else suplente igual al titular o asignación en curso
+R --> X : error (motivo)
+end
+end
+X -> G : publicarEvento('lote.reasignacion', 18 ok, 2 errores)
+X --> UI : ResultadoLote (18 correctas, 2 con error)
+UI -> X : reintentarFallidos(lote)
+@enduml

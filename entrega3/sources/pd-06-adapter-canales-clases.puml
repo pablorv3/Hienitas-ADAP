@@ -1,0 +1,25 @@
+@startuml pd06_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-06 Adapter: canales de mensajería
+top to bottom direction
+class FacturacionFacade <<Client>> {
+  - registrarEnvio(f : Factura, c : Contacto, estado : String) : Envio
+}
+interface ICanalMensajeria <<Target>> {
+  + enviar(dest : String, asunto : String, cuerpo : String, adjunto : byte[]) : Boolean
+}
+class EmailSimuladoAdapter <<Adapter>> {
+}
+class WhatsAppSimuladoAdapter <<Adapter>> {
+}
+class Envio {
+  - canal : String
+  - estado : String
+  + esReintento() : Boolean
+}
+FacturacionFacade --> ICanalMensajeria
+EmailSimuladoAdapter ..|> ICanalMensajeria
+WhatsAppSimuladoAdapter ..|> ICanalMensajeria
+FacturacionFacade ..> Envio : registra
+@enduml

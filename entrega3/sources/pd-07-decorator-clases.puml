@@ -1,0 +1,29 @@
+@startuml pd07_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-07 Decorator: composición del PDF de factura e informe
+top to bottom direction
+interface IDocumentoPDF <<Component>> {
+  + generarBytes() : byte[]
+}
+class FacturaPDFBase <<ConcreteComponent>> {
+  - factura : Factura
+  + generarBytes() : byte[]
+}
+abstract class DocumentoPDFDecorator <<Decorator>> {
+  # envuelto : IDocumentoPDF
+  + generarBytes() : byte[]
+}
+class MarcaAguaBorradorDecorator <<ConcreteDecorator>> {
+  + generarBytes() : byte[]
+}
+class CabeceraAuditoriaDecorator <<ConcreteDecorator>> {
+  - filtros : String
+  + generarBytes() : byte[]
+}
+FacturaPDFBase ..|> IDocumentoPDF
+DocumentoPDFDecorator ..|> IDocumentoPDF
+DocumentoPDFDecorator o-- IDocumentoPDF : envuelve
+MarcaAguaBorradorDecorator --|> DocumentoPDFDecorator
+CabeceraAuditoriaDecorator --|> DocumentoPDFDecorator
+@enduml

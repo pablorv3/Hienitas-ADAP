@@ -1,0 +1,31 @@
+@startuml pd05_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-05 Adapter: pasarela de pagos simulada
+top to bottom direction
+class FacturacionFacade <<Client>> {
+  + conciliarCobrosConfirmados(desde : Timestamp) : ResumenEjecucion
+}
+interface IConsultarCobroExterno <<Target>> {
+  + obtenerCobrosConfirmados(desde : Timestamp) : List<Cobro>
+  + consultarEstadoPago(ref : String) : String
+}
+class StripeSimuladoAdapter <<Adapter>> {
+  + obtenerCobrosConfirmados(desde : Timestamp) : List<Cobro>
+  + consultarEstadoPago(ref : String) : String
+}
+class PasarelaStripeSimulada <<Adaptee>> {
+  + listarEventos(desde : Timestamp) : List<EventoStripe>
+}
+class Cobro {
+  - eventoExternoId : String
+  - estadoConciliacion : String
+}
+FacturacionFacade --> IConsultarCobroExterno
+StripeSimuladoAdapter ..|> IConsultarCobroExterno
+StripeSimuladoAdapter --> PasarelaStripeSimulada : adapta
+StripeSimuladoAdapter ..> Cobro : traduce a
+note right of StripeSimuladoAdapter
+  Ignora eventos repetidos por eventoExternoId (FR-067.1)
+end note
+@enduml

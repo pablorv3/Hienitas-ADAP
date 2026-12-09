@@ -1,0 +1,13 @@
+@startuml pd04_seq
+title PD-04: un pago conciliado notifica y se audita (UI-11, UI-12, UI-19)
+autonumber
+participant "ConciliarCobroComando" as C
+participant "GestorEventosDominio" as G
+participant "NotificacionObserver" as N
+participant "AuditoriaObserver" as A
+C -> G : publicarEvento('cobro.conciliado', payload)
+G -> N : actualizar(...)
+note over N, N : crea Notificacion informativa para el titular
+G -> A : actualizar(...)
+note over A, A : añade AuditoriaLog (antes / después), solo inserción
+@enduml

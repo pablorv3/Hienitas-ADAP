@@ -1,0 +1,43 @@
+@startuml nav_facturacion
+title Flujo de navegación: emisión de una factura puntual (UC-11, UC-12, UC-13, UC-16)
+skinparam shadowing false
+skinparam rectangle {
+  RoundCorner 12
+}
+top to bottom direction
+rectangle "UI-05\nFicha del cliente" as A
+rectangle "UI-08\nEditor de factura" as B
+rectangle "Vista previa\n(BORRADOR)" as V
+rectangle "¿Datos fiscales\ncompletos?" as D1 #FEF3C7
+rectangle "UI-04\nCompletar datos" as F
+rectangle "¿Periodo\nabierto?" as D2 #FEF3C7
+rectangle "Periodo cerrado:\nsolo procedimiento\nexcepcional" as P #FEE2E2
+rectangle "¿Requiere\naprobación?" as D3 #FEF3C7
+rectangle "UI-10\nAprobaciones" as AP
+rectangle "Rechazada:\nvuelve al borrador" as RJ #FEE2E2
+rectangle "Emitir y enviar\n(serie, número, PDF)" as E
+rectangle "UI-09\nDetalle de factura" as DT
+rectangle "¿Envío\ncorrecto?" as D4 #FEF3C7
+rectangle "UI-13\nIncidencia por rebote" as I
+usecase "Cancelar" as C #E5E7EB
+A --> B : nueva factura
+B --> V : vista previa
+V --> D1 : emitir
+D1 --> F : no
+F --> B : datos guardados
+D1 --> D2 : sí
+D2 --> P : no
+P --> B : cambiar fecha
+D2 --> D3 : sí
+D3 --> AP : sí
+AP --> E : aprobada
+AP --> RJ : rechazada
+RJ --> B
+D3 --> E : no
+E --> DT : emitida
+DT --> D4
+D4 --> I : no (rebote)
+I --> DT : contacto corregido y reintento
+B --> C : cancelar
+C --> A : borrador conservado
+@enduml

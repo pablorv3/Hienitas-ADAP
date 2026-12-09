@@ -49,3 +49,13 @@ La organización sigue las plantillas de la Entrega 2:
 ---
 
 _Repositorio mantenido y actualizado para la Entrega 2 (Noviembre 2026)._
+
+
+## 🗂️ Versiones
+
+| Versión | Dónde | Contenido |
+|---|---|---|
+| Entrega 2 (copia de seguridad) | rama `entrega2` y etiqueta `entrega2-v1` | Estado del repositorio antes de la Entrega 3, sin modificar |
+| Entrega 3 | rama `entrega3`, carpeta [`entrega3/`](entrega3/README.md) | Interfaz, patrones, manual, informe Scrum, implementación opcional y `entrega2_updated/` con los cambios sobre la Entrega 2 |
+
+En la rama `entrega3` la carpeta `entrega2/` se conserva intacta; los cambios sobre ella están en `entrega3/entrega2_updated/`. Se decidirá más adelante si se retira lo anterior.

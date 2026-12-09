@@ -1,0 +1,30 @@
+@startuml pd04_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-04 Observer: eventos de dominio, notificaciones y auditoría
+top to bottom direction
+class GestorEventosDominio <<Subject>> {
+  + suscribir(o : IObservadorEvento) : void
+  + desuscribir(o : IObservadorEvento) : void
+  + publicarEvento(tipo : String, payload : Map) : void
+}
+interface IObservadorEvento <<Observer>> {
+  + actualizar(tipo : String, payload : Map) : void
+}
+class NotificacionObserver <<ConcreteObserver>> {
+}
+class AuditoriaObserver <<ConcreteObserver>> {
+}
+class Notificacion {
+  - requiereAccion : Boolean
+}
+class AuditoriaLog {
+  - valoresAnteriores : JSON
+  - valoresNuevos : JSON
+}
+GestorEventosDominio o-- IObservadorEvento
+NotificacionObserver ..|> IObservadorEvento
+AuditoriaObserver ..|> IObservadorEvento
+NotificacionObserver ..> Notificacion : genera
+AuditoriaObserver ..> AuditoriaLog : registra
+@enduml

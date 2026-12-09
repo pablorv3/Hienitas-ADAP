@@ -1,0 +1,32 @@
+@startuml pd10_clases
+skinparam classAttributeIconSize 0
+hide empty members
+title PD-10 Protection Proxy: acceso por rol, ámbito y periodo
+top to bottom direction
+interface IServicioFacturacion <<Subject>> {
+  + emitirYEnviarFactura(id : UUID) : void
+  + conciliarPagoExterno(ref : String) : void
+  + consultarEstadoDeudaCliente(nif : String) : ResumenDeuda
+  + registrarSolicitudBajaExterna(nif : String, motivo : String) : SolicitudAprobacion
+}
+class ServicioFacturacionProxy <<Proxy>> {
+  - real : IServicioFacturacion
+  - sesion : SesionUsuario
+  - verificarPermisoYAmbito(accion : String, c : Cliente) : void
+  - verificarPeriodoAbierto(fecha : Date) : void
+}
+class FacturacionFacade <<RealSubject>> {
+}
+class SesionUsuario {
+  - clienteApi : String
+  + esApiExterna() : Boolean
+}
+class PeriodoCierre {
+  - estado : String
+}
+ServicioFacturacionProxy ..|> IServicioFacturacion
+FacturacionFacade ..|> IServicioFacturacion
+ServicioFacturacionProxy --> IServicioFacturacion : real
+ServicioFacturacionProxy --> SesionUsuario
+ServicioFacturacionProxy ..> PeriodoCierre : consulta
+@enduml
