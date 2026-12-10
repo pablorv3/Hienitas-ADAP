@@ -32,7 +32,7 @@ async function pintarLogin(aviso = '') {
   let demo = { demo: false, usuarios: [] };
   try { demo = await get('/auth/demo'); } catch { /* sin demo */ }
   const rapidos = [['OPERATIVO', '👤 Entrar como Operativo'], ['ADMIN', '🛡 Entrar como Administrador'], ['SUPERADMIN', '★ Entrar como Superadministrador']]
-    .map(([r, t]) => { const u = demo.usuarios.find((x) => x.rol === r); return u ? `<button type="button" class="btn w-full justify-center" data-rapido="${esc(u.email)}">${t} <span class="text-xs text-slate-500">(${esc(u.nombre)})</span></button>` : ''; }).join('');
+    .map(([r, t]) => { const u = demo.usuarios.find((x) => x.rol === r); return u ? `<button type="button" class="btn w-full justify-center quick" data-rapido="${esc(u.email)}">${t} <span class="text-xs text-slate-500 ml-1">${esc(u.nombre)}</span></button>` : ''; }).join('');
   app.innerHTML = `<main class="min-h-screen flex items-center justify-center p-4"><div class="card w-full max-w-md shadow-lg">
     <div class="text-center mb-4"><div class="text-3xl">⚡</div><h1 class="text-2xl font-bold">Turbine</h1><p class="text-sm text-slate-500">Facturación y cobros · uso interno</p></div>
     ${aviso ? `<div class="mb-3 p-3 rounded bg-amber-50 border border-amber-300 text-amber-900 text-sm" role="alert">⚠ ${esc(aviso)}</div>` : ''}
@@ -72,12 +72,12 @@ function pintarCarcasa() {
   app.innerHTML = `<div class="min-h-screen md:flex">
     <aside class="hidden md:flex md:flex-col w-60 bg-slate-900 text-white p-3 shrink-0 sticky top-0 h-screen overflow-auto" id="side"><div class="px-3 py-3 text-xl font-bold">⚡ Turbine</div><nav class="nav" aria-label="Principal">${menuHtml()}</nav></aside>
     <div class="flex-1 min-w-0 flex flex-col">
-      <header class="bg-white border-b px-3 py-2 flex items-center gap-3 sticky top-0 z-30">
+      <header class="bg-white border-b px-2 md:px-3 py-2 flex items-center gap-2 md:gap-3 sticky top-0 z-30">
         <button class="md:hidden btn btn-s" id="burger" aria-label="Abrir menú">☰</button>
-        <div class="relative flex-1 max-w-xl"><input id="gs" class="inp" type="search" placeholder="Buscar cliente, NIF o nº de factura  (Ctrl K)" aria-label="Buscador global" autocomplete="off"><div id="gsr" class="hidden absolute left-0 right-0 mt-1 bg-white border rounded-lg shadow-lg z-40 max-h-80 overflow-auto"></div></div>
-        <a href="#/notificaciones" class="btn relative" aria-label="Notificaciones">🔔 <span id="campana" class="badge b-err hidden">0</span></a>
+        <div class="relative flex-1 min-w-0 max-w-xl"><input id="gs" class="inp" type="search" placeholder="Buscar… (Ctrl K)" title="Cliente, NIF o nº de factura" aria-label="Buscador global" autocomplete="off"><div id="gsr" class="hidden absolute left-0 right-0 mt-1 bg-white border rounded-lg shadow-lg z-40 max-h-80 overflow-auto"></div></div>
+        <a href="#/notificaciones" class="btn btn-s md:btn relative" aria-label="Notificaciones">🔔 <span id="campana" class="badge b-err hidden">0</span></a>
         <div class="text-right text-xs leading-tight hidden sm:block"><div class="font-semibold">${esc(S.user.nombre)}</div><div class="text-slate-500">${esc(S.user.rol)}</div></div>
-        <button class="btn btn-s" id="salir">Salir</button></header>
+        <button class="btn btn-s" id="salir" aria-label="Cerrar sesión"><span class="md:hidden" aria-hidden="true">⎋</span><span class="hidden md:inline">Salir</span></button></header>
       <main id="main" class="p-4 pb-24 md:pb-6 max-w-7xl w-full mx-auto" tabindex="-1"></main></div></div>
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t grid grid-cols-5 z-30" aria-label="Móvil">${MOVIL.map(([h, i, l]) => `<a href="${h}" data-nav="${h}" class="flex flex-col items-center py-2 text-[11px]"><span class="text-lg" aria-hidden="true">${i}</span>${l}</a>`).join('')}</nav>`;
   document.getElementById('salir').addEventListener('click', async () => { try { await post('/auth/logout'); } catch { /* ya caducada */ } setSesion(null, null); location.hash = '#/login'; pintarLogin(); });
@@ -102,7 +102,23 @@ function pintarCarcasa() {
 }
 export async function refrescarCampana() {
   const c = document.getElementById('campana'); if (!c) return;
-  try { const r = await get('/notificaciones'); const n = (r.items || []).filter((x) => x.requiereAccion && !x.resuelta).length; c.textContent = n + ' por resolver'; c.classList.toggle('hidden', n === 0); } catch { /* la campana no bloquea */ }
+  try { const r = await get('/notificaciones'); const n = (r.items || []).filter((x) => x.requiereAccion && !x.resuelta).length; c.textContent = window.innerWidth < 768 ? String(n) : n + ' por resolver'; c.classList.toggle('hidden', n === 0); } catch { /* la campana no bloquea */ }
+}
+
+// Rellena data-label en cada celda a partir de la cabecera, para el diseño de tarjetas en móvil.
+function etiquetarTablas(root) {
+  root.querySelectorAll('table.t').forEach((t) => {
+    const cab = [...t.querySelectorAll('thead th')].map((h) => h.textContent.trim());
+    if (!cab.length) return;
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-label')) td.setAttribute('data-label', cab[i] || ''); }));
+  });
+}
+let obs = null;
+function observarTablas() {
+  const el = document.getElementById('main'); if (!el || obs?.el === el) return;
+  obs?.o.disconnect();
+  const o = new MutationObserver(() => etiquetarTablas(el)); o.observe(el, { childList: true, subtree: true });
+  obs = { o, el };
 }
 
 // ---------------------------------------------------------------- router
@@ -111,7 +127,7 @@ async function navegar() {
   if (!document.getElementById('main')) pintarCarcasa();
   const h = location.hash || '#/trabajo';
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', h === a.dataset.nav || (a.dataset.nav !== '#/trabajo' && h.startsWith(a.dataset.nav + '/'))));
-  const el = document.getElementById('main');
+  const el = document.getElementById('main'); observarTablas();
   const r = RUTAS.find(([re]) => re.test(h));
   if (!r) { el.innerHTML = `<div class="card">${errorBox(new ApiError(404, 'La pantalla no existe.'), false)}<a class="btn mt-3" href="#/trabajo">Volver a Trabajo diario</a></div>`; return; }
   if (!r[2].includes(rol())) { el.innerHTML = `<div class="card text-center"><div class="text-4xl">⛔</div><h1 class="text-xl font-bold mt-2">Acceso denegado</h1><p class="text-slate-600">Tu rol (${esc(rol())}) no permite ver esta pantalla.</p><a class="btn btn-p mt-3" href="#/trabajo">Volver a Trabajo diario</a></div>`; return; }

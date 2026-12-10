@@ -19,3 +19,33 @@ table.t td{padding:.5rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}t
 @keyframes s{to{transform:rotate(360deg)}}
 .wm{position:relative}.wm::after{content:"BORRADOR";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800;color:rgba(220,38,38,.12);transform:rotate(-25deg);pointer-events:none}
 @media print{aside,header,nav{display:none!important}}
+
+/* ---- Móvil / pantallas estrechas ---- */
+main .grid > *, .card { min-width: 0; }
+.btn, .badge { max-width: 100%; }
+@media (max-width: 767px) {
+  .btn { min-height: 2.5rem; }
+  .btn-s { min-height: 2.25rem; padding: .35rem .7rem; }
+  .inp { font-size: 16px; min-height: 2.5rem; } /* 16px evita el zoom automático de iOS al enfocar */
+  h1 { overflow-wrap: anywhere; }
+  .quick { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  /* tablas -> tarjetas apiladas (los td reciben data-label desde shell.js) */
+  .overflow-x-auto:not([role=tablist]) { overflow-x: visible; }
+  table.t, table.t tbody { display: block; width: 100%; }
+  table.t thead { display: none; }
+  table.t tr { display: block; border: 1px solid #e2e8f0; border-radius: .6rem; padding: .35rem .6rem; margin-bottom: .6rem; background: #fff; }
+  table.t td { display: flex; justify-content: space-between; gap: .75rem; align-items: center; border: 0; border-bottom: 1px dashed #f1f5f9; padding: .35rem 0; text-align: right; }
+  table.t td:last-child { border-bottom: 0; }
+  table.t td::before { content: attr(data-label); font-size: .7rem; text-transform: uppercase; color: #64748b; font-weight: 600; text-align: left; flex-shrink: 0; }
+  table.t td:not([data-label])::before, table.t td[data-label=""]::before { content: none; }
+  table.t td.text-right { text-align: right; }
+  table.t td input.inp { max-width: 60%; }
+  #modal-root [role=dialog] { max-height: 94vh; }
+  details table.t tr { border: 0; padding: 0; }
+}
+
+/* Las utilidades de visibilidad deben ganar a .btn/.badge (que fijan display) */
+.hidden { display: none !important; }
+@media (min-width: 768px) { .md\:hidden { display: none !important; } .md\:inline { display: inline !important; } }
+@media (min-width: 768px) { .md\:flex { display: flex !important; } .md\:block { display: block !important; } }
+@media (min-width: 640px) { .sm\:block { display: block !important; } }

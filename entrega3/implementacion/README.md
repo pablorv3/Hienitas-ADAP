@@ -4,7 +4,7 @@ Aplicación web autocontenida de facturación y cobros internos: **FastAPI + Uvi
 
 ## Arranque (3 comandos)
 
-Requisitos: Python 3.11 o superior (probado con 3.13) y conexión a internet en el navegador (la interfaz carga Tailwind desde su CDN).
+Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz no necesita internet: el CSS de Tailwind va compilado en `static/css/tailwind.css` (para regenerarlo tras cambiar clases: `sh tools/build_css.sh`, requiere Node).
 
 ```
 cd entrega3/implementacion

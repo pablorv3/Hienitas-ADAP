@@ -45,7 +45,7 @@ python -m turbine                    # http://127.0.0.1:8000
 python -m pytest -q                  # 70 pruebas
 ```
 
-Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz carga Tailwind desde su CDN, por lo que el navegador necesita conexión. Usuarios demo (contraseña `Turbine2026!`): `ana.operativa@`, `marta.admin@` y `sergio.super@` `turbine.com`.
+Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz va autocontenida (CSS de Tailwind compilado en `static/css/`), sin dependencias de CDN. Usuarios demo (contraseña `Turbine2026!`): `ana.operativa@`, `marta.admin@` y `sergio.super@` `turbine.com`.
 
 ## 3. Uso de herramientas de IA
 
@@ -84,6 +84,6 @@ Salida de las pruebas guardada en [`implementacion/salida_pruebas.txt`](../imple
 - **Importes:** SQLite no tiene `DECIMAL`; se guardan como texto y se operan con `Decimal`. En un motor relacional real serían `DECIMAL(12,2)` como en el ER.
 - **Autenticación:** PBKDF2 y sesiones en memoria (se pierden al reiniciar); sin HTTPS, sin doble factor y sin renovación de token. No es una solución de seguridad para producción.
 - **Segundo plano:** no hay planificador ni cola; los barridos y la generación de informes son síncronos y se lanzan a mano. NFR de rendimiento y disponibilidad: **no medidos**.
-- **Interfaz:** UI-03 sin vistas guardadas ni exportación desde el listado; UI-12 sin preferencias de canal; la numeración UI-xx sigue el catálogo de `DisenoInterfaz.md`. Tailwind se carga por CDN. La verificación visual se hizo con Chromium automatizado; no hay pruebas de accesibilidad automáticas ni pruebas en otros navegadores.
+- **Interfaz:** UI-03 sin vistas guardadas ni exportación desde el listado; UI-12 sin preferencias de canal; la numeración UI-xx sigue el catálogo de `DisenoInterfaz.md`. Diseño adaptable (menú inferior y tablas en tarjetas bajo 768 px) revisado en anchos de 320, 360 y 390 px. La verificación visual se hizo con Chromium automatizado; no hay pruebas de accesibilidad automáticas ni pruebas en otros navegadores.
 - **Pendientes del cliente:** Q-02, Q-03, Q-09 y Q-11 siguen abiertas; el prototipo usa valores configurables por defecto (por ejemplo, intentos de acceso y plazos) y los marca como parámetros.
 - **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo, sustituir las simulaciones por las integraciones reales y revisar seguridad, copias de seguridad y observabilidad.
