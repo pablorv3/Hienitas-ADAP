@@ -1,0 +1,1143 @@
+# Informe Scrum — Entrega 3
+
+**Equipo:** Hienitas  
+**Proyecto:** Sistema interno de facturación y cobros de Turbine  
+**Asignatura:** Análisis y Diseño de Aplicaciones (2026-27)  
+**Entrega:** Diseño de la interfaz y documentación (11/12/2026)  
+**Periodo:** 27/11/2026 - 11/12/2026  
+
+## 1. Identificación del equipo
+
+| Nombre y apellidos | Rol |
+| :--- | :--- |
+| Pablo Ruiz Valdés | Scrum Master |
+| Adrián Pérez Pacheco | Miembro del equipo |
+| Pedro Javier Ortega Fernández | Miembro del equipo |
+| Sergio Cañas Vegas | Miembro del equipo |
+| Jose Fernández Ocon | Miembro del equipo |
+| Sergio Maximiliano Rodríguez Donaire | Miembro del equipo |
+
+- **Repositorio:** https://github.com/pablorv3/Hienitas-ADAP
+- **Tablero:** https://trello.com/b/ksnZ8LEf/hienitas
+
+## 2. Reuniones realizadas
+
+Continúa la numeración de la Entrega 2 (reuniones 1 a 4, la última el 24/11/2026). Para la Entrega 3 se ha realizado un único sprint (**Sprint 7**), concentrado en la sesión presencial del 09/12/2026.
+
+| N.º | Fecha | Inicio | Duración / Fin | Participantes | Temas | Acuerdos |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 5 | 09/12/2026 | 10:45 | 1 h 45 min (hasta las 12:30) | Equipo completo (los 6 miembros: Pablo Ruiz Valdés, Adrián Pérez Pacheco, Pedro Javier Ortega Fernández, Sergio Cañas Vegas, Jose Fernández Ocon y Sergio Maximiliano Rodríguez Donaire) | **Sprint Planning del Sprint 7:** reparto de pantallas (UI-01 a UI-23 y móviles UI-M1/UI-M2), navegación, patrones, manual, actualización de Entrega 2 e implementación opcional con IA.<br>**Revisión técnica y cruzada:** contraste del modelo de Entrega 2 frente a los bocetos, selección de patrones nuevos y verificación de identificadores con requisitos y casos de uso.<br>**Sprint Review y Retrospective** del Sprint 7. | • Reparto en parejas de las 12 tareas del sprint en Trello.<br>• Actualizar ER, clases y arquitectura (`entrega2_updated/` y `cambios_entrega2.md`) añadiendo U-01 a U-09, corrección K-01 (suplente obligatorio), K-02 y los patrones nuevos Command (PD-09) y Protection Proxy (PD-10).<br>• Incorporar mejoras de la revisión de Entrega 2 (atomicidad/idempotencia en PD-05 e impacto A-16 en PD-02) y prototipo opcional con 19 pruebas.<br>• Empaquetado final del PDF para la entrega del 11/12/2026. |
+
+## 3. Estado del Product Backlog y tablero
+
+Tablero en Trello (https://trello.com/b/ksnZ8LEf/hienitas) con las listas *Product Backlog*, *Sprint Backlog*, *En progreso*, *Hecho (Entrega 3)* y *Hecho (Entrega 1 y 2)*.
+
+### Sprint 7 (09/12/2026)
+
+**Objetivo del Sprint:** diseñar la interfaz de Turbine (bocetos y navegación), documentar los patrones de diseño aplicados, redactar el manual de usuario, actualizar los artefactos de la Entrega 2 afectados y validar el prototipo opcional con pruebas automáticas.
+
+**Estado del Product Backlog al comienzo:** las 12 tareas planificadas en la lista *Sprint Backlog*.
+
+![Sprint 7 · 09/12/2026 · Sprint Planning](Sprint7-Planning.jpg)  
+*Sprint 7 · 09/12/2026 · Sprint Planning*
+
+**Estado al final:** las 12 tareas completadas en la lista *Hecho (Entrega 3)*.
+
+![Sprint 7 · 09/12/2026 · Sprint Retrospective](Sprint7-Retrospective.jpg)  
+*Sprint 7 · 09/12/2026 · Sprint Retrospective*
+
+**Sobre las revisiones cruzadas.** Las correcciones contrastadas en el sprint dejan rastro directo en los artefactos entregados: corrección K-01 en `cambios_entrega2.md`, identificadores corregidos en UI-16 a UI-23 en `DisenoInterfaz.md`, impacto de A-16 en `PatronesDiseno.md` y validación del prototipo en `ImplementacionOpcional.md`.
+
+## 4. Información de las tareas
+
+Tareas del Sprint 7 correspondientes al trabajo entregado, repartidas en parejas por artefacto entre los seis miembros del equipo.
+
+| Tarea | Responsable | Milestone | Prioridad | Etiqueta | Descripción | Estado | Artefacto entregado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Revisar la Entrega 2 y listar qué necesita la interfaz que el modelo no tiene | Adrián Pérez Pacheco, Jose Fernández Ocon | Entrega 3 | Alta | Análisis | Contrastar bocetos con ER y clases; resultado: K-01 y U-01 a U-09 | Hecho | `cambios_entrega2.md` |
+| Catálogo de pantallas y especificación (UI-01 a UI-23) | Pedro Javier Ortega Fernández, Sergio Cañas Vegas | Entrega 3 | Alta | Diseño | Elementos, validaciones y situaciones por pantalla, con trazabilidad a UC y FR | Hecho | `DisenoInterfaz.md` §3-§7 |
+| Bocetos de las pantallas operativas (UI-01 a UI-15) | Pedro Javier Ortega Fernández, Jose Fernández Ocon | Entrega 3 | Alta | Diseño | Bocetos con marcas numeradas | Hecho | `prototipos/ui-01` a `ui-15` (PNG/SVG) y `pantallas.json` |
+| Bocetos de administración y móvil (UI-16 a UI-23, UI-M1, UI-M2) | Sergio Cañas Vegas, Sergio Maximiliano Rodríguez Donaire | Entrega 3 | Alta | Diseño | Bocetos con marcas numeradas | Hecho | `prototipos/ui-16` a `ui-23`, `ui-m1`, `ui-m2` |
+| Modelo de navegación (global y flujo de emisión) | Adrián Pérez Pacheco, Pedro Javier Ortega Fernández | Entrega 3 | Alta | Diseño | Diagramas con errores, cancelaciones y acceso denegado | Hecho | `diagrams/nav-*.png`, `sources/*.puml` |
+| Patrones de diseño PD-01 a PD-10 | Adrián Pérez Pacheco, Sergio Maximiliano Rodríguez Donaire | Entrega 3 | Alta | Diseño | Fichas, diagramas de clases y secuencias | Hecho | `PatronesDiseno.md`, `sources/pd-*.puml` |
+| Actualizar ER, clases y arquitectura de la Entrega 2 | Sergio Maximiliano Rodríguez Donaire, Jose Fernández Ocon | Entrega 3 | Alta | Diseño | Entidades U-01 a U-09, K-01, Command y Proxy; `cambios_entrega2.md` | Hecho | `entrega2_updated/diagramas/*.puml`, `cambios_entrega2.md` |
+| Manual de usuario | Sergio Cañas Vegas, Jose Fernández Ocon | Entrega 3 | Media | Documentación | 26 operaciones por perfil | Hecho | `ManualUsuario.md` |
+| Revisión cruzada de coherencia (identificadores, bocetos y tablas) | Pablo Ruiz Valdés, Sergio Cañas Vegas | Entrega 3 | Alta | Calidad | Contraste con `requisitos.md` y la especificación de casos de uso | Hecho | Correcciones en §5 y `cambios_entrega2.md` (K-01, UI-16 a UI-23) |
+| Aplicar el informe de revisión de la Entrega 2 (atomicidad del cobro, justificación de patrones, A-16 visible) | Adrián Pérez Pacheco, Sergio Maximiliano Rodríguez Donaire | Entrega 3 | Alta | Calidad | Secuencia `pd-05-conciliacion-secuencia`, tablas «necesidad» e «impacto A-16», garantías y escenarios de calidad | Hecho | `PatronesDiseno.md` PD-02/PD-05, `cambios_entrega2.md` §5 |
+| Implementación opcional con IA (conciliación idempotente, prorrateo A-16, estados de factura) | Pablo Ruiz Valdés, Pedro Javier Ortega Fernández | Entrega 3 | Media | Desarrollo | 19 pruebas automáticas; documento según la plantilla | Hecho | `ImplementacionOpcional.md`, `implementacion/` |
+| Informe Scrum de la Entrega 3 y empaquetado | Pablo Ruiz Valdés | Entrega 3 | Media | Gestión | Informe, PDF y estructura de carpetas | Hecho | `InformeScrum.md`, `informe-final/entrega3.pdf` |
+
+## 5. Problemas y riesgos
+
+| Sprint | Problema o riesgo | Impacto | Solución aplicada | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| Sprint 7 | El modelo de la Entrega 2 no cubría datos que la interfaz necesita (presupuestos, catálogo, delegación del suplente, revisión de tarifas, periodos de cierre, pausa por factura, exportaciones, preferencias de notificación) | Pantallas sin respaldo en el diseño; incoherencia entre entregas | Se ampliaron ER, clases y arquitectura (U-01 a U-09) y se documentó cada cambio | Resuelto (pendiente validar los `.puml` en PlantUML) |
+| Sprint 7 | Incoherencia previa: suplente opcional en el modelo pese a A-04 y RB-12 | Interfaz y modelo en desacuerdo | Corrección K-01 | Resuelto |
+| Sprint 7 | Algunos identificadores de requisitos y casos de uso estaban mal asociados en los primeros borradores de las pantallas de administración | Trazabilidad errónea | Revisión cruzada contra los documentos fuente y corrección | Resuelto |
+| Sprint 7 | A-16 (regla de prorrateo) sigue sin validar con el cliente; Q-02, Q-03, Q-09 y Q-11 abiertas | Cálculo y valores por defecto de sesión pueden cambiar | La estrategia de cálculo está aislada (PD-02) y los valores de sesión son configurables; se preguntará en la próxima revisión con el cliente | Abierto |
+
+## 6. Revisión y retrospectiva
+
+- **Resultados conseguidos:** 23 pantallas y 2 tableros móviles especificados y dibujados; modelo de navegación con errores y cancelaciones; 10 aplicaciones de patrones (2 nuevos: Command y Protection Proxy); manual de usuario con 26 operaciones; ER, clases y arquitectura actualizados con registro de cambios; prototipo opcional validado con 19 pruebas automáticas.
+- **Problemas encontrados:** véase el apartado 5 (sin incidencias organizativas ni de coordinación adicionales en el equipo).
+- **Qué ha funcionado bien:** el trabajo en parejas por artefacto, la coordinación mediante el tablero de Trello y la revisión cruzada sistemática entre los bocetos, el modelo de datos de la Entrega 2 y los documentos de requisitos y casos de uso, lo que permitió detectar y corregir a tiempo carencias del modelo (U-01 a U-09, K-01) e identificadores erróneos.
+- **Qué debería mejorarse:** compilar y revisar visualmente todos los diagramas PlantUML antes de cerrar el sprint, realizar pruebas de usabilidad con usuarios reales y adoptar ramas con *Pull Requests* en GitHub en lugar de trabajar directamente sobre `main`.
+- **Acciones de mejora y trabajo pendiente:** compilar y exportar los `.puml` con PlantUML; reescribir `documentacion/*.md` de la Entrega 2 con los cambios; redibujar DS-01 y DS-08 con el proxy; validar A-16 y Q-02, Q-03, Q-09 y Q-11 con el cliente; y definir el plan de implementación para la siguiente fase.
+
+---
+
+# Diseño de la interfaz gráfica
+
+**Equipo:** Hienitas  
+**Proyecto:** Sistema interno de facturación y cobros de Turbine  
+**Versión:** 1.0 (Entrega 3, 11/12/2026)  
+
+Este documento describe el diseño de la interfaz (bocetos de media fidelidad), no una aplicación ejecutable. Conserva los identificadores de las entregas anteriores: UR, FR, NFR, RB, A y Q (Entrega 1 actualizada), UC-01 a UC-30, DS-01 a DS-08 y AD-01 a AD-14 (Entrega 2). Los cambios de esta entrega sobre los modelos están en `entrega2_updated/cambios_entrega2.md`.
+
+## 1. Contexto de uso
+
+**Actores y objetivos.** El sistema es de uso interno (NFR-03, RB-14: solo usuarios con el correo del dominio corporativo). Hay tres roles (A-03) y un actor abstracto «usuario interno»:
+
+| Rol | Qué necesita hacer | Pantallas principales |
+| :--- | :--- | :--- |
+| Usuario operativo | Trabajar sobre sus clientes (titular o suplente, RB-12): preparar y emitir facturas, seguir envíos y cobros, registrar incidencias y comentarios, pausar recordatorios, proponer descuentos y revisiones | UI-02 a UI-09, UI-11 a UI-14 |
+| Administrador | Todo lo anterior sobre cualquier cliente más: aprobar excepciones, reasignar clientes, informes, dashboard, cierre de periodos, auditoría y plantillas | UI-10, UI-15 a UI-20, UI-23 |
+| Superadministrador | Usuarios y roles, configuración (tarifas, plazos, umbrales), reapertura excepcional de periodos y soporte técnico | UI-21, UI-22 (y UI-18 para reabrir) |
+
+**Dispositivos y entorno.** Uso principal en ordenador de oficina; la aplicación debe ser compatible con todo tipo de dispositivos (NFR-02) y la interfaz móvil debe ser cómoda y ofrecer las funciones esenciales (NFR-24, UR-32). Por ello se diseñan dos bocetos móviles (UI-M1 y UI-M2) con lo imprescindible en movilidad: ver qué hacer hoy, buscar un cliente, aprobar, consultar el estado de una factura y conciliar un cobro. El resto de pantallas se adapta a una sola columna con el mismo contenido (decisión de diseño; no se dibuja una versión móvil de cada pantalla).
+
+**Tareas que dominan el diseño** (el sistema está pensado para que lo normal sea automático y el trabajo humano se concentre en las excepciones, NFR-09 y RB-11): empezar el día sabiendo qué requiere atención (UC-23), emitir una factura sin errores ni duplicados (UC-12), reaccionar a un rebote o impago (UC-13, UC-18), aprobar o rechazar con criterio (UC-16) y poder explicar cualquier cifra (UC-26).
+
+**Estilo.** Barra lateral oscura con tres bloques (Operación, Administración, Sistema; cada rol solo ve los suyos), barra superior con buscador global y campana, y cabecera de página con migas y acciones principales a la derecha. Colores semánticos con texto siempre (nunca solo color).
+
+## 2. Catálogo de pantallas
+
+| ID | Pantalla | Actor | Caso(s) de uso | Objetivo | Boceto |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| UI-01 | Acceso y recuperación de contraseña | Todos los usuarios internos | UC-01 | Entrar con correo corporativo y contraseña, o recuperar la contraseña mediante un enlace temporal. | `UI-01-acceso.png` |
+| UI-02 | Trabajo diario | Todos los usuarios internos | UC-23 (también UC-22 y UC-24 como accesos) | Ver al entrar lo que requiere atención hoy y resolverlo con pocos clics. | `UI-02-trabajo-diario.png` |
+| UI-03 | Búsqueda y listados de clientes y facturas | Todos los usuarios internos | UC-24 (y listado de entrada de UC-06, UC-07 y UC-11) | Localizar un cliente o una factura en pocos segundos, filtrar, guardar vistas y entrar a su ficha. | `UI-03-busqueda-listados.png` |
+| UI-04 | Alta y edición de cliente | Usuario operativo | UC-06 | Dar de alta un cliente estándar en menos de un minuto con valores por defecto y con todos los datos necesarios para facturar. | `UI-04-alta-cliente.png` |
+| UI-05 | Ficha de cliente | Usuario operativo | UC-06 (A2), UC-10, UC-08 y UC-28 (A1: línea temporal), accesos a UC-11, UC-20 y UC-03 | Ver todo lo que importa de un cliente (estado, saldo, suscripción, contactos, historia) y operar sobre él. | `UI-05-ficha-cliente.png` |
+| UI-06 | Alta y gestión de la suscripción | Usuario operativo | UC-08 (con UC-14 para la factura inicial y UC-16 para excepciones) | Activar la relación mensual de un cliente con su tarifa, ver el prorrateo antes de confirmar, registrar excepciones comerciales y pausar. | `UI-06-suscripcion.png` |
+| UI-07 | Importar clientes desde CSV | Usuario operativo, administrador y superadministrador | UC-07 | Cargar clientes de forma masiva con control previo: mapear columnas, revisar errores y duplicados y confirmar. | `UI-07-importar-csv.png` |
+| UI-08 | Editor de factura puntual y presupuesto | Usuario operativo | UC-11 y UC-12 (vista previa y emisión; UC-13 y UC-16 como consecuencia) | Preparar una factura puntual (o un presupuesto) con varias líneas, revisarla en vista previa y emitirla sin errores ni duplicados. | `UI-08-editor-factura.png` |
+| UI-09 | Detalle de factura | Usuario operativo | UC-12, UC-13, UC-15, UC-17 (consulta), UC-18 (A1), UC-19 y UC-21 | Conocer el estado completo de una factura (documento, entrega y cobro), operar sobre ella y entender qué pasó. | `UI-09-detalle-factura.png` |
+| UI-10 | Bandeja de aprobaciones | Usuario operativo | UC-16 (origen en UC-08, UC-09, UC-12, UC-15 y UC-19) | Resolver con criterio (y rapidez, también desde el móvil) las operaciones sensibles pendientes, entendiendo por qué requieren aprobación. | `UI-10-aprobaciones.png` |
+| UI-11 | Cobros y conciliación | Usuario operativo | UC-17 | Revisar los cobros que el sistema no ha podido asociar con certeza, resolver diferencias y poder deshacer una conciliación errónea con trazabilidad. | `UI-11-conciliacion.png` |
+| UI-12 | Notificaciones y alertas | Todos los usuarios internos | UC-22 | Recibir los eventos relevantes, distinguir los informativos de los que requieren acción y elegir qué recibir y por dónde. | `UI-12-notificaciones.png` |
+| UI-13 | Incidencias de facturación | Usuario operativo | UC-20 y UC-21 | Dar seguimiento interno a un problema de facturación, con comentarios, adjuntos y resolución, sin ser un sistema de tickets para clientes. | `UI-13-incidencias.png` |
+| UI-14 | Revisión anual de tarifa | Usuario operativo | UC-09 (con UC-16) | Revisar una vez al año el rango de facturación de cada cliente, con dato y fuente, y aprobar con control el cambio de tarifa sin tocar el pasado. | `UI-14-revision-tarifa.png` |
+| UI-15 | Asignación de clientes y acciones masivas | Administrador y superadministrador | UC-03 | Asignar y reasignar titular y suplente de uno o varios clientes, activar al suplente cuando el titular falta y hacerlo con control previo y resultado claro. | `UI-15-asignaciones.png` |
+| UI-16 | Informes y exportaciones | Administrador y superadministrador | UC-25 (con UC-24 para exportar desde listados) | Generar un informe con filtros claros, obtenerlo en segundo plano si es grande y descargarlo sabiendo con qué datos y a qué hora se generó. | `UI-16-informes.png` |
+| UI-17 | Dashboard financiero | Administrador y superadministrador | UC-26 | Ver de un vistazo la salud financiera y poder explicar cada cifra: de dónde sale, con qué criterio y con qué facturas. | `UI-17-dashboard.png` |
+| UI-18 | Cierre de periodos | Administrador | UC-27 | Cerrar un periodo contable con comprobaciones previas visibles y, si es imprescindible, reabrirlo con un procedimiento excepcional auditado. | `UI-18-cierre-periodos.png` |
+| UI-19 | Auditoría | Administrador y superadministrador | UC-28 | Consultar quién hizo qué, cuándo y con qué antes y después, sin posibilidad de modificar el registro. | `UI-19-auditoria.png` |
+| UI-20 | Plantillas de correo y de documento | Administrador y superadministrador | UC-05 | Mantener los textos de facturas y recordatorios con versiones, vista previa y variables controladas, sin alterar lo ya enviado. | `UI-20-plantillas.png` |
+| UI-21 | Usuarios y roles | Superadministrador | UC-02 y UC-03 | Crear usuarios, asignar rol y ámbito y dar de baja a alguien sin dejar clientes huérfanos. | `UI-21-usuarios-roles.png` |
+| UI-22 | Configuración del sistema | Superadministrador | UC-04 (con UC-09 para la tabla de tarifas) | Ajustar sin tocar código las tarifas, plazos, umbrales de aprobación y recordatorios, dejando constancia de cada cambio. | `UI-22-configuracion.png` |
+| UI-23 | Salud del sistema | Administrador y superadministrador | UC-29 (monitorizar) y UC-30 (API) | Saber si los trabajos automáticos, las integraciones simuladas y la API para consultar deuda funcionan, y detectar incoherencias. | `UI-23-salud-sistema.png` |
+| UI-M1 | Vista móvil: trabajo diario, búsqueda y aprobaciones | Usuario operativo | UC-23, UC-24 y UC-16 | Mostrar que lo imprescindible en movilidad (qué hacer hoy, encontrar un cliente y aprobar) funciona en pantalla pequeña. | `UI-M1-movil-a.png` |
+| UI-M2 | Vista móvil: detalle de factura y conciliación | Usuario operativo y administrador | UC-12, UC-13, UC-17 | Mostrar que se puede consultar el estado de una factura y conciliar un cobro desde el móvil, con los tres estados visibles. | `UI-M2-movil-b.png` |
+
+## 3. Modelo de navegación
+
+Fuentes PlantUML: `nav-01-global.puml` y `nav-02-facturacion.puml`. Las imágenes de `diagrams/` se han exportado a partir de una versión equivalente del mismo modelo (véase la nota del README sobre la exportación).
+
+### 3.1. Mapa global
+
+![Mapa global de navegación](diagrams/nav-01-global.png)
+
+Las pantallas se agrupan en los tres bloques del menú. UI-02 (trabajo diario) es el punto de partida tras el acceso y el destino de «volver» desde un acceso denegado. Desde cualquier pantalla se puede ir a otra del mismo bloque con el menú lateral, a la ficha de cualquier cliente con el buscador global y a las notificaciones con la campana; esas conexiones universales no se dibujan para que el mapa sea legible.
+
+| Desde | Acción o condición | Hasta |
+| :--- | :--- | :--- |
+| UI-01 | Credenciales válidas | UI-02 |
+| Cualquiera | Sesión caducada por inactividad (NFR-15) | UI-01 y regreso a la pantalla en la que se estaba |
+| Cualquiera | Acción fuera del rol o del ámbito del usuario | «Acceso denegado» y botón volver a UI-02 |
+| UI-03 | Abrir cliente / + cliente / importar | UI-05 / UI-04 / UI-07 |
+| UI-04 | Guardar / cancelar | UI-05 / pantalla anterior (el borrador se conserva, FR-119) |
+| UI-05 | Suscripción / nueva factura / ver factura / reasignar | UI-06 / UI-08 / UI-09 / UI-15 |
+| UI-08 | Emitir sin excepciones / con excepciones | UI-09 / UI-10 |
+| UI-09 | Rebote o incidencia / ver cobros | UI-13 / UI-11 |
+| UI-10 | Aprobada / rechazada | Vuelve al elemento (UI-09, UI-06, UI-14) / el solicitante ve el motivo |
+| UI-12 | Abrir una notificación | El elemento al que se refiere |
+| UI-14 | Proponer cambio de rango | UI-10 |
+| UI-21 | Desactivar usuario con clientes | UI-15 |
+| UI-22 | Cambiar tarifas | Afecta a UI-14 (propuestas futuras) |
+| UI-18 | Cerrar o reabrir periodo | UI-19 (queda auditado) |
+
+### 3.2. Flujo de emisión de una factura puntual
+
+![Flujo de emisión de factura puntual](diagrams/nav-02-facturacion.png)
+
+Este flujo recoge los casos que la interfaz debe resolver sin perder el trabajo del usuario: datos fiscales incompletos (bloqueo, FR-054), periodo cerrado (FR-060), aprobación necesaria y rechazada (FR-079, UC-16), cancelación con conservación del borrador (FR-119), rebote del envío (FR-063) y reintento sin duplicar la factura (FR-064, NFR-10).
+
+## 4. Especificación de pantallas
+
+Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coincide con la primera columna de la tabla de elementos. Las situaciones recogen el éxito, los errores relevantes y las cancelaciones previstas por la especificación de casos de uso (flujos alternativos A y excepciones E).
+
+### UI-01 · Acceso y recuperación de contraseña
+- **Actor(es):** Todos los usuarios internos (superadministrador, administrador y usuario operativo)
+- **Requisitos y casos de uso:** UC-01 · FR-001, FR-002, FR-005, NFR-03, NFR-15, NFR-19, NFR-29
+- **Acceso:** Dirección de la aplicación, sesión caducada por inactividad o enlace de recuperación recibido por correo.
+- **Objetivo:** Entrar con correo corporativo y contraseña, o recuperar la contraseña mediante un enlace temporal.
+
+![Boceto UI-01](prototipos/UI-01-acceso.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Campo «Correo corporativo» | Correo electrónico | Se valida al salir del campo y al enviar. | Si el dominio no es el autorizado: «Usa tu correo corporativo de Turbine». |
+| 2 | Campo «Contraseña» con botón de mostrar/ocultar | Contraseña (nunca se muestra salvo petición) | Enter envía el formulario. | No se indica cuál de los dos datos es incorrecto. |
+| 3 | Botón «Entrar» | — | Abre la sesión y navega a UI-02. | Se deshabilita mientras se procesa (NFR-10). |
+| 4 | Enlace «He olvidado mi contraseña» | — | Muestra el panel de recuperación (derecha). | — |
+| 5 | Aviso de error de acceso | Motivo comprensible (credenciales, dominio, cuenta desactivada) | Permanece hasta el siguiente intento. | Mensaje con `role=alert` para lectores de pantalla. |
+| 6 | Aviso de bloqueo temporal | Minutos restantes | Se muestra tras superar los intentos fallidos. | Protección básica contra fuerza bruta (NFR-29); el número de intentos es configurable (Q-09). |
+| 7 | Campo «Correo» y botón «Enviar enlace» | Correo corporativo | Envía un enlace temporal; la respuesta es la misma exista o no la cuenta. | Enlace caducado: se explica y se permite pedir otro (UC-01 E4). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Sesión abierta con el rol del usuario. | UI-02 Trabajo diario. |
+| Credenciales o dominio no válidos / cuenta desactivada | Aviso (5) sin revelar qué dato falla. | Permanece en UI-01. |
+| Demasiados intentos | Aviso (6) y acceso limitado temporalmente. | Reintento tras el periodo indicado. |
+| Sesión expirada por inactividad | Se cierra la sesión y se pide autenticarse de nuevo (A2). | UI-01; tras entrar se vuelve a la pantalla que se estaba usando. |
+
+### UI-02 · Trabajo diario
+- **Actor(es):** Todos los usuarios internos (cada uno ve solo lo permitido a su rol y a sus clientes)
+- **Requisitos y casos de uso:** UC-23 (también UC-22 y UC-24 como accesos) · FR-084, FR-081, FR-089, NFR-04, NFR-32
+- **Acceso:** Primera pantalla tras autenticarse (UI-01) y opción «Trabajo diario» del menú.
+- **Objetivo:** Ver al entrar lo que requiere atención hoy y resolverlo con pocos clics.
+
+![Boceto UI-02](prototipos/UI-02-trabajo-diario.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Contadores de bloques (fichas pulsables) | Vencen pronto, vencidas, pagos por conciliar, entregas fallidas, aprobaciones, revisiones anuales | Pulsar filtra la lista inferior por ese bloque. | Cada contador es un enlace con etiqueta de texto, no solo color. |
+| 2 | Lista «Requiere acción» | Tipo, elemento, cliente, importe, antigüedad | «Abrir» lleva al elemento (UI-09, UI-10, UI-11, UI-13, UI-14) para resolverlo allí. | El servidor devuelve solo elementos permitidos al rol y a los clientes asignados. |
+| 3 | Panel «Mis tareas» | Tareas heredadas por reasignación y suplencias | Abrir la tarea. | El suplente ve las tareas del titular ausente (UC-03 A3). |
+| 4 | Aviso de bloque no cargado | Bloque afectado y código de incidencia | «Reintentar» recarga solo ese bloque. | El resto de bloques sigue disponible (UC-23 E1); sin detalles técnicos (NFR-28). |
+| 5 | Buscador global (barra superior) | Nombre comercial, razón social, NIF, contacto, nº de factura, correo | `Ctrl K` o clic; abre UI-03 con resultados. | — |
+| 6 | Campana de notificaciones | Número de pendientes de acción | Abre UI-12. | El número cuenta las que requieren acción, no las informativas. |
+| 7 | Panel «Favoritos y recientes» | Clientes marcados y últimos consultados | Abrir la ficha (UI-05). | Comodidad, no autorización: el servidor sigue comprobando permisos (FR-089). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Se muestran los bloques con datos. | Se abre el elemento elegido. |
+| Sin pendientes | Mensaje «No tienes nada pendiente hoy» (A1). | — |
+| Error en un bloque | Aviso (4) con código de incidencia; resto visible. | Reintentar o continuar. |
+
+### UI-03 · Búsqueda y listados de clientes y facturas
+- **Actor(es):** Todos los usuarios internos (el operativo solo ve sus clientes y los de sus suplencias)
+- **Requisitos y casos de uso:** UC-24 (y listado de entrada de UC-06, UC-07 y UC-11) · FR-087, FR-088, FR-089, NFR-04, NFR-05, NFR-06
+- **Acceso:** Menú «Clientes» o «Facturas», buscador global, o desde UI-02.
+- **Objetivo:** Localizar un cliente o una factura en pocos segundos, filtrar, guardar vistas y entrar a su ficha.
+
+![Boceto UI-03](prototipos/UI-03-busqueda-listados.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas «Clientes» / «Facturas» | Tipo de elemento | Cambia el listado conservando búsqueda y filtros comunes. | — |
+| 2 | Campo de búsqueda | Texto libre | Busca por nombre comercial, razón social, NIF, contacto, nº de factura o correo. | Sin resultados: mensaje «No hay resultados» con sugerencia de quitar filtros (E1). |
+| 3 | Filtros | Estado, país, sector, etiqueta, responsable, tipo de factura | Aplican al instante; se muestran como chips quitables. | Los valores disponibles respetan el ámbito del usuario. |
+| 4 | Vistas guardadas | Nombre de la vista y filtros | «Guardar vista» crea una vista personal; el desplegable las aplica. | Nombre obligatorio y único por usuario. |
+| 5 | Estrella de favorito | Marca por usuario | Alterna el favorito sin salir del listado. | Estado visible como ★/☆ y con texto accesible. |
+| 6 | Fila de resultado | Nombre, NIF, país, sector, estado, responsables, deuda | Clic abre la ficha (UI-05) o la factura (UI-09). | Una URL directa a un elemento no permitido se rechaza en el servidor (E2). |
+| 7 | Paginación | Rango y total | Siempre paginado en servidor. | No se carga todo el histórico en el navegador (NFR-06). |
+| 8 | Botones «Nuevo cliente» e «Importar CSV» | — | Abren UI-04 y UI-07. | Solo visibles a quien tenga permiso. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Listado paginado con el total. | Abrir ficha o factura. |
+| Sin resultados | Mensaje con el criterio aplicado y botón «Quitar filtros». | Permanece en UI-03. |
+| Acceso a elemento no permitido por URL | Mensaje «No tienes acceso a este elemento» (403). | UI-02. |
+
+### UI-04 · Alta y edición de cliente
+- **Actor(es):** Usuario operativo (solo sus clientes en edición), administrador y superadministrador
+- **Requisitos y casos de uso:** UC-06 · FR-009, FR-017, FR-017.1, FR-018 a FR-026, FR-088, FR-119 a FR-121, NFR-04
+- **Acceso:** Botón «Nuevo cliente» (UI-03), «Editar» en la ficha (UI-05) o «Continuar borrador».
+- **Objetivo:** Dar de alta un cliente estándar en menos de un minuto con valores por defecto y con todos los datos necesarios para facturar.
+
+![Boceto UI-04](prototipos/UI-04-alta-cliente.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Aviso de posible duplicado | Cliente coincidente por identificador fiscal | «Ver ficha» abre la existente; «Continuar de todas formas» permite seguir. | Nunca se fusionan fichas automáticamente (RB-15, FR-020). |
+| 2 | Datos comerciales y fiscales | Nombre comercial, razón social, identificador fiscal, país, moneda, impuesto, domicilio fiscal | País, moneda e impuesto llegan con valores habituales editables. | El formato del identificador depende del país (no se asume NIF español). Error: «Falta el NIF fiscal». |
+| 3 | Contactos del cliente | Nombre, correo, teléfono, rol (facturación, impago), idioma, consentimiento de WhatsApp, activo | Añadir, editar o marcar inactivo; al menos un contacto de facturación activo. | Eliminar el único contacto de facturación de un cliente activo avisa (E2). |
+| 4 | Asignación: titular y suplente | Dos usuarios operativos distintos | Selectores con búsqueda; ambos obligatorios. | «Elige dos usuarios distintos» si falta uno o coinciden (UC-06 E1; RB-12). |
+| 5 | Plazo de pago pactado y etiquetas | Días (opcional), sector, ubicación, etiquetas | El plazo pactado prevalece sobre el general (RB-01). | Valor numérico positivo. |
+| 6 | Indicador de borrador | Hora del último guardado automático | Guarda sin pulsar nada; «Guardar borrador» lo fuerza. | Si se cierra por error, se recupera al volver (FR-119). |
+| 7 | Botones «Crear cliente» y «Cancelar» | — | Crear valida y abre UI-05; Cancelar conserva el borrador. | Los errores se listan arriba y se marcan en cada campo (FR-120); ningún campo se pierde. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Cliente creado con estado inicial y titular/suplente asignados; mensaje de confirmación. | UI-05 Ficha de cliente (pestaña Suscripción disponible). |
+| Datos obligatorios inválidos | Resumen de errores y campos marcados. | Permanece en UI-04 sin perder lo escrito. |
+| Posible duplicado | Aviso (1) con decisión del usuario. | Continuar en UI-04 o abrir la ficha existente (UI-05). |
+| Cancelación | Se conserva el borrador y se informa. | UI-03. |
+
+### UI-05 · Ficha de cliente
+- **Actor(es):** Usuario operativo (clientes asignados), administrador y superadministrador
+- **Requisitos y casos de uso:** UC-06 (A2), UC-10, UC-08 y UC-28 (A1: línea temporal), accesos a UC-11, UC-20 y UC-03 · FR-009, FR-016, FR-024, FR-025, FR-113 a FR-118, RB-09, RB-18
+- **Acceso:** Resultado de UI-03, favoritos y recientes de UI-02, o tras crear el cliente en UI-04.
+- **Objetivo:** Ver todo lo que importa de un cliente (estado, saldo, suscripción, contactos, historia) y operar sobre él.
+
+![Boceto UI-05](prototipos/UI-05-ficha-cliente.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Cabecera del cliente | Nombre, estado, titular y suplente, país y moneda | El menú «...» ofrece Editar, Pausar, Solicitar baja, Reactivar y Reasignar. | Las acciones no permitidas por el estado aparecen deshabilitadas con explicación. |
+| 2 | Tarjeta de saldo | Facturado, cobrado y pendiente (no se confunden saldo y facturación) | Pulsar una cifra muestra las facturas que la componen. | Cada cifra se puede reconciliar con filas concretas. |
+| 3 | Pestañas | Resumen, Contactos, Suscripción, Facturas, Incidencias, Adjuntos, Línea temporal | Cambian el contenido sin recargar la ficha. | La pestaña activa se indica por texto y subrayado. |
+| 4 | Línea temporal | Alta, cambios de responsable y de tarifa, facturas, pagos, incidencias, pausas, baja, reactivación | Cada evento enlaza con su elemento. | Es una vista de negocio; la auditoría completa está en UI-19. |
+| 5 | Diálogo «Solicitar baja» | Fecha efectiva y motivo; deuda pendiente consultada | Si hay deuda: se detienen las nuevas mensualidades desde la fecha y el recobro continúa. | Texto explícito de las consecuencias antes de confirmar (UC-10, RB-09). |
+| 6 | Aviso de deuda en baja | Importe pendiente y facturas afectadas | «Ver facturas» abre UI-03 filtrado. | La baja no borra al cliente ni su deuda (borrado lógico, FR-117). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito (baja sin deuda) | Recurrencia cerrada en la fecha efectiva y cliente inactivo. | Ficha con estado «Inactivo»; opción «Reactivar». |
+| Baja con deuda | Se avisa (6); se registra la baja y continúa el recobro. | Ficha con estado «Baja solicitada». |
+| Cancelación del diálogo | No se cambia nada. | Ficha. |
+| Estado incompatible o ficha inexistente | Mensaje con el motivo (UC-10 E1). | UI-03. |
+
+### UI-06 · Alta y gestión de la suscripción
+- **Actor(es):** Usuario operativo (clientes asignados), administrador y superadministrador
+- **Requisitos y casos de uso:** UC-08 (con UC-14 para la factura inicial y UC-16 para excepciones) · FR-031, FR-033, FR-037 a FR-043, FR-042.1, FR-043.1, FR-079, RB-02, RB-05, A-16
+- **Acceso:** Pestaña «Suscripción» de la ficha (UI-05) o paso posterior al alta del cliente.
+- **Objetivo:** Activar la relación mensual de un cliente con su tarifa, ver el prorrateo antes de confirmar, registrar excepciones comerciales y pausar.
+
+![Boceto UI-06](prototipos/UI-06-suscripcion.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Rango y tarifa sugeridos | Rango según facturación anual declarada y precio mensual | El rango se propone; el usuario puede cambiarlo. | El precio sale de la tabla de tarifas configurada (UI-22), no está en el código. |
+| 2 | Fecha de inicio | Fecha | Fecha futura: el cliente queda «Pendiente de activación» sin facturas ni recordatorios hasta ese día. | No se permite una fecha anterior al cierre de periodo. |
+| 3 | Excepciones comerciales | Descuento (%) y duración, mes gratuito, precio pactado, no cobrar prorrateo | Cada excepción se marca expresamente. | Si supera el umbral se avisa «Requiere aprobación» (UC-16). |
+| 4 | Previsualización del cálculo | Días, regla de prorrateo, importe, impuesto, total y primera mensualidad completa | Se recalcula al cambiar fecha o excepciones; usa la misma estrategia que la factura real. La regla de prorrateo (A-16) es una propuesta pendiente de validar con el cliente. | Se ve antes de confirmar (FR-042); regla única documentada (A-16, pendiente de validar). |
+| 5 | Aviso «Requiere aprobación» | Motivo | Al confirmar se crea la solicitud (UI-10) y la suscripción queda pendiente. | Se explica por qué está pendiente. |
+| 6 | Pausar suscripción | Motivo, fecha de inicio, reactivación prevista | Durante la pausa no se generan mensualidades; el cliente y su deuda antigua siguen. | Al llegar la fecha prevista se avisa al responsable (FR-039). |
+| 7 | Botón «Confirmar alta» | — | Activa o deja pendiente la suscripción y genera la factura inicial prorrateada. | Bloquea e indica qué falta si el cliente no tiene datos fiscales (E1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Suscripción activa o pendiente de activación; factura inicial prorrateada generada. | UI-05 (pestaña Suscripción). |
+| Faltan datos fiscales | Aviso «No se puede activar: falta el domicilio fiscal» con enlace para completarlo. | UI-04 en edición. |
+| Requiere aprobación | Se informa del motivo y de quién resolverá. | UI-10 (solicitud) y seguimiento en UI-02. |
+| Cancelación | No se guarda nada. | UI-05. |
+
+### UI-07 · Importar clientes desde CSV
+- **Actor(es):** Usuario operativo, administrador y superadministrador
+- **Requisitos y casos de uso:** UC-07 · FR-019, FR-027, FR-028, FR-029, FR-030, NFR-11
+- **Acceso:** Botón «Importar CSV» de UI-03.
+- **Objetivo:** Cargar clientes de forma masiva con control previo: mapear columnas, revisar errores y duplicados y confirmar.
+
+![Boceto UI-07](prototipos/UI-07-importar-csv.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Indicador de pasos | 1 Subir · 2 Mapear · 3 Revisar · 4 Resumen | Se puede volver a un paso anterior sin perder el fichero. | Paso actual indicado con texto y color. |
+| 2 | Contadores de la revisión | Filas totales, válidas, con error y posibles duplicados | Informativos. | El recuento cuadra con la tabla inferior. |
+| 3 | Tabla de previsualización | Fila, nombre, NIF, país y estado de la fila (OK, error con motivo, duplicado) | Filtrable por estado; paginada. | Cada error dice qué columna y qué regla falla («NIF vacío»). |
+| 4 | Política de importación | Importar solo filas válidas / cancelar y corregir | Condiciona el botón de confirmación. | Política definida por el equipo (UC-07 A2). |
+| 5 | Descargar errores | CSV con las filas rechazadas y el motivo | Permite corregir el fichero y volver a cargarlo. | Codificación UTF-8 sin caracteres rotos (tildes, nombres extranjeros). |
+| 6 | Botón «Importar 1.153 filas» | Número de filas que se importarán | Ejecuta la importación en segundo plano y abre el resumen. | La cifra del botón evita sorpresas; sin doble envío (NFR-10). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Resumen: creados, actualizados, rechazados y motivos; la operación queda registrada. | UI-03 con el filtro «Importados». |
+| Formato o codificación no válidos | El fichero se rechaza con el motivo (UC-07 E1). | Paso 1. |
+| Todas las filas con error | El botón de importar queda deshabilitado y se sugiere descargar errores. | Corregir y volver a cargar. |
+| Cancelación | No se crea ningún cliente. | UI-03. |
+
+### UI-08 · Editor de factura puntual y presupuesto
+- **Actor(es):** Usuario operativo (clientes asignados con permiso de crear facturas), administrador y superadministrador
+- **Requisitos y casos de uso:** UC-11 y UC-12 (vista previa y emisión; UC-13 y UC-16 como consecuencia) · FR-010, FR-044 a FR-047, FR-051 a FR-058, FR-079, FR-119, NFR-04, NFR-10, NFR-12, NFR-17
+- **Acceso:** «Nueva factura» en la ficha (UI-05), «Rectificar» en UI-09 (editor en modo rectificativa) o «Convertir en factura» desde un presupuesto aceptado.
+- **Objetivo:** Preparar una factura puntual (o un presupuesto) con varias líneas, revisarla en vista previa y emitirla sin errores ni duplicados.
+
+![Boceto UI-08](prototipos/UI-08-editor-factura.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas «Factura puntual» / «Presupuesto» | Tipo de documento | El presupuesto se envía, se marca aceptado o rechazado y se convierte en factura reutilizando líneas. | El presupuesto y la factura conservan identidad e historial propios. |
+| 2 | Cliente, serie y fechas | Cliente, serie (se asigna al emitir), emisión, vencimiento, moneda | El vencimiento propone el plazo del cliente o el general; es editable. | Un vencimiento inusual exigirá aprobación (FR-079). |
+| 3 | Líneas de la factura | Concepto, cantidad, precio unitario, descuento, impuesto, subtotal | Añadir, duplicar, ordenar o quitar línea; el subtotal se recalcula. | Cantidad y precio inválidos se marcan en la celda (UC-11 E1). Importes con precisión decimal (NFR-12). |
+| 4 | Buscador de conceptos frecuentes | Catálogo ligero con precio orientativo e impuesto por defecto | Rellena una línea; después se pueden ajustar descripción y precio. | Cambiar el catálogo no altera facturas existentes (RB-13). |
+| 5 | Totales | Base imponible, impuestos por tipo, total | Calculados en servidor y mostrados tal cual se guardarán y saldrán en el PDF. | Los totales cuadran al céntimo. |
+| 6 | Avisos y bloqueos previos a emitir | Datos fiscales que faltan; importe atípico para el cliente | El bloqueo impide emitir e indica qué falta; la advertencia no bloquea. | Una factura emitida no se edita después: se rectifica (UC-15). |
+| 7 | Vista previa | PDF con marca de agua «BORRADOR» | Actualiza al editar; incluye logotipo, datos fiscales, líneas, impuestos y datos de soporte. | La marca de agua desaparece solo en el PDF definitivo emitido. |
+| 8 | Botones «Guardar borrador», «Vista previa completa» y «Emitir y enviar» | — | Emitir asigna serie y número, genera el PDF y lo envía; si hay excepciones pide aprobación y lo explica. | Se deshabilita al pulsar; un doble clic no duplica ni consume otro número (NFR-10, UC-12 E2). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Factura emitida con número único, PDF conservado y envío en curso. | UI-09 Detalle de factura. |
+| Faltan datos fiscales | Bloqueo (6) con el dato que falta y enlace a la ficha. | UI-04 en edición; el borrador se conserva. |
+| Requiere aprobación | La factura queda «Pendiente de aprobación» con el motivo visible. | UI-10; se emite al aprobarse. |
+| Periodo cerrado | Mensaje «El periodo está cerrado; solo procede el procedimiento excepcional auditado» (E3). | Cambiar la fecha o pedir apoyo. |
+| Cierre accidental de la pestaña | El borrador se recupera al volver (FR-119). | UI-08 con lo escrito. |
+
+### UI-09 · Detalle de factura
+- **Actor(es):** Usuario operativo (clientes asignados), administrador y superadministrador (rectificar y cancelar deuda: administrador)
+- **Requisitos y casos de uso:** UC-12, UC-13, UC-15, UC-17 (consulta), UC-18 (A1), UC-19 y UC-21 · FR-048, FR-049, FR-056, FR-061 a FR-065, FR-066, FR-070, FR-070.1, FR-071 a FR-075, FR-125 a FR-127, A-14, RB-18
+- **Acceso:** Desde UI-02, UI-03, UI-05, UI-10 o UI-11, o tras emitir en UI-08.
+- **Objetivo:** Conocer el estado completo de una factura (documento, entrega y cobro), operar sobre ella y entender qué pasó.
+
+![Boceto UI-09](prototipos/UI-09-detalle-factura.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Tres estados independientes | Documento (borrador...rectificada), entrega (cola...rebotada) y cobro (pendiente, vencida, pagada, incobrable) | Solo lectura; cada uno con su texto y color. | «Pagada» solo aparece si hay cobro conciliado; incobrable, anulada y rectificada nunca equivalen a pagada (RB-18). |
+| 2 | Barra de acciones | Descargar PDF, Reenviar, Rectificar, Pausar seguimiento, Declarar incobrable | Se habilitan según el estado y el rol (el estado del documento decide qué es posible). | Rectificar y declarar incobrable piden permiso administrativo y aprobación (UI-10). |
+| 3 | Resumen económico | Base, impuestos, total, cobrado y pendiente | Pulsar «Pendiente» muestra los movimientos asociados. | Importes con precisión decimal; coinciden con el PDF. |
+| 4 | Pestañas | Líneas, Envíos, Cobros, Comentarios, Adjuntos, Historial | Cambian el contenido sin salir de la factura. | El historial recoge quién cambió qué y cuándo (FR-048). |
+| 5 | Tabla de envíos | Fecha, canal, destinatario, estado, original o reintento, plantilla y versión usada | «Corregir contacto y reintentar» reenvía el mismo documento. | Un reintento nunca crea otra factura ni otro número (FR-064). |
+| 6 | Aviso de rebote | Destinatario e incidencia abierta | Enlace a la incidencia (UI-13). | La factura no se marca como notificada hasta que haya un envío correcto (FR-063). |
+| 7 | Seguimiento de cobro | Próximo recordatorio, plazo pactado, pausa con motivo y fecha de revisión | «Pausar seguimiento» exige motivo y fecha de revisión. | Durante la pausa no salen correos, pero internamente sigue pendiente y alguien debe revisarla (FR-075). |
+| 8 | Panel de comentarios y adjuntos | Comentarios con menciones y notas restringidas a administradores; adjuntos con tipo y descripción | Menciona con `@`; descarga según permisos. | Mencionar a quien no tiene acceso se impide (UC-21 E2). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito (reenvío) | Nuevo intento marcado como reintento; estado de entrega actualizado. | UI-09. |
+| Rebote o fallo de envío | Aviso (6), incidencia abierta y responsable notificado. | Corregir contacto y reintentar, o UI-13. |
+| Factura emitida con error | El botón Rectificar abre el editor en modo rectificativa; no hay edición directa. | UI-08 (rectificativa) y UI-10 si requiere aprobación. |
+| Periodo cerrado | Acciones económicas deshabilitadas con explicación. | Procedimiento excepcional auditado (UI-18). |
+
+### UI-10 · Bandeja de aprobaciones
+- **Actor(es):** Usuario operativo (solicita y consulta las suyas), administrador (resuelve) y superadministrador (resuelve por encima del umbral)
+- **Requisitos y casos de uso:** UC-16 (origen en UC-08, UC-09, UC-12, UC-15 y UC-19) · FR-036, FR-050, FR-070, FR-079, FR-080, FR-080.1, FR-080.2, A-13, RB-11
+- **Acceso:** Menú «Aprobaciones», aviso en UI-02 o notificación (UI-12).
+- **Objetivo:** Resolver con criterio (y rapidez, también desde el móvil) las operaciones sensibles pendientes, entendiendo por qué requieren aprobación.
+
+![Boceto UI-10](prototipos/UI-10-aprobaciones.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas | Pendientes de mí, Mis solicitudes, Resueltas | El solicitante ve su estado (pendiente, aprobada, rechazada) y el comentario del aprobador. | Contador de pendientes en la pestaña. |
+| 2 | Lista de solicitudes | Tipo, cliente, solicitante, importe, antigüedad | Seleccionar muestra el detalle a la derecha. | Ordenada por antigüedad; las más antiguas resaltadas. |
+| 3 | «Por qué requiere aprobación» | Regla que se activó y quién debe resolver | Texto explicativo generado desde la regla configurada. | Permite entender el motivo sin consultar a nadie. |
+| 4 | Datos del cambio (antes / después) | Descuento, precio, importe, factura o deuda afectados | Enlace al elemento afectado. | Se ve exactamente qué se aprobará. |
+| 5 | Comentario del aprobador | Texto libre | Se guarda y se notifica al solicitante. | Obligatorio al rechazar. |
+| 6 | Botones «Aprobar» y «Rechazar» | — | Aprobar continúa la operación original; rechazar la cancela y notifica. | Tras pulsar, se deshabilitan hasta recibir respuesta (NFR-10). |
+| 7 | «Reasignar aprobación» | Administrador destino | Cambia el aprobador si el original no está disponible. | La reasignación queda registrada (FR-080.2). |
+| 8 | Aviso de separación de funciones | Motivo | Impide aprobar la propia solicitud cuando la regla lo exige. | El botón Aprobar se deshabilita y se explica (UC-16 E1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito (aprobada) | La operación original continúa y se notifica al solicitante. | Se vuelve al elemento (UI-09, UI-06, UI-14...). |
+| Rechazada | La operación se cancela con el comentario visible. | Bandeja; el solicitante ve la decisión. |
+| Autoaprobación | Aviso (8) y botón deshabilitado. | Reasignar o esperar a otro aprobador. |
+| Importe sobre el umbral del administrador | Se indica que lo resuelve el superadministrador (A1). | Reasignación automática al nivel superior. |
+
+### UI-11 · Cobros y conciliación
+- **Actor(es):** Usuario operativo (cobros de sus clientes), administrador y superadministrador
+- **Requisitos y casos de uso:** UC-17 · FR-011, FR-066 a FR-069, FR-067.1, FR-067.2, FR-069.1, NFR-10, NFR-17, NFR-27, RB-10, RB-18
+- **Acceso:** Menú «Cobros», aviso «Por conciliar» de UI-02 o pestaña Cobros de UI-09.
+- **Objetivo:** Revisar los cobros que el sistema no ha podido asociar con certeza, resolver diferencias y poder deshacer una conciliación errónea con trazabilidad.
+
+![Boceto UI-11](prototipos/UI-11-conciliacion.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas | Por conciliar, Conciliados, Con diferencia | Contador de cada estado. | — |
+| 2 | Lista de movimientos | Fecha, fuente (Stripe simulado), referencia, importe, concepto | Seleccionar abre el detalle. | Un evento repetido se ignora y se muestra «duplicado ignorado» (FR-067.1). |
+| 3 | Facturas candidatas | Facturas con puntuación y motivo de coincidencia (importe, referencia, cliente) | «Conciliar con esta» asocia el movimiento. | Si hay varias candidatas con el mismo importe nunca se elige sola: la decide una persona. |
+| 4 | Diferencia de importe | Esperado, recibido y diferencia (faltante o sobrante) | El movimiento se asocia pero la factura no pasa a pagada. | Se señala la diferencia en rojo (FR-068, RB-10). |
+| 5 | Conclusión de la revisión | Texto y decisión (a la espera de cobro, aceptada por dirección...) | Registra quién y cuándo revisó. | Obligatoria para cerrar una diferencia (FR-069). |
+| 6 | «Revertir conciliación» | Motivo | Deshace sin borrar el evento; queda quién la hizo, quién la revirtió y por qué. | Motivo obligatorio; confirmación explícita (FR-069.1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Factura asociada; si el total coincide, pasa a «Pagada» y se notifica al responsable. | UI-09 o siguiente movimiento. |
+| Cobro sin referencia clara | Permanece «Por conciliar» con candidatas. | Decisión manual. |
+| Importe distinto | Se muestra la diferencia (4) y no se marca como pagada. | Registrar conclusión. |
+| Evento duplicado | Se responde «ya procesado»: no se crea un segundo cobro ni se cambia el saldo; queda constancia. | — |
+| Fallo al guardar la conciliación | El registro del cobro y el cambio de saldo son una sola operación: si falla, no se guarda ninguna de las dos y se muestra «No se ha podido conciliar; inténtalo de nuevo». | Reintentar; el cobro sigue «Por conciliar». |
+
+### UI-12 · Notificaciones y alertas
+- **Actor(es):** Todos los usuarios internos (el administrador además ve la bandeja global)
+- **Requisitos y casos de uso:** UC-22 · FR-081, FR-082, FR-083, FR-085, FR-086, RB-16
+- **Acceso:** Campana de la barra superior, menú o enlace desde UI-02.
+- **Objetivo:** Recibir los eventos relevantes, distinguir los informativos de los que requieren acción y elegir qué recibir y por dónde.
+
+![Boceto UI-12](prototipos/UI-12-notificaciones.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas y selector de bandeja | Todas, Requieren acción, Informativas; Mi bandeja / Global (administrador) | Filtran la lista. | La bandeja global solo la ve el administrador. |
+| 2 | Notificación que requiere acción | Título, cliente, prioridad, hora y estado «Pendiente» | «Abrir» lleva al elemento; se resuelve atendiendo lo notificado. | No tiene botón «Marcar leída»: leído no es resuelto (RB-16). |
+| 3 | Notificación informativa | Título, cliente y hora | «Marcar leída» la archiva. | Solo estas se pueden marcar como leídas. |
+| 4 | Aviso al intentar marcar como leída una que requiere acción | Motivo | La notificación sigue pendiente. | UC-22 E1. |
+| 5 | Preferencias de recepción | Por tipo de evento: en la aplicación, por correo o resumen diario | Cambios inmediatos. | El superadministrador puede reducir el ruido sin perder alertas obligatorias. |
+| 6 | Alertas configurables | Regla, umbral y destinatario (p. ej. «factura vencida más de 15 días») | Añadir, activar o desactivar. | Solo reglas dentro del conjunto cerrado de condiciones y de los permisos del usuario (FR-085). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Estado actualizado (leída) y contador de la campana descontado. | UI-12. |
+| Marcar leída una que requiere acción | Aviso (4); permanece pendiente. | Abrir y resolver. |
+| Sin notificaciones | Mensaje «Todo al día». | — |
+
+### UI-13 · Incidencias de facturación
+- **Actor(es):** Usuario operativo (clientes asignados), administrador y superadministrador (notas restringidas: administrador)
+- **Requisitos y casos de uso:** UC-20 y UC-21 · FR-076, FR-077, FR-078, FR-012, FR-125 a FR-127, NFR-16, NFR-25
+- **Acceso:** Menú «Incidencias», aviso de rebote en UI-09 o pestaña Incidencias de UI-05.
+- **Objetivo:** Dar seguimiento interno a un problema de facturación, con comentarios, adjuntos y resolución, sin ser un sistema de tickets para clientes.
+
+![Boceto UI-13](prototipos/UI-13-incidencias.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Lista de incidencias | Título, cliente, factura, prioridad, estado, responsable | Seleccionar abre el detalle; filtros por estado, prioridad y responsable. | Un operativo solo ve las de sus clientes. |
+| 2 | Botón «+ Nueva incidencia» | Cliente, factura (opcional), título, prioridad, responsable | Crea la incidencia; también se crean automáticamente (p. ej. rebote). | Las automáticas indican su origen. |
+| 3 | Cabecera de la incidencia | Estado (abierta, en curso, cerrada), prioridad, responsable, cliente y factura | Cambios con registro. | — |
+| 4 | Casilla «Pausar recordatorios de la factura» | Sí/No | Mientras la incidencia afecta al cobro, la factura no recibe avisos automáticos. | Se reactivan al cerrar o reanudar; queda visible en UI-09. |
+| 5 | Hilo de comentarios | Texto, autor, fecha, menciones | Escribir con `@` para mencionar; notifica a la persona mencionada. | No se puede mencionar a quien no tiene acceso al elemento (UC-21 E2). |
+| 6 | Comentario restringido | Solo administradores | Casilla «Solo administradores» al comentar. | Un operativo no ve estas notas. |
+| 7 | Adjuntos | Nombre, tipo, descripción y tamaño | Subir y descargar según permisos del cliente o factura. | Formatos y tamaños limitados; un archivo ejecutable se rechaza con el motivo (NFR-25). |
+| 8 | «Cerrar incidencia» | Resolución (obligatoria) | Cierra y reactiva los recordatorios si estaban pausados. | No deja cerrar sin resolución (UC-20 E1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito (cierre) | Incidencia cerrada con su resolución y recordatorios reactivados. | Lista; la factura (UI-09) lo refleja. |
+| Adjunto no permitido | Mensaje con formatos y tamaño permitidos. | Elegir otro archivo. |
+| Cerrar sin resolución | El campo se marca y se explica. | Completar resolución. |
+| Incidencia automática por rebote | Aparece ya abierta con el contexto del envío. | Corregir contacto en UI-09 y cerrar. |
+
+### UI-14 · Revisión anual de tarifa
+- **Actor(es):** Usuario operativo (sus clientes), administrador y superadministrador (aprueba)
+- **Requisitos y casos de uso:** UC-09 (con UC-16) · FR-032, FR-034, FR-035, FR-036, FR-036.1, RB-04
+- **Acceso:** Menú «Revisión de tarifas» o aviso «Revisiones anuales» de UI-02.
+- **Objetivo:** Revisar una vez al año el rango de facturación de cada cliente, con dato y fuente, y aprobar con control el cambio de tarifa sin tocar el pasado.
+
+![Boceto UI-14](prototipos/UI-14-revision-tarifa.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Cabecera de la campaña | Año, pendientes y progreso | Muestra cuántos clientes quedan por revisar. | — |
+| 2 | Estado de cada revisión | Pendiente de dato, pendiente de aprobación, aprobada, rechazada | Filtra la tabla. | Si el dato no está disponible la revisión queda pendiente (A1). |
+| 3 | Facturación anual verificada | Importe, fuente y fecha del dato | Entrada manual (o fuente simulada) con referencia. | Fuente y fecha son obligatorias. |
+| 4 | Rango propuesto | Rango calculado según la tabla de tarifas | Se calcula solo; no se aplica solo. | Siempre hay validación humana (FR-036). |
+| 5 | Cambio de precio | Precio actual → precio nuevo y diferencia | Informativo. | Se registra quién aprueba, cuándo y los dos precios (FR-034). |
+| 6 | Fecha de efecto | Fecha desde la que aplica | Editable antes de aprobar. | No se emiten facturas retroactivas (FR-036.1). |
+| 7 | Botones «Aprobar» y «Rechazar» | Comentario | Aprobar crea la solicitud o la resuelve según el rol; rechazar mantiene la tarifa. | Si hay que aprobar por otro rol, se explica. |
+| 8 | Aviso de impacto de una corrección antigua | Meses afectados e importe potencial | El sistema calcula, pero no emite nada. | Cualquier regularización exige una acción explícita y aprobada (UC-09 E1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito (aprobada) | Nueva tarifa con fecha de efecto; las facturas anteriores no cambian. | UI-14. |
+| Dato no disponible | La revisión queda pendiente y avisa al responsable. | Introducir el dato más tarde. |
+| Rechazada | Se mantiene la tarifa actual. | UI-14. |
+| Corrección de una revisión anterior | Aviso (8) con impacto. | UI-10 para aprobar la regularización. |
+
+### UI-15 · Asignación de clientes y acciones masivas
+- **Actor(es):** Administrador y superadministrador
+- **Requisitos y casos de uso:** UC-03 · FR-008, FR-013 a FR-016, FR-014.1, FR-026, FR-122 a FR-124, NFR-13, RB-12
+- **Acceso:** Menú «Asignaciones» o «Reasignar» en la ficha (UI-05); también al desactivar un usuario con clientes (UI-21).
+- **Objetivo:** Asignar y reasignar titular y suplente de uno o varios clientes, activar al suplente cuando el titular falta y hacerlo con control previo y resultado claro.
+
+![Boceto UI-15](prototipos/UI-15-asignaciones.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Selección múltiple | Casillas por fila y «seleccionar todos los filtrados» | Activa la barra de acciones. | Se indica si la selección es de la página o de todos los filtrados. |
+| 2 | Barra de acciones masivas | Número de elementos afectados | Reasignar, etiquetar o exportar la selección. | Siempre muestra a cuántos afecta antes de ejecutar (FR-123). No existe acción masiva «marcar como pagadas». |
+| 3 | Selector de titular y suplente | Dos usuarios operativos distintos | Búsqueda por nombre. | «Elige dos usuarios distintos» si falta uno o coinciden (UC-03 E1). |
+| 4 | Resumen de impacto | Clientes y tareas pendientes que se transferirán al nuevo titular | Solo informativo. | El histórico seguirá indicando quién hizo cada acción (FR-016). |
+| 5 | Botón «Confirmar reasignación» | — | Ejecuta en segundo plano y abre el resultado. | Pide confirmación explícita porque es sensible; se deshabilita al pulsar (NFR-10). |
+| 6 | Resultado con éxitos y errores | Contadores y detalle por cliente con motivo | Los errores permiten reintentar solo los fallidos. | Un error en un cliente no detiene los demás (UC-03 E2). |
+| 7 | «Activar suplente» | Cliente y motivo (baja, vacaciones, fallo) | El suplente asume la gestión sin perder la titularidad. | Queda registrado (FR-014.1). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Resultado «20 correctas»; tareas transferidas. | UI-15 con los clientes actualizados. |
+| Éxito parcial | Resultado «18 correctas · 2 con error» y motivo por cliente. | Reintentar los fallidos. |
+| Mismo usuario como titular y suplente | No se permite guardar y se explica la regla. | Corregir selección. |
+| Cancelación | No se cambia nada. | UI-15. |
+
+### UI-16 · Informes y exportaciones
+- **Actor(es):** Administrador y superadministrador (el operativo exporta solo sus clientes desde los listados)
+- **Requisitos y casos de uso:** UC-25 (con UC-24 para exportar desde listados) · FR-090 a FR-093, FR-100 a FR-102, FR-111, NFR-11
+- **Acceso:** Menú «Informes».
+- **Objetivo:** Generar un informe con filtros claros, obtenerlo en segundo plano si es grande y descargarlo sabiendo con qué datos y a qué hora se generó.
+
+![Boceto UI-16](prototipos/UI-16-informes.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Catálogo de informes | Antigüedad de deuda, facturación por periodo, cobros, clientes en riesgo, actividad por usuario | Seleccionar uno abre sus filtros. | Cada administrador solo ve los informes de su ámbito. |
+| 2 | Filtros | Periodo, cliente, responsable, estado, rango | Se validan antes de generar. | Un periodo inválido (inicio posterior al fin) se marca en el campo (FR-091). |
+| 3 | Vista previa y totales | Primeras filas y total de registros e importes | Indica la hora de generación y los criterios aplicados. | Los totales coinciden con el dashboard (UI-17) para el mismo criterio (AD-11). |
+| 4 | Formato de exportación | CSV o PDF | Se elige antes de exportar. | Las exportaciones respetan los permisos del usuario (FR-093). |
+| 5 | Botón «Generar y exportar» | — | Si el volumen es grande se genera en segundo plano y se avisa al terminar. | Se deshabilita al pulsar (NFR-10). |
+| 6 | Mis exportaciones | Nombre, hora, formato, estado y descarga | Descarga cuando está lista; las caducadas se regeneran. | Las exportaciones masivas de datos sensibles quedan auditadas (FR-101); llevan fecha, filtros y usuario (FR-100). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Archivo listo con marca de hora y criterios. | Descarga desde (6). |
+| Informe grande | Mensaje «Te avisaremos cuando esté listo» y fila «En proceso». | Notificación al terminar (UI-12). |
+| Filtros inválidos | Campo marcado con el motivo. | Corregir y repetir. |
+| Sin resultados | Mensaje «No hay datos para estos filtros». | Ampliar filtros. |
+
+### UI-17 · Dashboard financiero
+- **Actor(es):** Administrador y superadministrador
+- **Requisitos y casos de uso:** UC-26 · FR-094 a FR-098, NFR-06, NFR-12, AD-11
+- **Acceso:** Menú «Dashboard financiero».
+- **Objetivo:** Ver de un vistazo la salud financiera y poder explicar cada cifra: de dónde sale, con qué criterio y con qué facturas.
+
+![Boceto UI-17](prototipos/UI-17-dashboard.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Selector de periodo | Mes, trimestre, año | Recalcula todas las cifras. | Fecha y hora del último cálculo visibles. |
+| 2 | Cifras clave | Facturado, cobrado, pendiente, vencido, % de cobro | Cada cifra es pulsable. | Facturado = cobrado + pendiente: el dashboard avisa si no cuadra. |
+| 3 | Gráfico de evolución | Facturado y cobrado por mes | Pasar el ratón muestra el valor exacto. | Misma información en tabla para accesibilidad (NFR-14). |
+| 4 | Antigüedad de la deuda | Tramos 0-30, 31-60, más de 60 días | Pulsar un tramo abre el listado de facturas. | Coincide con UI-16 para el mismo periodo. |
+| 5 | Clientes con más deuda | Cliente, importe y días de retraso | Pulsar abre la ficha (UI-05). | Solo clientes dentro del ámbito del usuario. |
+| 6 | Panel «Cómo se calcula» | Definición, criterio, fecha de corte y facturas incluidas | Se abre al pulsar una cifra. | Permite a un administrador justificar cualquier número (AD-11). |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Cifras y gráficos actualizados con hora de cálculo. | UI-17. |
+| Periodo sin datos | Mensaje «No hay facturación en este periodo». | Cambiar periodo. |
+| Cálculo en curso | Indicador de carga y última cifra válida marcada como anterior. | Esperar. |
+| Cifras que no cuadran | Aviso con enlace a la comprobación de integridad (UI-23). | Revisar. |
+
+### UI-18 · Cierre de periodos
+- **Actor(es):** Administrador (cierra el periodo) y superadministrador (permiso superior para reabrirlo)
+- **Requisitos y casos de uso:** UC-27 · FR-059, FR-059.1, FR-060, RB-08
+- **Acceso:** Menú «Cierre de periodos».
+- **Objetivo:** Cerrar un periodo contable con comprobaciones previas visibles y, si es imprescindible, reabrirlo con un procedimiento excepcional auditado.
+
+![Boceto UI-18](prototipos/UI-18-cierre-periodos.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Listado de periodos | Periodo, estado (abierto, cerrado) y quién cerró | Seleccionar muestra el detalle. | — |
+| 2 | Comprobaciones previas | Facturas en borrador, envíos pendientes, cobros por conciliar, aprobaciones abiertas | Cada punto enlaza con su listado. | No se puede cerrar con comprobaciones bloqueantes en rojo. |
+| 3 | Botón «Cerrar periodo» | — | Pide confirmación explícita; efecto no reversible salvo procedimiento excepcional. | Solo administradores (FR-059). |
+| 4 | Procedimiento excepcional de reapertura | Motivo, alcance y aprobador | Registra quién, cuándo, por qué y qué cambió. | Exige permiso superior y motivo; queda en la auditoría (FR-059.1, UI-19). |
+| 5 | Aviso de periodo cerrado | Mensaje en editor y detalle de factura | Bloquea cambios económicos del periodo. | Coherente con UI-08 y UI-09. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Periodo cerrado y marcado en listados. | UI-18. |
+| Comprobación bloqueante | Botón deshabilitado con el motivo. | Resolver pendiente. |
+| Reapertura | Periodo abierto de nuevo con rastro completo. | UI-19. |
+
+### UI-19 · Auditoría
+- **Actor(es):** Administrador y superadministrador
+- **Requisitos y casos de uso:** UC-28 · FR-016, FR-025, FR-101, FR-104, FR-109, AD-09
+- **Acceso:** Menú «Auditoría» o enlace desde cualquier historial.
+- **Objetivo:** Consultar quién hizo qué, cuándo y con qué antes y después, sin posibilidad de modificar el registro.
+
+![Boceto UI-19](prototipos/UI-19-auditoria.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Filtros | Usuario, acción, entidad, cliente y fechas | Combinables; se guardan como vista. | Fechas validadas. |
+| 2 | Registro de eventos | Fecha y hora, usuario, acción, entidad, resultado | Seleccionar abre el detalle. | Solo lectura: no existen botones de edición ni borrado (AD-09). |
+| 3 | Detalle antes / después | Valores anteriores y nuevos, origen (usuario, proceso automático, API) | Enlace a la entidad afectada. | Los datos sensibles se muestran enmascarados. |
+| 4 | Exportar | CSV de los eventos filtrados | La propia exportación queda auditada. | Respeta el ámbito del usuario. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Listado filtrado con totales. | UI-19. |
+| Sin resultados | «No hay eventos con estos filtros». | Ampliar filtros. |
+| Acceso sin permiso | Mensaje de acceso denegado. | UI-02. |
+
+### UI-20 · Plantillas de correo y de documento
+- **Actor(es):** Administrador y superadministrador
+- **Requisitos y casos de uso:** UC-05 · FR-106 a FR-108, FR-108.1, NFR-22, AD-07
+- **Acceso:** Menú «Plantillas».
+- **Objetivo:** Mantener los textos de facturas y recordatorios con versiones, vista previa y variables controladas, sin alterar lo ya enviado.
+
+![Boceto UI-20](prototipos/UI-20-plantillas.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Lista de plantillas | Nombre, tipo (factura, recordatorio, impago), versión activa | Seleccionar abre el editor. | — |
+| 2 | Editor | Asunto y cuerpo con variables como `{cliente}` o `{importe}` | Insertar variable desde un selector. | Una variable desconocida se marca y no deja guardar. |
+| 3 | Vista previa con datos de ejemplo | Texto resultante con un cliente de prueba | Se actualiza al escribir. | Nunca usa datos reales de otros clientes. |
+| 4 | Historial de versiones | Versión, autor, fecha | Restaurar crea una versión nueva. | Los envíos ya hechos conservan la versión usada (AD-07). |
+| 5 | Botón «Publicar versión» | — | La nueva versión se usa en los próximos envíos. | Requiere permiso de administrador. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Nueva versión activa. | UI-20. |
+| Variable desconocida | Error en el editor con la variable señalada. | Corregir. |
+| Restaurar versión | Se crea versión nueva a partir de la antigua. | UI-20. |
+
+### UI-21 · Usuarios y roles
+- **Actor(es):** Superadministrador
+- **Requisitos y casos de uso:** UC-02 y UC-03 · FR-003, FR-004, FR-006, FR-007, FR-013, FR-008, FR-014 a FR-016, NFR-15, RB-12
+- **Acceso:** Menú «Usuarios y roles».
+- **Objetivo:** Crear usuarios, asignar rol y ámbito y dar de baja a alguien sin dejar clientes huérfanos.
+
+![Boceto UI-21](prototipos/UI-21-usuarios-roles.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Lista de usuarios | Nombre, rol, estado, clientes asignados, último acceso | Filtros por rol y estado. | — |
+| 2 | Formulario de usuario | Nombre, correo, rol | Crear o editar; el alta envía invitación. | Un correo ya registrado se rechaza con el motivo. |
+| 3 | Permisos efectivos | Resumen de lo que puede hacer el rol | Solo lectura. | Los roles son fijos: operativo, administrador, superadministrador. |
+| 4 | Desactivar usuario | Clientes que tiene asignados | Si tiene clientes, abre la reasignación (UI-15) antes de desactivar. | Nunca quedan clientes sin titular (UC-03, A-04). |
+| 5 | Aviso de último superadministrador | Motivo | Impide desactivar o degradar al único superadministrador. | Evita perder el control del sistema. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Usuario creado o desactivado; invitación enviada. | UI-21. |
+| Correo duplicado | Error en el campo. | Corregir. |
+| Usuario con clientes | Se pide reasignar primero. | UI-15. |
+
+### UI-22 · Configuración del sistema
+- **Actor(es):** Superadministrador
+- **Requisitos y casos de uso:** UC-04 (con UC-09 para la tabla de tarifas) · FR-002, FR-022, FR-052, FR-072, FR-086, FR-102 a FR-105, NFR-08, RB-01, RB-04, RB-13
+- **Acceso:** Menú «Configuración».
+- **Objetivo:** Ajustar sin tocar código las tarifas, plazos, umbrales de aprobación y recordatorios, dejando constancia de cada cambio.
+
+![Boceto UI-22](prototipos/UI-22-configuracion.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Pestañas de configuración | Tarifas, Plazos y recordatorios, Umbrales de aprobación, Datos de la empresa | Cambian la sección. | — |
+| 2 | Tabla de tarifas por rango | Rango, facturación mínima y máxima, precio mensual | Editar fila; nuevas tarifas aplican hacia delante. | Cambiar una tarifa no modifica facturas existentes. |
+| 3 | Plazos y recordatorios | Plazo general de vencimiento, días entre recordatorios y máximo de avisos | Editable con valores válidos. | Los tiempos de los avisos de pago solo los configura el superadministrador (FR-072). |
+| 4 | Umbrales de aprobación | Descuento máximo del administrador e importe máximo sin aprobación | Editable. | Un umbral negativo o vacío se rechaza. |
+| 5 | Motivo del cambio | Texto | Se guarda en auditoría. | Obligatorio al guardar. |
+| 6 | Botón «Guardar cambios» | — | Aplica y registra antes y después. | Pide confirmación porque afecta a toda la operación. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Parámetros guardados y auditados. | UI-22. |
+| Valor inválido | Campo marcado con el motivo. | Corregir. |
+| Sin motivo | El botón guardar permanece deshabilitado. | Escribir motivo. |
+
+### UI-23 · Salud del sistema
+- **Actor(es):** Administrador y superadministrador
+- **Requisitos y casos de uso:** UC-29 (monitorizar) y UC-30 (API) · FR-110, FR-112, FR-113, FR-114, FR-114.1, NFR-18, NFR-21, NFR-26, NFR-28, NFR-33, AD-12
+- **Acceso:** Menú «Salud del sistema».
+- **Objetivo:** Saber si los trabajos automáticos, las integraciones simuladas y la API para consultar deuda funcionan, y detectar incoherencias.
+
+![Boceto UI-23](prototipos/UI-23-salud-sistema.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Resumen de estado | Estado general y hora de comprobación | Se actualiza solo. | Un fallo se muestra con texto y color. |
+| 2 | Trabajos automáticos | Generación mensual, recordatorios, vencimientos: última ejecución y resultado | «Reintentar» solo si falló. | Un trabajo repetido no duplica facturas ni avisos (NFR-10). |
+| 3 | Integraciones | Correo, pasarela de pago simulada, API de consulta de deuda | Estado y última llamada. | El fallo de una no detiene las demás. |
+| 4 | Comprobación de integridad | Facturado = cobrado + pendiente; números de factura sin huecos | Se ejecuta bajo demanda y de noche. | Una incoherencia abre una incidencia. |
+| 5 | Cola de envíos | Pendientes, fallidos y reintentos | Enlace a las facturas afectadas. | Visible solo para administradores. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Todo en verde con hora de comprobación. | UI-23. |
+| Trabajo fallido | Estado en rojo, reintento y aviso. | Reintentar. |
+| Incoherencia | Aviso con enlace a la incidencia. | UI-13. |
+
+### UI-M1 · Vista móvil: trabajo diario, búsqueda y aprobaciones
+- **Actor(es):** Usuario operativo (UI-02m, UI-03m) y administrador (UI-10m)
+- **Requisitos y casos de uso:** UC-23, UC-24 y UC-16 · FR-084, FR-087 a FR-089, FR-036, FR-050, FR-070, FR-079, FR-080, NFR-24, NFR-14, UR-32
+- **Acceso:** Navegador del móvil con la misma sesión; menú inferior de cinco accesos.
+- **Objetivo:** Mostrar que lo imprescindible en movilidad (qué hacer hoy, encontrar un cliente y aprobar) funciona en pantalla pequeña.
+
+![Boceto UI-M1](prototipos/UI-M1-movil-a.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | UI-02m Trabajo diario | Contadores y lista de tareas del día en tarjetas | Pulsar abre la ficha o la factura. | Un solo flujo vertical; botones de 44 px mínimo. |
+| 2 | UI-03m Búsqueda | Campo único y resultados en tarjetas | Pulsar abre la ficha. | Misma búsqueda que en escritorio, sin columnas. |
+| 3 | UI-10m Aprobación | Antes y después en tarjeta y botones Aprobar o Rechazar a ancho completo | Resolver desde el móvil. | Mismos controles y avisos que UI-10, incluida la separación de funciones. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Misma respuesta que en escritorio. | Misma pantalla. |
+| Sesión caducada | Redirige al acceso (UI-01). | Volver tras entrar. |
+
+### UI-M2 · Vista móvil: detalle de factura y conciliación
+- **Actor(es):** Usuario operativo y administrador
+- **Requisitos y casos de uso:** UC-12, UC-13, UC-17 · FR-061 a FR-065, FR-066 a FR-069, NFR-24, NFR-14, UR-32
+- **Acceso:** Desde el listado de trabajo diario o una notificación en el móvil.
+- **Objetivo:** Mostrar que se puede consultar el estado de una factura y conciliar un cobro desde el móvil, con los tres estados visibles.
+
+![Boceto UI-M2](prototipos/UI-M2-movil-b.png)
+
+| Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | UI-09m Detalle de factura | Tres estados en insignias, importes y botón de reenvío | Reenviar y pausar seguimiento a ancho completo. | Los estados siguen siendo independientes y con texto, no solo color. |
+| 2 | UI-11m Conciliación | Movimiento y candidatas en tarjetas | Elegir factura candidata. | La diferencia de importe se muestra en rojo y con texto. |
+
+| Situación | Respuesta de la interfaz | Destino o recuperación |
+| :--- | :--- | :--- |
+| Éxito | Misma respuesta que en escritorio. | Misma pantalla. |
+| Acción no permitida por rol | El botón no aparece, con texto explicativo. | — |
+
+## 5. Decisiones de usabilidad y accesibilidad
+
+| Principio | Decisión concreta | Pantalla(s) |
+| :--- | :--- | :--- |
+| Consistencia y estándares (NFR-32) | Misma estructura en todas las pantallas: menú lateral por bloques, buscador y campana arriba, migas, título y acciones principales a la derecha (una sola acción primaria en azul). Los estados usan siempre las mismas insignias (verde correcto, ámbar aviso, rojo error, azul informativo, gris neutro). Los términos son los del negocio (titular, suplente, emitir, rectificar, conciliar). | Todas |
+| Visibilidad del estado y feedback | Una factura muestra tres estados independientes (documento, entrega, cobro; A-14, RB-18) para que nadie confunda «enviada» con «cobrada». Los envíos distinguen original y reintento. Los procesos largos (importar, informes, reasignar) muestran progreso y resultado con éxitos y errores (FR-124). Cada cifra del dashboard indica fecha y hora de cálculo. | UI-07, UI-09, UI-15, UI-16, UI-17 |
+| Prevención de errores | Los botones sensibles se deshabilitan tras pulsar (NFR-10); las acciones masivas muestran a cuántos afectan y piden confirmación (NFR-13, FR-123); se bloquea emitir con datos fiscales incompletos pero un importe atípico solo avisa (FR-054, Q-05); la autoaprobación se impide con explicación (UC-16 E1); no se puede cerrar una incidencia sin resolución (UC-20 E1); un archivo ejecutable se rechaza con los formatos permitidos (NFR-25). | UI-08, UI-10, UI-13, UI-15 |
+| Reconocer antes que recordar | Valores por defecto (país, moneda, vencimiento y tarifa sugerida, FR-121); buscador de conceptos frecuentes (FR-046); candidatas de conciliación con el motivo de la coincidencia; explicación «por qué requiere aprobación». | UI-04, UI-06, UI-08, UI-10, UI-11 |
+| Eficiencia y simplicidad (NFR-04) | La pantalla de trabajo diario agrupa lo que requiere acción hoy; el buscador global (`Ctrl K`) lleva a cualquier cliente o factura; el borrador puede guardarse y recuperarse (FR-119); las tareas habituales parten de UI-02 sin pasar por menús intermedios. | UI-02, UI-03, UI-08 |
+| Control del usuario y salida de emergencia | Toda acción tiene cancelar sin pérdida de datos; una conciliación errónea se puede revertir con motivo y trazabilidad (FR-069.1); la pausa de recordatorios tiene fecha de revisión (FR-075). | UI-04, UI-08, UI-09, UI-11 |
+| Accesibilidad (NFR-14) | Uso completo con teclado (orden de tabulación lógico, foco visible), contraste suficiente, nunca solo color: cada estado lleva texto, los errores van junto al campo con descripción y el gráfico del dashboard tiene su tabla equivalente. Campos con etiqueta visible. | Todas |
+| Móvil (NFR-24, UR-32) | Menú inferior de cinco accesos, tarjetas en una columna, botones de al menos 44 px y acciones principales a ancho completo. Misma información y mismas reglas que en escritorio. | UI-M1, UI-M2 |
+| Idioma y fechas (NFR-22, NFR-23) | Interfaz en español; fechas y horas con zona horaria única y formato dd/mm/aaaa; las plantillas pueden existir en español e inglés. | UI-20 y todas |
+
+## 6. Coherencia con el diseño del sistema
+
+La tabla relaciona cada caso de uso con la pantalla y la acción que lo ejecuta y con la operación o componente del diseño que la soporta. Las referencias a `PD-xx` son los patrones de la Entrega 3 (`PatronesDiseno.md`); las marcas `U-xx` son las ampliaciones del modelo que ha exigido la interfaz (`cambios_entrega2.md`).
+
+| Caso de uso | Pantalla y acción | Componente / operación del diseño (Entrega 2 y 3) | Requisito |
+| :--- | :--- | :--- | :--- |
+| UC-01 Autenticarse | UI-01 · Entrar / recuperar contraseña | `Usuario.autenticar()`, sesión con expiración; la API usa `MiddlewareApiAuth` (DS-08) | FR-001, FR-002, FR-005, NFR-15, NFR-29 |
+| UC-02 Gestionar usuarios y roles | UI-21 · Guardar usuario | `Usuario`, `Usuario.tienePermiso()` | FR-003, FR-004, FR-006, FR-007 |
+| UC-03 Asignación de clientes | UI-15 · Confirmar reasignación; Activar suplente | `ReasignarClienteComando`, `ActivarSuplenteComando` (PD-09); `Cliente.responsablePrincipal/Suplente`; `DELEGACION_CLIENTE` (U-03) | FR-008, FR-013 a FR-016, FR-014.1, FR-122 a FR-124 |
+| UC-04 Configurar el sistema | UI-22 · Guardar cambios | `Configuracion.actualizarValor()`, `TarifaRango`, `SerieFacturacion` | FR-052, FR-072, FR-102 a FR-105 |
+| UC-05 Plantillas | UI-20 · Publicar versión | `PlantillaComunicacion.renderizar()` y versión; el envío conserva plantilla y versión (AD-07) | FR-106 a FR-108 |
+| UC-06 Gestionar clientes | UI-04 · Guardar; UI-05 · ficha | `Cliente.validarDatosFiscales()`, `ClienteContacto`; borradores en `BORRADOR_FORMULARIO` (U-09) | FR-017 a FR-026, FR-119 a FR-121 |
+| UC-07 Importar CSV | UI-07 · Importar | DS-07, `EJECUCION_PROCESO`, ejecución en segundo plano (NFR-11) | FR-027 a FR-030 |
+| UC-08 Gestionar suscripción | UI-06 · Guardar / pausar | `Suscripcion.calcularImportePeriodo()` con `IEstrategiaCalculoTarifa` (PD-02) | FR-037 a FR-043 |
+| UC-09 Revisar rango anual | UI-14 · Aprobar / rechazar | `RevisionTarifa` (U-04), `SolicitudAprobacion`, `TarifaRango.aplicaA()` | FR-032, FR-034 a FR-036.1 |
+| UC-10 Baja y reactivación | UI-05 · Solicitar baja / reactivar | `Cliente.solicitarBaja()`, `Cliente.reactivar()`, `EstadoCliente` | FR-113 a FR-118 |
+| UC-11 Facturas puntuales y presupuestos | UI-08 · Guardar borrador / Convertir en factura | `FacturaPuntualFactory`, `FacturaDesdePresupuestoFactory` (PD-03), `Presupuesto` (U-01), `CatalogoConcepto` (U-02), `Factura.agregarLinea()` | FR-010, FR-044 a FR-047, FR-058 |
+| UC-12 Emitir factura | UI-08 · Emitir y enviar | DS-01, `IEstadoFactura.emitir()` (PD-01), `SerieFacturacion.asignarSiguienteNumero()`, `IDocumentoPDF` (PD-07), `ServicioFacturacionProxy` → `FacturacionFacade.emitirYEnviarFactura()` (PD-08, PD-10) | FR-051 a FR-057, NFR-10, NFR-12, NFR-17 |
+| UC-13 Enviar y gestionar entregas | UI-09 · Reenviar / Corregir contacto | `ICanalMensajeria` (PD-06), `Envio.esReintento()` | FR-061 a FR-065 |
+| UC-14 Facturas recurrentes | UI-02 (avisos) y UI-23 (reintento del trabajo) | DS-02, `FacturaRecurrenteFactory`, workers | FR-040, FR-044, NFR-09, NFR-21 |
+| UC-15 Rectificar factura | UI-09 · Rectificar → UI-08 en modo rectificativa | `FacturaRectificativaFactory`, `IEstadoFactura.rectificar()`, DS-05 | FR-048 a FR-050, FR-060 |
+| UC-16 Aprobaciones | UI-10 · Aprobar / Rechazar / Reasignar | `SolicitudAprobacion.aprobar()/rechazar()`, DS-05 | FR-036, FR-050, FR-070, FR-079, FR-080 a FR-080.2 |
+| UC-17 Conciliar cobros | UI-11 · Elegir factura / Revertir | DS-03, `IConsultarCobroExterno` (PD-05), `ConciliarCobroComando` (PD-09), `Cobro.revertir()` | FR-066 a FR-069.1 |
+| UC-18 Recordatorios e impagos | UI-09 · Pausar seguimiento | DS-04, `Factura.pausarSeguimiento()` (U-06) | FR-071 a FR-075, FR-077 |
+| UC-19 Cancelar deuda incobrable | UI-09 · Declarar incobrable | `Factura.cancelarPorIncobrable()`, aprobación (UC-16) | FR-070, FR-070.1 |
+| UC-20 Incidencias | UI-13 · Cerrar incidencia | `Incidencia.cerrar()`, DS-06 | FR-076 a FR-078 |
+| UC-21 Comentarios y adjuntos | UI-09 y UI-13 · Comentar / Subir adjunto | `Comentario`, `Adjunto`, DS-06 | FR-125 a FR-127, NFR-16, NFR-25 |
+| UC-22 Notificaciones y alertas | UI-12 · Marcar leída / preferencias | `Notificacion`, `RecibeNotificacion.marcarLeida()`, `NotificacionObserver` (PD-04), `PREFERENCIA_NOTIFICACION` y `ALERTA_CONFIGURABLE` (U-08) | FR-081 a FR-083, FR-085 |
+| UC-23 Trabajo diario | UI-02 | Consulta agregada de facturas, cobros, aprobaciones y tareas del usuario | FR-084, NFR-04 |
+| UC-24 Buscar y filtrar | UI-03 y buscador global | Consultas sobre `Cliente`, `Factura`, `Contacto` | FR-087 a FR-089 |
+| UC-25 Informes y exportar | UI-16 · Generar y exportar | `Exportacion` (U-07), `CabeceraAuditoriaDecorator` (PD-07), proceso en segundo plano | FR-090 a FR-093, FR-100 a FR-102 |
+| UC-26 Dashboard | UI-17 | Consultas sobre los mismos datos que los informes con detalle por cifra (AD-11) | FR-094 a FR-098 |
+| UC-27 Cerrar periodos | UI-18 · Cerrar / reabrir | `PeriodoCierre` (U-05) y comprobación en `ServicioFacturacionProxy` (PD-10) | FR-059, FR-059.1, FR-060 |
+| UC-28 Auditoría | UI-19 · Consultar / exportar | `AuditoriaLog` y `AuditoriaObserver` (PD-04), tabla sin UPDATE/DELETE (AD-09) | FR-101, FR-109 |
+| UC-29 Monitorizar el sistema | UI-23 | `EJECUCION_PROCESO`, cola de envíos y comprobación de integridad | FR-110, FR-112, NFR-33 |
+| UC-30 API | Contrato de interfaz del sistema (abajo) | DS-08, `ServicioFacturacionProxy` (PD-10), `FacturacionFacade` | FR-113, FR-114, FR-114.1 |
+
+### Contrato de interfaz del sistema: API de consulta y solicitudes (UC-30)
+
+No es un artefacto exigido por separado; se documenta porque la interfaz de usuario y la API comparten servicios (AD-12) y la API no puede saltarse las reglas de la interfaz (FR-114.1). Los campos concretos son una propuesta mínima y se cerrarán en la implementación.
+
+- **Operación 1 · Consultar estado de deuda de un cliente**
+  - **Proveedor / consumidor:** Turbine (`ApiExternaRouter` → `ServicioFacturacionProxy` → `FacturacionFacade.consultarEstadoDeudaCliente`) / sistema externo autorizado (por ejemplo, Brain).
+  - **Entradas:** NIF del cliente (texto, formato fiscal, parámetro de consulta); credencial de API en cabecera (origen: clave emitida a ese sistema).
+  - **Salidas:** resumen mínimo en JSON con el NIF, el total pendiente y la lista de facturas emitidas, no incobrables, con saldo pendiente (número, vencimiento, saldo) (DS-08, subflujo A). Código 200.
+  - **Precondiciones / Postcondición:** credencial válida y dentro del límite de peticiones; el cliente existe y entra en el ámbito de esa credencial. La consulta queda auditada (`CONSULTA_API_EXTERNA`); no se modifica ningún dato.
+  - **Errores:** 401 credenciales inválidas; 429 límite excedido (DS-08 E1, E2); 404 cliente inexistente.
+- **Operación 2 · Notificar una solicitud de baja de un cliente**
+  - **Proveedor / consumidor:** igual que la anterior, mediante `registrarSolicitudBajaExterna`.
+  - **Entradas:** NIF del cliente y motivo (texto); credencial de API.
+  - **Salidas:** identificador de la solicitud creada en estado pendiente (código 201).
+  - **Precondiciones / Postcondición:** credencial con permiso de crear solicitudes; el cliente existe y su estado admite la baja. Se crea una `SolicitudAprobacion` de tipo baja y un usuario interno la resuelve en UI-10 (la API no puede dar de baja directamente).
+  - **Errores:** 401, 429 y 409 si el estado del cliente no es compatible.
+
+## 7. Revisión del diseño
+
+**Método.** Revisión interna del equipo en tres pasadas sobre los bocetos: (1) contraste con la especificación (casos de uso y sus flujos alternativos y excepciones, requisitos y reglas de negocio); (2) contraste con el modelo de datos y de clases de la Entrega 2; (3) inspección con una lista de comprobación basada en las heurísticas de usabilidad de Nielsen y en NFR-14. No se han realizado pruebas con usuarios ni evaluación con personas externas; los hallazgos siguientes proceden de esas inspecciones.
+
+| Nº | Problema detectado | Cambio realizado | Dónde |
+| :--- | :--- | :--- | :--- |
+| H-01 | El modelo de la Entrega 2 no soportaba lo que la interfaz necesita. Al dibujar UI-05, UI-08, UI-09, UI-12, UI-14, UI-16 y UI-18 aparecían datos sin entidad: presupuestos, catálogo de conceptos, activación del suplente con registro, campaña de revisión de tarifas, periodos de cierre, pausa del seguimiento de cobro por factura, exportaciones y preferencias y alertas de notificación. | Se añaden las entidades y clases U-01 a U-09 al modelo ER y al diagrama de clases actualizados. Los presupuestos, el catálogo y la delegación estaban explícitamente pospuestos en la Entrega 2 (`modelo_datos.md`, «Alcance y exclusiones»); su requisito (FR-058, FR-046, FR-014.1) sigue vigente y la interfaz los exige. | `entrega2_updated/` |
+| H-02 | La Entrega 2 modelaba el suplente como opcional, contra A-04 y RB-12 (incoherencia ya señalada en `cambios_entrega1.md`). En UI-04, UI-05 y UI-15 el suplente es obligatorio. | `responsableSuplenteId` pasa a obligatorio (`NOT NULL`, cardinalidad 1) en ER y clases (K-01). | `entrega2_updated/` |
+| H-03 | Una factura con un único estado confundía «enviada», «vencida» y «pagada». | UI-09 muestra tres estados independientes con texto; «pagada» solo con cobro conciliado. | UI-09, UI-02 |
+| H-04 | Las operaciones sensibles (reasignar 20 clientes, revertir una conciliación) no tenían una forma común de ejecutarse con confirmación, resultado parcial y reintento. | Se aplica el patrón Command (PD-09) y se diseñan los resultados con éxitos y errores. | UI-11, UI-15 |
+| H-05 | El control de acceso estaba repartido entre la interfaz y la API; riesgo de que la API se saltase las reglas. | Se centraliza en un Protection Proxy (PD-10) común a ambas. | Arquitectura |
+| H-06 | Primera versión de los bocetos con elementos solapados, textos truncados, marcas que no coincidían con la tabla de elementos y estados indicados solo por color. | Se rehicieron los bocetos; un verificador automático comprueba que cada marca dibujada tiene su fila en la tabla; todos los estados llevan texto. | Todos los bocetos |
+| H-07 | Durante la redacción se detectaron identificadores de requisitos y casos de uso mal asociados en algunas pantallas de administración. | Se contrastaron todas las referencias con `requisitos.md` y `casos-uso-especificacion.md` y se corrigieron. | UI-16 a UI-23 |
+| H-08 | La aprobación desde el móvil podía parecer un flujo distinto. | UI-M1 conserva el mismo contenido, avisos y separación de funciones que UI-10. | UI-M1 |
+
+**Cuestiones abiertas que afectan a la interfaz** (no se han resuelto con el cliente): A-16 (regla de prorrateo, propuesta pendiente de validar; UI-06 muestra el cálculo antes de confirmar, FR-042, de modo que un cambio de regla solo afecta a la estrategia PD-02) y Q-02, Q-03, Q-09 y Q-11 de la Entrega 1 (por ejemplo, tiempo de inactividad de sesión y número de intentos fallidos, que UI-01 muestra con valores configurables pero sin cifra fija).
+
+---
+
+# Patrones de diseño
+
+**Equipo:** Hienitas  
+**Proyecto:** Sistema interno de facturación y cobros de Turbine  
+**Versión:** 1.0 (Entrega 3, 11/12/2026)  
+
+## 1. Resumen
+
+Se documentan diez aplicaciones de patrones GoF (nueve patrones; Adapter se aplica en dos lugares). Siete ya estaban en el diagrama de clases de la Entrega 2 y aquí se justifican, detallan y se ponen a prueba con la interfaz; dos son nuevos (Command y Protection Proxy) porque el diseño de la interfaz los ha hecho necesarios; y Factory Method se amplía con un creador nuevo. No se ha usado ningún patrón por cumplir una cuota: los que no resolvían un problema de este sistema (Singleton, Builder, Composite, Mediator...) se han descartado.
+
+| ID | Patrón | Categoría | Problema concreto | Elemento afectado | Estado | ¿Indispensable para las reglas actuales? |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PD-01 | State | Comportamiento | El ciclo de vida del documento de factura (borrador a rectificada) cambia lo que se puede hacer sobre ella | `Factura`, `IEstadoFactura` | Entrega 2, detallado | **Indispensable.** Seis estados con operaciones permitidas distintas (A-14, aprobación y rectificación). |
+| PD-02 | Strategy | Comportamiento | La regla de cálculo de la cuota (estándar, prorrateo de alta, excepción comercial) puede cambiar (A-16 sin validar) | `Suscripcion`, `IEstrategiaCalculoTarifa` | Entrega 2, detallado | **Justificado por incertidumbre (A-16).** Hoy bastaría una función parametrizada; se mantiene Strategy mientras la regla no esté validada (véase PD-02). |
+| PD-03 | Factory Method | Creacional | Hay varios tipos de factura con reglas de creación distintas, y ahora se crean también desde un presupuesto aceptado | `FacturaFactory` y creadores | Entrega 2, ampliado | **Indispensable.** Cuatro orígenes de factura con reglas de creación distintas (recurrente, puntual, rectificativa, desde presupuesto). |
+| PD-04 | Observer | Comportamiento | Un mismo hecho (pago conciliado, factura emitida) debe notificar y auditarse sin acoplar el negocio a ambas funciones | `GestorEventosDominio` | Entrega 2, detallado | **Indispensable para notificar;** la auditoría NO depende del Observer: se escribe en la misma transacción (AD-09). Extensión: resumen semanal. |
+| PD-05 | Adapter | Estructural | La pasarela de pagos es externa (simulada hoy, real mañana) y no debe condicionar el dominio | `IConsultarCobroExterno`, `StripeSimuladoAdapter` | Entrega 2, detallado | **Indispensable.** Stripe es simulado por requisito (A-11, NFR-27) y debe poder sustituirse. |
+| PD-06 | Adapter | Estructural | Correo y WhatsApp tienen protocolos distintos y se pueden sustituir | `ICanalMensajeria` | Entrega 2, detallado | **Indispensable.** Correo y WhatsApp (FR-062) son canales con protocolo distinto; ambos son requisito. |
+| PD-07 | Decorator | Estructural | El PDF se compone con añadidos opcionales (marca de agua de borrador, cabecera de auditoría) según el contexto | `IDocumentoPDF` | Entrega 2, detallado | **Extensión prevista / simplificable.** Solo hay dos añadidos opcionales; un indicador en la generación bastaría hoy (véase PD-07). |
+| PD-08 | Facade | Estructural | La interfaz web, los trabajos automáticos y la API necesitan operaciones de negocio coherentes sin conocer los subsistemas | `FacturacionFacade` | Entrega 2, detallado | **Indispensable.** Tres clientes (interfaz, trabajos, API) necesitan las mismas operaciones. |
+| PD-09 | Command | Comportamiento | Acciones masivas y reversibles (reasignar 20 clientes, revertir una conciliación) con resultado parcial y reintento | `IComandoOperacion`, `EjecutorDeLote` | Nuevo en Entrega 3 | **Indispensable** para el lote con resultado parcial (UC-03 E2); la reversión solo aplica a la conciliación (FR-069.1). |
+| PD-10 | Protection Proxy | Estructural | El acceso por rol, ámbito y periodo cerrado debe aplicarse igual desde la interfaz y la API | `ServicioFacturacionProxy` | Nuevo en Entrega 3 | **Indispensable.** RB-12, FR-060 y FR-114.1 exigen la misma comprobación en interfaz y API. |
+
+**Descartados tras analizarlos:** Singleton (la numeración segura de facturas se resuelve con la base de datos y la concurrencia optimista, AD-10, no con una instancia única), Builder (las facturas se crean por pasos desde la interfaz, no con un constructor complejo), Template Method (los trabajos automáticos solo comparten el registro de ejecución, que cubre `EJECUCION_PROCESO`) y Composite (no hay estructuras jerárquicas en el dominio).
+
+## 2. Documentación de cada aplicación
+
+### PD-01 · State: ciclo de vida del documento de factura
+- **Contexto y trazabilidad:** `Factura`, `IEstadoFactura` y seis estados concretos. UC-11, UC-12, UC-15, UC-16 y UC-19; FR-047, FR-050, FR-054, FR-060, FR-066, A-14, RB-06 y RB-18. Pantallas UI-08 y UI-09.
+- **Problema de diseño:** Lo que se puede hacer con una factura depende de su estado: un borrador se edita, una pendiente de aprobación no, una emitida solo se rectifica o anula (RB-06). Sin el patrón, `Factura` tendría `if estado ==` repetido en `editarLineas`, `emitir`, `anular` y `rectificar`. Además A-14 separa el ciclo del documento del estado de cobro.
+- **Intención y justificación:** State convierte cada estado en una clase que sabe qué operaciones permite y a qué estado pasa. Favorece el principio abierto/cerrado y la corrección.
+- **Participantes:** Context (`Factura`), State (`IEstadoFactura`), ConcreteState (`EstadoBorrador`, `EstadoPendienteAprobacion`, `EstadoListaEmitir`, `EstadoEmitida`, `EstadoAnulada`, `EstadoRectificada`).
+- **Fuentes:** `pd-01-state-clases.puml`, `pd-01-state-estados.puml` y `pd-01-state-secuencia.puml`.
+- **Comportamiento:** Una factura con descuento atípico en `EstadoBorrador` al pulsar «Emitir y enviar» crea una `SolicitudAprobacion` y pasa a `EstadoPendienteAprobacion`. Al aprobarse pasa a `EstadoListaEmitir` y la emisión asigna serie, número, PDF y pasa a `EstadoEmitida`.
+- **Consecuencias e integración:** Transiciones válidas en un único sitio; seis clases pequeñas que mantener. Se añade a `Factura` la pausa del seguimiento de cobro (U-06), que no forma parte del estado del documento.
+
+### PD-02 · Strategy: cálculo de la cuota y del prorrateo
+- **Contexto y trazabilidad:** `Suscripcion`, `IEstrategiaCalculoTarifa` y tres estrategias. UC-08, UC-14; FR-041, FR-042, FR-042.1, FR-079, RB-02, A-16, NFR-30. Pantalla UI-06.
+- **Problema de diseño:** La cuota del primer mes (prorrateo de alta), la mensualidad estándar y los descuentos o excepciones comerciales se calculan de forma distinta. A-16 propone una regla de prorrateo ($890 \times 10 / 31 = 287,10\text{ €}$) aún sin validar con el cliente.
+- **Participantes:** Context (`Suscripcion`), Strategy (`IEstrategiaCalculoTarifa`), ConcreteStrategy (`CalculoEstandarStrategy`, `CalculoProrrateoAltaStrategy`, `CalculoExcepcionComercialStrategy`).
+- **Fuente:** `pd-02-strategy-clases.puml`.
+- **Impacto si A-16 se resuelve de otra forma:**
+
+| Si el cliente decide... | Qué cambia | Qué NO cambia |
+| :--- | :--- | :--- |
+| Prorrateo por días naturales (propuesta actual: $890 \times 10 / 31 = 287,10\text{ €}$) | Nada | Todo |
+| Prorrateo por días laborables, o por quincenas | `CalculoProrrateoAltaStrategy` y sus pruebas | `CalculoEstandarStrategy`, excepciones comerciales, UI-06, modelo de datos |
+| Sin prorrateo (cobrar mes completo o gratis el mes de alta) | Se elige `CalculoEstandarStrategy` para el alta; la clase de prorrateo se retira | Resto del diseño |
+
+### PD-03 · Factory Method: creación de los distintos tipos de factura
+- **Contexto y trazabilidad:** `FacturaFactory` y cuatro creadores. UC-11, UC-14, UC-15; FR-044, FR-058; RB-06. Pantallas UI-08 y UI-09.
+- **Participantes:** Creator (`FacturaFactory`), ConcreteCreator (`FacturaRecurrenteFactory`, `FacturaPuntualFactory`, `FacturaRectificativaFactory`, `FacturaDesdePresupuestoFactory` — nuevo), Product (`Factura`).
+- **Fuente:** `pd-03-factory-clases.puml`.
+- **Comportamiento:** Al aceptar un presupuesto y pulsar «Convertir en factura», `FacturaDesdePresupuestoFactory.crearDesde(presupuesto)` copia las líneas (instantánea), enlaza `presupuestoOrigenId` (U-01) y devuelve una `Factura` en borrador.
+
+### PD-04 · Observer: eventos de dominio, notificaciones y auditoría
+- **Contexto y trazabilidad:** `GestorEventosDominio`, `NotificacionObserver`, `AuditoriaObserver`. UC-22, UC-28; FR-081, FR-109; AD-09. Pantallas UI-12 y UI-19; DS-01 a DS-08.
+- **Participantes:** Subject (`GestorEventosDominio`), Observer (`IObservadorEvento`), ConcreteObserver (`NotificacionObserver`, `AuditoriaObserver`).
+- **Fuentes:** `pd-04-observer-clases.puml` y `pd-04-observer-secuencia.puml`.
+- **Consecuencias:** La auditoría se escribe en la misma transacción que el cambio (AD-09). En la Entrega 3 `EjecutorDeLote` (PD-09) publica también eventos de resultado de lote.
+
+### PD-05 · Adapter: pasarela de pagos simulada
+- **Contexto y trazabilidad:** `IConsultarCobroExterno`, `StripeSimuladoAdapter`. UC-17; FR-067, FR-067.1, FR-067.2; A-11, RB-17, NFR-27. Pantalla UI-11; DS-03.
+- **Participantes:** Target (`IConsultarCobroExterno`), Adapter (`StripeSimuladoAdapter`), Adaptee (`PasarelaStripeSimulada`), Client (`FacturacionFacade`).
+- **Fuente:** `pd-05-adapter-pagos-clases.puml`.
+- **Atomicidad e idempotencia (corrige la lectura de DS-03):** Garantizada por `UNIQUE (fuente, eventoExternoId)` en `COBRO` (FR-067.1) más una transacción única (`BEGIN IMMEDIATE ... COMMIT`): `INSERT COBRO` + incremento de `FACTURA.version` (AD-10) + `INSERT AUDITORIA_LOG` (AD-09). Fallo en cualquier punto → `ROLLBACK` completo. Carrera entre dos entregas simultáneas → violación de UK interpretada como `YA_PROCESADO`.
+
+### PD-06 · Adapter: canales de mensajería (correo y WhatsApp)
+- **Contexto y trazabilidad:** `ICanalMensajeria`, `EmailSimuladoAdapter`, `WhatsAppSimuladoAdapter`. UC-13; FR-061, FR-062, FR-064, FR-065; A-11, NFR-27. Pantalla UI-09; DS-01.
+- **Participantes:** Target (`ICanalMensajeria`), Adapter (`EmailSimuladoAdapter`, `WhatsAppSimuladoAdapter`), Client (`FacturacionFacade`).
+- **Fuente:** `pd-06-adapter-canales-clases.puml`.
+
+### PD-07 · Decorator: composición del PDF de factura e informes
+- **Contexto y trazabilidad:** `IDocumentoPDF`, `FacturaPDFBase`, `DocumentoPDFDecorator` y dos decoradores (`MarcaAguaBorradorDecorator`, `CabeceraAuditoriaDecorator`). UC-12, UC-25; FR-056, FR-057, FR-100; NFR-01. Pantallas UI-08 y UI-16.
+- **Fuente:** `pd-07-decorator-clases.puml`.
+
+### PD-08 · Facade: punto único de entrada a los procesos de facturación
+- **Contexto y trazabilidad:** `FacturacionFacade`. UC-12, UC-13, UC-14, UC-17, UC-30; AD-12. Todas las pantallas operativas, los workers y la API.
+- **Fuente:** `pd-08-facade-clases.puml`.
+- **Integración:** En la Entrega 3 `FacturacionFacade` implementa `IServicioFacturacion`, de modo que el Proxy (PD-10) pueda interponerse sin modificar a la fachada.
+
+### PD-09 · Command: acciones masivas y reversibles
+- **Contexto y trazabilidad:** `IComandoOperacion`, `ReasignarClienteComando`, `ConciliarCobroComando`, `ActivarSuplenteComando`, `EjecutorDeLote`. UC-03, UC-17; FR-014.1, FR-069.1, FR-122 a FR-124; NFR-10, NFR-11, NFR-13. Pantallas UI-15 y UI-11.
+- **Fuentes:** `pd-09-command-clases.puml` y `pd-09-command-secuencia.puml`.
+- **Consecuencias:** Cada comando se ejecuta en su propia transacción; el lote no es atómico por diseño (UC-03 E2: un error no detiene a los demás). `reintentarFallidos` solo reenvía los fallidos. Nuevo en la Entrega 3 (`negocio.comandos`, componente «Ejecutor de Comandos» y `DELEGACION_CLIENTE` U-03).
+
+### PD-10 · Protection Proxy: control de acceso por rol, ámbito y periodo
+- **Contexto y trazabilidad:** `IServicioFacturacion`, `ServicioFacturacionProxy`, `FacturacionFacade`. UC-01, UC-27, UC-30; RB-12, RB-08; FR-060, FR-114.1; NFR-15. Todas las pantallas operativas y la API.
+- **Fuentes:** `pd-10-proxy-clases.puml` y `pd-10-proxy-secuencia.puml`.
+- **Consecuencias:** El proxy decide antes de abrir la transacción de negocio; un acceso denegado no modifica datos y queda auditado en su propia transacción (se falla cerrado). Nuevo en la Entrega 3 (paquete `seguridad`, componente «Proxy de Acceso» y relación con `PeriodoCierre` U-05).
+
+## 3. Evolución del diseño
+
+| Artefacto anterior | Cambio | Motivo / patrón | Versión o enlace actualizado |
+| :--- | :--- | :--- | :--- |
+| `entrega2/diagramas/diagrama_clases.puml` | Añade paquete `negocio.comandos` (Command) y paquete `seguridad` (Proxy); `FacturacionFacade` implementa `IServicioFacturacion`; `FacturaDesdePresupuestoFactory` | PD-09, PD-10, PD-03 | `entrega2_updated/diagramas/diagrama_clases.puml` |
+| `entrega2/diagramas/diagrama_clases.puml` | Nuevas clases `Presupuesto`, `CatalogoConcepto`, `DelegacionCliente`, `RevisionTarifa`, `PeriodoCierre`, `Exportacion`; `Factura.pausarSeguimiento()` | Exigidas por la interfaz (U-01 a U-09); apoyan PD-03, PD-09, PD-10 | ídem |
+| `entrega2/diagramas/diagrama_clases.puml` | `Usuario 1 -- Cliente` como suplente obligatorio | Corrección K-01 (A-04, RB-12) | ídem |
+| `entrega2/diagramas/modelo_datos.puml` y `diagrama_clases.puml` | Relación Cliente–Suscripción de 1:N a 1:1 (`SUSCRIPCION.clienteId` único) | K-02 (decisión del equipo: un cliente, una suscripción) | `entrega2_updated/diagramas/modelo_datos.puml` |
+| `entrega2/diagramas/modelo_datos.puml` | Entidades `PRESUPUESTO`, `LINEA_PRESUPUESTO`, `CATALOGO_CONCEPTO`, `DELEGACION_CLIENTE`, `REVISION_TARIFA`, `PERIODO_CIERRE`, `EXPORTACION`, `PREFERENCIA_NOTIFICACION`, `ALERTA_CONFIGURABLE`, `BORRADOR_FORMULARIO`; campos de pausa en `FACTURA`; suplente obligatorio | U-01 a U-09, K-01 (respaldan PD-03, PD-09) | `entrega2_updated/diagramas/modelo_datos.puml` |
+| `entrega2/diagramas/arquitectura.puml` | Componentes «Proxy de Acceso» y «Ejecutor de Comandos» | PD-10, PD-09 | `entrega2_updated/diagramas/arquitectura.puml` |
+| `entrega2/diagramas/secuencias/ds-01` a `ds-08` | Sin cambios; el paso por el proxy (PD-10) y la ejecución por lote (PD-09) se documentan en secuencias nuevas de esta entrega | PD-09, PD-10 | `sources/pd-09-command-secuencia.puml`, `sources/pd-10-proxy-secuencia.puml` |
+
+---
+
+# Manual de usuario
+
+**Aplicación:** Turbine, sistema interno de facturación y cobros  
+**Equipo:** Hienitas  
+**Versión:** 1.0 (Entrega 3, 11/12/2026)  
+
+## 1. Introducción
+
+Turbine permite al personal interno de la empresa gestionar sus clientes y suscripciones, preparar, emitir y enviar facturas, seguir los cobros y los impagos, resolver incidencias y aprobar excepciones, y obtener informes y cifras financieras que se pueden explicar hasta el detalle. Se dirige a tres perfiles: **usuario operativo**, **administrador** y **superadministrador**. No es una pasarela de pago ni un portal para los clientes de Turbine.
+
+*Importante:* esta aplicación todavía no existe como programa ejecutable. Este manual describe el diseño de la interfaz y sus bocetos (`prototipos/`).
+
+## 2. Primer acceso
+
+Se accede con el correo corporativo y la contraseña que corresponde a la cuenta que ha creado el superadministrador. Quien no recuerde su contraseña puede pedir un enlace temporal de recuperación. Según el rol, el menú lateral mostrará: **Operación** (todos), **Administración** (administradores) y **Sistema** (superadministrador).
+
+## 3. Visión general de la interfaz
+
+- **Menú lateral (izquierda):** secciones de trabajo. La activa aparece resaltada.
+- **Buscador global (arriba):** escribe un nombre, NIF, número de factura o correo y pulsa `Ctrl K` desde cualquier pantalla.
+- **Campana (arriba a la derecha):** notificaciones; el número indica las pendientes.
+- **Cabecera de página:** migas de pan, título y acción principal a la derecha.
+- **Insignias de color con texto:** verde = correcto, ámbar = aviso, rojo = error o urgente, azul = informativo, gris = neutro.
+- **Avisos en recuadros:** los rojos impiden continuar; los ámbar avisan pero permiten seguir.
+
+## 4. Operaciones principales
+
+### A. Todos los usuarios
+- **4.1. Acceder a la aplicación y recuperar la contraseña (UI-01):** Introduce correo corporativo y contraseña y pulsa *Entrar*. Si no recuerdas la contraseña, pulsa «He olvidado mi contraseña» para recibir un enlace temporal.
+- **4.2. Empezar el día con el trabajo diario (UI-02):** Revisa los contadores superiores, abre elementos de *Requiere acción* y consulta *Mis tareas* y *Favoritos y recientes*.
+- **4.3. Buscar un cliente o una factura (UI-03):** Pulsa `Ctrl K`, elige *Clientes* o *Facturas*, ajusta filtros, guarda vistas o marca favoritos.
+- **4.4. Gestionar las notificaciones y las alertas (UI-12):** Pulsa la campana; resuelve las de *Requieren acción* (no se marcan como leídas), marca como leídas las *Informativas* y configura preferencias y alertas.
+- **4.5. Usar la aplicación desde el móvil (UI-M1, UI-M2):** Usa el menú inferior para revisar tareas, buscar clientes, aprobar solicitudes, ver facturas y conciliar cobros.
+
+### B. Usuario operativo
+- **4.6. Dar de alta un cliente (UI-04):** Pulsa *Nuevo cliente*, rellena datos comerciales/fiscales, añade al menos un contacto de facturación activo, asigna titular y suplente (distintos) y pulsa *Crear cliente*.
+- **4.7. Importar clientes desde un fichero CSV (UI-07):** Sube el CSV, mapea columnas, revisa contadores y errores, descarga errores si los hay y confirma la importación en segundo plano.
+- **4.8. Consultar la ficha de un cliente y solicitar su baja (UI-05):** Revisa saldo, pestañas y línea temporal; desde el menú `...` selecciona *Solicitar baja* indicando fecha efectiva y motivo (si hay deuda, el recobro continúa).
+- **4.9. Contratar o modificar una suscripción (UI-06):** Revisa rango y tarifa, indica fecha de inicio y excepciones comerciales, comprueba la previsualización del prorrateo y pulsa *Confirmar alta* (o *Pausar suscripción*).
+- **4.10. Preparar y emitir una factura puntual (UI-08):** Pulsa *Nueva factura*, añade líneas (o búscalas en catálogo), revisa totales y vista previa con marca «BORRADOR» y pulsa *Emitir y enviar*.
+- **4.11. Crear un presupuesto y convertirlo en factura (UI-08):** En la pestaña *Presupuesto*, añade líneas, envíalo y, al aceptarse, pulsa *Convertir en factura*.
+- **4.12. Seguir el estado de una factura y gestionar un envío fallido (UI-09):** Comprueba los tres estados independientes; ante un rebote, pulsa *Corregir contacto* y reintenta sin duplicar la factura.
+- **4.13. Pausar el seguimiento de cobro de una factura (UI-09):** Pulsa *Pausar seguimiento*, indica motivo y fecha de revisión; usa *Reanudar recordatorios* para reactivar antes.
+- **4.14. Conciliar un cobro (UI-11):** Selecciona un movimiento en *Por conciliar*, elige la factura candidata, registra conclusión si hay diferencia de importe o usa *Revertir conciliación...* con motivo si hubo error.
+- **4.15. Registrar y cerrar una incidencia, comentar y adjuntar (UI-13):** Pulsa *+ Nueva incidencia*, marca *Pausar recordatorios* si aplica, comenta con `@`, sube adjuntos (PDF/PNG/JPG) y escribe resolución para cerrar.
+- **4.16. Proponer o revisar la revisión anual de tarifa (UI-14):** Introduce facturación anual verificada, fuente y fecha, revisa el rango propuesto y fecha de efecto y pulsa *Aprobar* o *Rechazar*.
+
+### C. Administrador
+- **4.17. Aprobar o rechazar una solicitud (UI-10):** Lee por qué requiere aprobación, revisa antes/después, añade comentario (obligatorio al rechazar) y pulsa *Aprobar*, *Rechazar* o *Reasignar aprobación*.
+- **4.18. Reasignar clientes y activar al suplente (UI-15):** Filtra y selecciona clientes, pulsa *Reasignar...*, elige titular y suplente distintos y confirma; usa *Activar suplente* para suplencias puntuales.
+- **4.19. Generar un informe y exportarlo (UI-16):** Elige informe, filtros y formato (CSV/PDF), pulsa *Generar y exportar* y descárgalo desde *Mis exportaciones*.
+- **4.20. Consultar el dashboard y explicar una cifra (UI-17):** Selecciona periodo y pulsa cualquier cifra clave para abrir *Cómo se calcula* y *Ver facturas incluidas*.
+- **4.21. Cerrar un periodo (UI-18):** Revisa las comprobaciones previas, pulsa *Cerrar periodo* y confirma; para reabrir un periodo cerrado usa el procedimiento excepcional con motivo y aprobador.
+- **4.22. Consultar la auditoría (UI-19):** Filtra por usuario, acción, entidad o fechas, consulta el antes/después y exporta en CSV si es necesario.
+- **4.23. Editar una plantilla de comunicación (UI-20):** Edita asunto/cuerpo con variables válidas, comprueba la vista previa con datos de prueba y pulsa *Publicar versión* (o *Restaurar*).
+- **4.24. Comprobar la salud del sistema (UI-23):** Revisa trabajos automáticos (reintenta los fallidos), integraciones, cola de envíos y ejecuta la comprobación de integridad.
+
+### D. Superadministrador
+- **4.25. Gestionar usuarios y roles (UI-21):** Crea o edita usuarios con correo corporativo y rol fijo; al desactivar un usuario con clientes, reasígnalos antes en UI-15.
+- **4.26. Configurar el sistema (UI-22):** Ajusta tarifas, plazos, recordatorios, umbrales y datos de empresa; escribe el motivo obligatorio y guarda.
+
+## 5. Problemas frecuentes y ayuda
+
+| Problema | Qué puede hacer el usuario |
+| :--- | :--- |
+| No puedo entrar | Comprueba que usas el correo corporativo; si no lo recuerdas, usa «He olvidado mi contraseña». Si ves el aviso de bloqueo temporal, espera. Si tu cuenta está desactivada, contacta con un superadministrador. |
+| «No tienes acceso a este elemento» | El cliente o la factura no es de tu ámbito (no eres titular ni suplente). Pide a un administrador que te lo asigne o que active al suplente. |
+| No puedo emitir una factura | Lee el recuadro rojo: falta un dato fiscal o el periodo está cerrado. Completa el dato desde la ficha del cliente. |
+| Mi factura está «Pendiente de aprobación» | Requiere la aprobación de un administrador por una excepción; el motivo se muestra en la factura. |
+| El correo de una factura rebotó | Abre la factura, corrige el contacto y reintenta; el reintento no crea otra factura. |
+| Un cobro no se concilia solo | Hay varias candidatas o falta la referencia: elígela tú en Cobros. |
+| Una notificación no se deja marcar como leída | Requiere acción; se resuelve atendiendo lo que se pide. |
+| Me equivoqué al conciliar | Usa «Revertir conciliación...» con un motivo; el evento no se borra. |
+| Veo un código de incidencia en un bloque | Avisa al equipo técnico (superadministrador) indicando ese código. |
+
+## 6. Cobertura (anexo técnico breve)
+
+| Apartado | Caso de uso | Pantallas |
+| :--- | :--- | :--- |
+| 4.1 | UC-01 | UI-01 |
+| 4.2 | UC-23 | UI-02 |
+| 4.3 | UC-24 | UI-03 |
+| 4.4 | UC-22 | UI-12 |
+| 4.5 | UC-23, UC-24, UC-16, UC-13, UC-17 | UI-M1, UI-M2 |
+| 4.6 | UC-06 | UI-04 |
+| 4.7 | UC-07 | UI-07 |
+| 4.8 | UC-06, UC-10 | UI-05 |
+| 4.9 | UC-08 | UI-06 |
+| 4.10 | UC-11, UC-12 | UI-08 |
+| 4.11 | UC-11 | UI-08 |
+| 4.12 | UC-13, UC-15, UC-19 | UI-09 |
+| 4.13 | UC-18 | UI-09 |
+| 4.14 | UC-17 | UI-11 |
+| 4.15 | UC-20, UC-21 | UI-13 |
+| 4.16 | UC-09 | UI-14 |
+| 4.17 | UC-16 | UI-10 |
+| 4.18 | UC-03 | UI-15 |
+| 4.19 | UC-25 | UI-16 |
+| 4.20 | UC-26 | UI-17 |
+| 4.21 | UC-27 | UI-18 |
+| 4.22 | UC-28 | UI-19 |
+| 4.23 | UC-05 | UI-20 |
+| 4.24 | UC-29 | UI-23 |
+| 4.25 | UC-02, UC-03 | UI-21 |
+| 4.26 | UC-04, UC-09 | UI-22 |
+
+Quedan sin apartado propio, por tratarse de funciones sin pantalla de usuario: UC-14 (generación automática de facturas recurrentes, visible en Trabajo diario y Salud del sistema) y UC-30 (API para sistemas externos, documentada en el contrato de interfaz de `DisenoInterfaz.md`).
+
+---
+
+# Implementación opcional con IA
+
+**Equipo:** Hienitas · **Entrega 3 (11/12/2026)** · Se presenta conforme a las condiciones del profesorado; no sustituye a ningún artefacto obligatorio.
+
+## 1. Alcance
+
+Se implementa un prototipo vertical y acotado de las partes del diseño donde el informe de revisión de la Entrega 2 pedía precisión y donde el comportamiento es comprobable con pruebas automáticas:
+
+| Parte del diseño | Casos de uso / requisitos | Qué se implementa |
+| :--- | :--- | :--- |
+| Conciliación de cobros de pasarela (PD-05, DS-03) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Procesamiento idempotente y atómico de un evento de pago: UK `(fuente, eventoExternoId)`, transacción única cobro + versión de factura + auditoría, resultado `CONCILIADO`, `POR_CONCILIAR` o `YA_PROCESADO` |
+| Cálculo de tarifa (PD-02) | UC-08, UC-14; FR-041, FR-042; A-16 | Strategy: estándar, prorrateo de alta (propuesta A-16), excepción comercial por decoración |
+| Ciclo de vida de la factura (PD-01) | UC-12, UC-15, UC-16; A-14 | Transiciones válidas e inválidas entre estados de documento |
+| Persistencia | Modelo físico de la Entrega 2 | Subconjunto de `CLIENTE`, `FACTURA`, `COBRO`, `AUDITORIA_LOG` con las mismas restricciones (UK, `version`, auditoría de solo inserción) |
+
+**Exclusiones.** No hay interfaz gráfica, API HTTP, autenticación ni Proxy (PD-10), no hay Command (PD-09), PDF, envío de correo, planificador ni workers; los resultados de rendimiento no se miden. No se implementa el cierre de periodo (RB-08) en la conciliación. Stripe no se simula con un adaptador: el servicio recibe directamente un `EventoPago` ya traducido.
+
+## 2. Código e instrucciones de ejecución
+
+Código en `implementacion/` (repositorio https://github.com/pablorv3/Hienitas-ADAP):
+- `turbine/db.py`: esquema SQLite (subconjunto del ER de la Entrega 2)
+- `turbine/tarifas.py`: Strategy de cálculo de tarifa
+- `turbine/estados.py`: State de la factura
+- `turbine/conciliacion.py`: servicio de conciliación idempotente y atómico
+- `tests/`: 19 pruebas
+- `demo.py`: demostración
+- `requirements.txt`: solo `pytest`
+
+Requisitos: Python 3.11 o superior (probado con 3.13).
+
+```bash
+cd implementacion
+pip install -r requirements.txt  # solo para las pruebas
+python3 demo.py                  # demostración
+python3 -m pytest -v             # 19 pruebas
+```
+
+## 3. Uso de herramientas de IA
+
+- **Herramienta:** Claude (Anthropic), con acceso a las Entregas 1 y 2, al informe de revisión y a un entorno de ejecución.
+- **Tareas delegadas en la IA:** redacción del código y de las pruebas, y de este documento, a partir del diseño existente (ER, clases, DS-03, requisitos).
+- **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones; la IA no ha añadido funcionalidad nueva al diseño.
+- **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor de pruebas; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; usuario de auditoría «SISTEMA-PASARELA».
+- **Revisión humana:** Revisado por **Pablo Ruiz Valdés** (Scrum Master) el **09/12/2026**. Resultado: **aprobado**. Se ha verificado la coherencia del código con el diseño (restricciones de unicidad, auditoría de solo inserción, control de versión, estados de factura y regla de prorrateo A-16), se han aprobado las decisiones técnicas del prototipo (SQLite como motor de pruebas, saldo derivado y usuario «SISTEMA-PASARELA») y se ha comprobado la ejecución correcta de la demostración (`demo.py`) y de las 19 pruebas automáticas (`pytest`).
+
+## 4. Coherencia y validación
+
+Salida de las pruebas guardada en `implementacion/salida_pruebas.txt` (19 aprobadas) y de la demostración en `implementacion/salida_demo.txt`.
+
+| Caso de uso | Evidencia de ejecución o prueba | Resultado | Limitaciones |
+| :--- | :--- | :--- | :--- |
+| UC-17 Conciliar cobros | `test_concilia_y_deja_auditoria`, `test_pago_parcial_y_resto` | Cobro conciliado; saldo derivado y estado de cobro correctos; una auditoría por cobro | Solo un evento de un cobro por llamada |
+| UC-17 (FR-067.1) evento duplicado | `test_evento_duplicado_responde_procesado_sin_duplicar`, `test_uk_en_bd_protege_aunque_falle_la_comprobacion_previa` | Segunda entrega → `YA_PROCESADO`; un único cobro y saldo sin doble descuento; la UK protege aunque la comprobación previa no vea el cobro | — |
+| UC-17 fallo de escritura | `test_fallo_en_escritura_revierte_todo_y_reintento_funciona` | Con fallo simulado entre cobro y auditoría no queda cobro, ni auditoría, ni cambio de versión; el reintento concilia | El fallo se simula por inyección, no por caída real del disco |
+| UC-17 concurrencia | `test_entregas_simultaneas_del_mismo_evento` (6 hilos, 6 conexiones) | 1 `CONCILIADO` y 5 `YA_PROCESADO`; un solo cobro | Probado solo con SQLite; el control de versión de la factura (AD-10) se incrementa pero no se prueba un editor concurrente |
+| UC-17 (FR-068) importe distinto | `test_importe_superior_al_saldo_queda_por_conciliar`, `test_factura_desconocida_o_no_emitida_por_conciliar` | Quedan `POR_CONCILIAR`, sin cambiar saldo ni versión | Regla de importe inferior/superior simplificada; la resolución manual (UI-11) no está implementada |
+| AD-09 auditoría | `test_auditoria_es_append_only` | UPDATE y DELETE en `AUDITORIA_LOG` rechazados por triggers | No se prueba la cadena de custodia ni los permisos de BD |
+| UC-08, UC-14 / A-16 | `test_prorrateo_a16_caso_del_enunciado` y otras 4 en `test_tarifas.py` | $890 \times 10 / 31 = 287,10\text{ €}$; descuento del $10\% \rightarrow 258,39\text{ €}$ | A-16 es una propuesta pendiente de validar con el cliente; el redondeo half-up es una suposición |
+| UC-12, UC-16 estados | `test_estados.py` (5 pruebas) | Transiciones válidas aceptadas; las inválidas lanzan `TransicionInvalida` | Solo seis estados de documento; el estado de cobro se deriva en `conciliacion.py` |
+
+## 5. Desviaciones del diseño y limitaciones
+
+- **Subconjunto del ER:** solo cuatro tablas, sin `SERIE`, `LINEA_FACTURA`, `USUARIO` ni claves foráneas de usuario; `AUDITORIA_LOG.usuarioId` guarda un texto, no una FK, porque no existe `USUARIO` en el prototipo.
+- **Importes:** se guardan como texto (SQLite no tiene `DECIMAL`); en un motor relacional real serían `DECIMAL(12,2)` como en el ER.
+- **Saldo derivado:** el ER no define una columna de saldo; se calcula, por lo que el «cambio de saldo» es el propio cobro conciliado. Coherente con A-14.
+- **Adapter no implementado:** el servicio recibe un `EventoPago` ya traducido; PD-05 queda sin código.
+- **Control de versión (AD-10):** `FACTURA.version` se incrementa al conciliar, pero con `BEGIN IMMEDIATE` los escritores se serializan; el conflicto de versión está previsto en el código y no se ha probado.
+- **No cubierto:** periodos cerrados, reintento automático por un planificador, Proxy, Command, notificaciones (Observer), PDF, envío, API, interfaz. Ningún resultado de rendimiento ni de carga se afirma.
+- **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo y revisar el aislamiento transaccional de ese motor.
