@@ -859,7 +859,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 
 ## 6. Coherencia con el diseño del sistema
 
-La tabla relaciona cada caso de uso con la pantalla y la acción que lo ejecuta y con la operación o componente del diseño que la soporta. Las referencias a PD-xx son los patrones de la Entrega 3 ([`PatronesDiseno.md`](PatronesDiseno.md)); las marcas «U-xx» son las ampliaciones del modelo que ha exigido la interfaz ([`cambios_entrega2.md`](../entrega2_updated/cambios_entrega2.md)).
+La tabla relaciona cada caso de uso con la pantalla y la acción que lo ejecuta y con la operación o componente del diseño que la soporta. Las referencias a PD-xx son los patrones de la Entrega 3 ([`PatronesDiseno.md`](../report/PatronesDiseno.md)); las marcas «U-xx» son las ampliaciones del modelo que ha exigido la interfaz ([`cambios_entrega2.md`](../entrega2_updated/cambios_entrega2.md)).
 
 | Caso de uso | Pantalla y acción | Componente / operación del diseño (Entrega 2 y 3) | Requisito |
 |---|---|---|---|
