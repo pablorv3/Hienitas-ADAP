@@ -146,7 +146,7 @@ Fuentes PlantUML: `nav-01-global.puml` y `nav-02-facturacion.puml`. Las imágene
 
 ### 3.1. Mapa global
 
-![Mapa global de navegación](diagrams/nav-01-global.png)
+![Mapa global de navegación](../diagrams/nav-01-global.png)
 
 Las pantallas se agrupan en los tres bloques del menú. UI-02 (trabajo diario) es el punto de partida tras el acceso y el destino de «volver» desde un acceso denegado. Desde cualquier pantalla se puede ir a otra del mismo bloque con el menú lateral, a la ficha de cualquier cliente con el buscador global y a las notificaciones con la campana; esas conexiones universales no se dibujan para que el mapa sea legible.
 
@@ -169,7 +169,7 @@ Las pantallas se agrupan en los tres bloques del menú. UI-02 (trabajo diario) e
 
 ### 3.2. Flujo de emisión de una factura puntual
 
-![Flujo de emisión de factura puntual](diagrams/nav-02-facturacion.png)
+![Flujo de emisión de factura puntual](../diagrams/nav-02-facturacion.png)
 
 Este flujo recoge los casos que la interfaz debe resolver sin perder el trabajo del usuario: datos fiscales incompletos (bloqueo, FR-054), periodo cerrado (FR-060), aprobación necesaria y rechazada (FR-079, UC-16), cancelación con conservación del borrador (FR-119), rebote del envío (FR-063) y reintento sin duplicar la factura (FR-064, NFR-10).
 
@@ -183,7 +183,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Dirección de la aplicación, sesión caducada por inactividad o enlace de recuperación recibido por correo.
 - **Objetivo:** Entrar con correo corporativo y contraseña, o recuperar la contraseña mediante un enlace temporal.
 
-![Boceto UI-01](prototipos/UI-01-acceso.png)
+![Boceto UI-01](../prototipos/UI-01-acceso.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -208,7 +208,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Primera pantalla tras autenticarse (UI-01) y opción «Trabajo diario» del menú.
 - **Objetivo:** Ver al entrar lo que requiere atención hoy y resolverlo con pocos clics.
 
-![Boceto UI-02](prototipos/UI-02-trabajo-diario.png)
+![Boceto UI-02](../prototipos/UI-02-trabajo-diario.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -232,7 +232,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Clientes» o «Facturas», buscador global, o desde UI-02.
 - **Objetivo:** Localizar un cliente o una factura en pocos segundos, filtrar, guardar vistas y entrar a su ficha.
 
-![Boceto UI-03](prototipos/UI-03-busqueda-listados.png)
+![Boceto UI-03](../prototipos/UI-03-busqueda-listados.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -257,7 +257,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Botón «Nuevo cliente» (UI-03), «Editar» en la ficha (UI-05) o «Continuar borrador».
 - **Objetivo:** Dar de alta un cliente estándar en menos de un minuto con valores por defecto y con todos los datos necesarios para facturar.
 
-![Boceto UI-04](prototipos/UI-04-alta-cliente.png)
+![Boceto UI-04](../prototipos/UI-04-alta-cliente.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -282,7 +282,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Resultado de UI-03, favoritos y recientes de UI-02, o tras crear el cliente en UI-04.
 - **Objetivo:** Ver todo lo que importa de un cliente (estado, saldo, suscripción, contactos, historia) y operar sobre él.
 
-![Boceto UI-05](prototipos/UI-05-ficha-cliente.png)
+![Boceto UI-05](../prototipos/UI-05-ficha-cliente.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -306,7 +306,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Pestaña «Suscripción» de la ficha (UI-05) o paso posterior al alta del cliente.
 - **Objetivo:** Activar la relación mensual de un cliente con su tarifa, ver el prorrateo antes de confirmar, registrar excepciones comerciales y pausar.
 
-![Boceto UI-06](prototipos/UI-06-suscripcion.png)
+![Boceto UI-06](../prototipos/UI-06-suscripcion.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -331,7 +331,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Botón «Importar CSV» de UI-03.
 - **Objetivo:** Cargar clientes de forma masiva con control previo: mapear columnas, revisar errores y duplicados y confirmar.
 
-![Boceto UI-07](prototipos/UI-07-importar-csv.png)
+![Boceto UI-07](../prototipos/UI-07-importar-csv.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -355,7 +355,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** «Nueva factura» en la ficha (UI-05), «Rectificar» en UI-09 (editor en modo rectificativa) o «Convertir en factura» desde un presupuesto aceptado.
 - **Objetivo:** Preparar una factura puntual (o un presupuesto) con varias líneas, revisarla en vista previa y emitirla sin errores ni duplicados.
 
-![Boceto UI-08](prototipos/UI-08-editor-factura.png)
+![Boceto UI-08](../prototipos/UI-08-editor-factura.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -382,7 +382,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Desde UI-02, UI-03, UI-05, UI-10 o UI-11, o tras emitir en UI-08.
 - **Objetivo:** Conocer el estado completo de una factura (documento, entrega y cobro), operar sobre ella y entender qué pasó.
 
-![Boceto UI-09](prototipos/UI-09-detalle-factura.png)
+![Boceto UI-09](../prototipos/UI-09-detalle-factura.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -408,7 +408,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Aprobaciones», aviso en UI-02 o notificación (UI-12).
 - **Objetivo:** Resolver con criterio (y rapidez, también desde el móvil) las operaciones sensibles pendientes, entendiendo por qué requieren aprobación.
 
-![Boceto UI-10](prototipos/UI-10-aprobaciones.png)
+![Boceto UI-10](../prototipos/UI-10-aprobaciones.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -434,7 +434,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Cobros», aviso «Por conciliar» de UI-02 o pestaña Cobros de UI-09.
 - **Objetivo:** Revisar los cobros que el sistema no ha podido asociar con certeza, resolver diferencias y poder deshacer una conciliación errónea con trazabilidad.
 
-![Boceto UI-11](prototipos/UI-11-conciliacion.png)
+![Boceto UI-11](../prototipos/UI-11-conciliacion.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -459,7 +459,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Campana de la barra superior, menú o enlace desde UI-02.
 - **Objetivo:** Recibir los eventos relevantes, distinguir los informativos de los que requieren acción y elegir qué recibir y por dónde.
 
-![Boceto UI-12](prototipos/UI-12-notificaciones.png)
+![Boceto UI-12](../prototipos/UI-12-notificaciones.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -482,7 +482,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Incidencias», aviso de rebote en UI-09 o pestaña Incidencias de UI-05.
 - **Objetivo:** Dar seguimiento interno a un problema de facturación, con comentarios, adjuntos y resolución, sin ser un sistema de tickets para clientes.
 
-![Boceto UI-13](prototipos/UI-13-incidencias.png)
+![Boceto UI-13](../prototipos/UI-13-incidencias.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -508,7 +508,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Revisión de tarifas» o aviso «Revisiones anuales» de UI-02.
 - **Objetivo:** Revisar una vez al año el rango de facturación de cada cliente, con dato y fuente, y aprobar con control el cambio de tarifa sin tocar el pasado.
 
-![Boceto UI-14](prototipos/UI-14-revision-tarifa.png)
+![Boceto UI-14](../prototipos/UI-14-revision-tarifa.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -534,7 +534,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Asignaciones» o «Reasignar» en la ficha (UI-05); también al desactivar un usuario con clientes (UI-21).
 - **Objetivo:** Asignar y reasignar titular y suplente de uno o varios clientes, activar al suplente cuando el titular falta y hacerlo con control previo y resultado claro.
 
-![Boceto UI-15](prototipos/UI-15-asignaciones.png)
+![Boceto UI-15](../prototipos/UI-15-asignaciones.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -559,7 +559,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Informes».
 - **Objetivo:** Generar un informe con filtros claros, obtenerlo en segundo plano si es grande y descargarlo sabiendo con qué datos y a qué hora se generó.
 
-![Boceto UI-16](prototipos/UI-16-informes.png)
+![Boceto UI-16](../prototipos/UI-16-informes.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -583,7 +583,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Dashboard financiero».
 - **Objetivo:** Ver de un vistazo la salud financiera y poder explicar cada cifra: de dónde sale, con qué criterio y con qué facturas.
 
-![Boceto UI-17](prototipos/UI-17-dashboard.png)
+![Boceto UI-17](../prototipos/UI-17-dashboard.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -607,7 +607,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Cierre de periodos».
 - **Objetivo:** Cerrar un periodo contable con comprobaciones previas visibles y, si es imprescindible, reabrirlo con un procedimiento excepcional auditado.
 
-![Boceto UI-18](prototipos/UI-18-cierre-periodos.png)
+![Boceto UI-18](../prototipos/UI-18-cierre-periodos.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -629,7 +629,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Auditoría» o enlace desde cualquier historial.
 - **Objetivo:** Consultar quién hizo qué, cuándo y con qué antes y después, sin posibilidad de modificar el registro.
 
-![Boceto UI-19](prototipos/UI-19-auditoria.png)
+![Boceto UI-19](../prototipos/UI-19-auditoria.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -650,7 +650,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Plantillas».
 - **Objetivo:** Mantener los textos de facturas y recordatorios con versiones, vista previa y variables controladas, sin alterar lo ya enviado.
 
-![Boceto UI-20](prototipos/UI-20-plantillas.png)
+![Boceto UI-20](../prototipos/UI-20-plantillas.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -672,7 +672,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Usuarios y roles».
 - **Objetivo:** Crear usuarios, asignar rol y ámbito y dar de baja a alguien sin dejar clientes huérfanos.
 
-![Boceto UI-21](prototipos/UI-21-usuarios-roles.png)
+![Boceto UI-21](../prototipos/UI-21-usuarios-roles.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -694,7 +694,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Configuración».
 - **Objetivo:** Ajustar sin tocar código las tarifas, plazos, umbrales de aprobación y recordatorios, dejando constancia de cada cambio.
 
-![Boceto UI-22](prototipos/UI-22-configuracion.png)
+![Boceto UI-22](../prototipos/UI-22-configuracion.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -717,7 +717,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Menú «Salud del sistema».
 - **Objetivo:** Saber si los trabajos automáticos, las integraciones simuladas y la API para consultar deuda funcionan, y detectar incoherencias.
 
-![Boceto UI-23](prototipos/UI-23-salud-sistema.png)
+![Boceto UI-23](../prototipos/UI-23-salud-sistema.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -739,7 +739,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Navegador del móvil con la misma sesión; menú inferior de cinco accesos.
 - **Objetivo:** Mostrar que lo imprescindible en movilidad (qué hacer hoy, encontrar un cliente y aprobar) funciona en pantalla pequeña.
 
-![Boceto UI-M1](prototipos/UI-M1-movil-a.png)
+![Boceto UI-M1](../prototipos/UI-M1-movil-a.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -758,7 +758,7 @@ Cada pantalla tiene su boceto con marcas numeradas; el número de la marca coinc
 - **Acceso:** Desde el listado de trabajo diario o una notificación en el móvil.
 - **Objetivo:** Mostrar que se puede consultar el estado de una factura y conciliar un cobro desde el móvil, con los tres estados visibles.
 
-![Boceto UI-M2](prototipos/UI-M2-movil-b.png)
+![Boceto UI-M2](../prototipos/UI-M2-movil-b.png)
 
 | Nº | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1078,66 +1078,86 @@ Quedan sin apartado propio, por tratarse de funciones sin pantalla de usuario: U
 
 ## 1. Alcance
 
-Se implementa un prototipo vertical y acotado de las partes del diseño donde el informe de revisión de la Entrega 2 pedía precisión y donde el comportamiento es comprobable con pruebas automáticas:
+La primera versión de esta implementación fue un prototipo vertical acotado (conciliación, tarifa y estados). Se ha evolucionado a un **prototipo funcional autocontenido**: una aplicación web con API REST, base de datos SQLite, datos de demostración, tres roles y una interfaz que cubre las pantallas UI-01 a UI-23 y las vistas móviles UI-M1/UI-M2 de [`DisenoInterfaz.md`](../report/DisenoInterfaz.md). Sigue siendo un **prototipo académico**: no es un producto desplegable.
 
 | Parte del diseño | Casos de uso / requisitos | Qué se implementa |
-| :--- | :--- | :--- |
-| Conciliación de cobros de pasarela (PD-05, DS-03) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Procesamiento idempotente y atómico de un evento de pago: UK `(fuente, eventoExternoId)`, transacción única cobro + versión de factura + auditoría, resultado `CONCILIADO`, `POR_CONCILIAR` o `YA_PROCESADO` |
-| Cálculo de tarifa (PD-02) | UC-08, UC-14; FR-041, FR-042; A-16 | Strategy: estándar, prorrateo de alta (propuesta A-16), excepción comercial por decoración |
-| Ciclo de vida de la factura (PD-01) | UC-12, UC-15, UC-16; A-14 | Transiciones válidas e inválidas entre estados de documento |
-| Persistencia | Modelo físico de la Entrega 2 | Subconjunto de `CLIENTE`, `FACTURA`, `COBRO`, `AUDITORIA_LOG` con las mismas restricciones (UK, `version`, auditoría de solo inserción) |
+|---|---|---|
+| Acceso y roles (UI-01) | UC-01, UC-02; RB-14, NFR-15, NFR-29 | Login solo `@turbine.com`, mensaje genérico, bloqueo tras intentos fallidos, caducidad por inactividad, recuperación de contraseña con enlace temporal (en la demo se muestra en pantalla), accesos rápidos por rol |
+| Clientes (UI-03..UI-05, UI-07) | UC-06, UC-07, UC-10; RB-09, RB-12, RB-15 | Listado con filtros, etiquetas y favoritos; alta/edición con validación fiscal y borrador; baja que conserva la deuda; importación CSV con mapeo, vista previa, duplicados sin fusión automática; ámbito por cartera (titular/suplente) |
+| Suscripciones (UI-06, UI-14) | UC-08, UC-09, UC-14; A-16 / RB-02, K-02 | Una suscripción por cliente, vista previa en vivo del prorrateo (`890 × 10 / 31 = 287,10 €`), excepción comercial con aprobación, pausa/reanudación, revisión anual de tarifa, barrido mensual idempotente |
+| Facturas (UI-08, UI-09) | UC-11..UC-13, UC-15, UC-18, UC-19; A-14 | Borradores con líneas e IVA decimal exacto, vista previa con bloqueos fiscales, emisión con serie y correlativo sin huecos, bloqueo de edición tras emitir, rectificativa por aprobación, incobrable, envío por correo/WhatsApp simulados, reenvío tras corregir contacto, pausa de recordatorios, PDF real (borrador con marca de agua; definitivo numerado) |
+| Aprobaciones (UI-10) | UC-16; RB-05 | Bandeja con motivo, sin autoaprobación, rechazo con motivo obligatorio |
+| Cobros (UI-11) | UC-17; FR-067.1, FR-068; AD-09, AD-10 | Conciliación idempotente y atómica (UK `(fuente, eventoExternoId)`), detección de discrepancias (faltante, sobrante, sin asociar), resolución manual, reversión auditada, webhook simulado y «Simular evento externo» (exacto, parcial, duplicado, sin factura, rebote) |
+| Notificaciones e incidencias (UI-12, UI-13) | UC-20..UC-22 | Notificaciones con acción pendiente, campana, barrido de recordatorios a 3 y 5 días; incidencias con comentarios (restringidos, menciones `@`) y adjuntos (lista de extensiones, 5 MB) |
+| Administración (UI-15..UI-22) | UC-02..UC-05, UC-25..UC-28 | Asignaciones masivas y activación de suplentes (Command por lote), informes y CSV, dashboard con explicación de cada cifra, cierre y reapertura de periodos con comprobaciones, visor de auditoría con antes/después, plantillas versionadas con variables, usuarios y roles, parámetros y tarifas |
+| Sistema (UI-23) | UC-29, UC-30 | Comprobaciones de coherencia, estado de integraciones simuladas, ejecución manual de barridos, API de consulta de deuda con clave y registro de llamadas |
+| Persistencia | ER de la Entrega 2 (con K-02) | Esquema completo en SQLite: claves foráneas, UK, índices únicos de numeración y de factura por suscripción y periodo, `version` (AD-10), triggers de auditoría de solo inserción (AD-09), borrado lógico |
 
-**Exclusiones.** No hay interfaz gráfica, API HTTP, autenticación ni Proxy (PD-10), no hay Command (PD-09), PDF, envío de correo, planificador ni workers; los resultados de rendimiento no se miden. No se implementa el cierre de periodo (RB-08) en la conciliación. Stripe no se simula con un adaptador: el servicio recibe directamente un `EventoPago` ya traducido.
+### Patrones de diseño implementados
+
+| Patrón | Dónde | Cómo |
+|---|---|---|
+| PD-01 State | `turbine/estados.py` | Transiciones de la factura; las inválidas lanzan `TransicionInvalida` |
+| PD-02 Strategy | `turbine/tarifas.py` | Estándar, prorrateo de alta (A-16), excepción comercial |
+| PD-03 Factory Method | `turbine/patrones.py` | Facturas recurrente, puntual y rectificativa |
+| PD-04 Observer | `turbine/patrones.py` | `EventBus`: la auditoría se escribe en la misma transacción; las notificaciones se derivan del evento |
+| PD-05 Adapter | `turbine/patrones.py` | `PasarelaAdapter` traduce un evento tipo Stripe a `EventoPago`/`EventoRebote` |
+| PD-06 Adapter | `turbine/patrones.py` | Canales de correo y WhatsApp simulados tras una interfaz común |
+| PD-07 Decorator | `turbine/patrones.py` | PDF: marca de agua BORRADOR, numeración definitiva, cabecera de auditoría |
+| PD-08 Facade | `turbine/servicio.py` | `FacturacionFacade` única entrada a los servicios |
+| PD-09 Command | `turbine/patrones.py` | Reasignar cliente y activar suplente, ejecutados en lote, cada uno en su transacción |
+| PD-10 Protection Proxy | `turbine/proxy.py` | Todo acceso pasa por una tabla de reglas con denegación por defecto: rol, cartera y periodo cerrado; las denegaciones se auditan |
 
 ## 2. Código e instrucciones de ejecución
 
-Código en `implementacion/` (repositorio https://github.com/pablorv3/Hienitas-ADAP):
-- `turbine/db.py`: esquema SQLite (subconjunto del ER de la Entrega 2)
-- `turbine/tarifas.py`: Strategy de cálculo de tarifa
-- `turbine/estados.py`: State de la factura
-- `turbine/conciliacion.py`: servicio de conciliación idempotente y atómico
-- `tests/`: 19 pruebas
-- `demo.py`: demostración
-- `requirements.txt`: solo `pytest`
+Código en [`implementacion/`](../implementacion/). Las instrucciones completas, los usuarios de demostración y los recorridos sugeridos están en [`implementacion/README.md`](../implementacion/README.md).
 
-Requisitos: Python 3.11 o superior (probado con 3.13).
-
-```bash
-cd implementacion
-pip install -r requirements.txt  # solo para las pruebas
-python3 demo.py                  # demostración
-python3 -m pytest -v             # 19 pruebas
 ```
+cd implementacion
+pip install -r requirements.txt      # fastapi, uvicorn, fpdf2, python-multipart, pytest, httpx
+python -m turbine                    # http://127.0.0.1:8000
+python -m pytest -q                  # 70 pruebas
+```
+
+Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz va autocontenida (CSS de Tailwind compilado en `static/css/`), sin dependencias de CDN. Usuarios demo (contraseña `Turbine2026!`): `ana.operativa@`, `marta.admin@` y `sergio.super@` `turbine.com`.
 
 ## 3. Uso de herramientas de IA
 
 - **Herramienta:** Claude (Anthropic), con acceso a las Entregas 1 y 2, al informe de revisión y a un entorno de ejecución.
-- **Tareas delegadas en la IA:** redacción del código y de las pruebas, y de este documento, a partir del diseño existente (ER, clases, DS-03, requisitos).
-- **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones; la IA no ha añadido funcionalidad nueva al diseño.
-- **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor de pruebas; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; usuario de auditoría «SISTEMA-PASARELA».
-- **Revisión humana:** Revisado por **Pablo Ruiz Valdés** (Scrum Master) el **09/12/2026**. Resultado: **aprobado**. Se ha verificado la coherencia del código con el diseño (restricciones de unicidad, auditoría de solo inserción, control de versión, estados de factura y regla de prorrateo A-16), se han aprobado las decisiones técnicas del prototipo (SQLite como motor de pruebas, saldo derivado y usuario «SISTEMA-PASARELA») y se ha comprobado la ejecución correcta de la demostración (`demo.py`) y de las 19 pruebas automáticas (`pytest`).
+- **Tareas delegadas en la IA:** redacción del código, de la interfaz, de los datos de demostración, de las pruebas y de este documento, a partir del diseño existente (ER, clases, secuencias, requisitos, DisenoInterfaz).
+- **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones PD-01..PD-10, catálogo de pantallas; la IA no ha añadido funcionalidad nueva al diseño.
+- **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; rectificativa como copia en negativo del total emitida al aprobarse; solo ADMIN y SUPERADMIN resuelven aprobaciones; los administradores cierran periodos y solo el superadministrador los reabre; el barrido mensual emite y envía si los datos fiscales están completos y, si no, deja el borrador y notifica; sesiones en memoria; usuario de auditoría «SISTEMA-PASARELA».
+- **Datos de demostración:** inventados para el prototipo (NIF, nombres, importes); no proceden del cliente ni del equipo.
+- **Revisión humana:** Pablo Ruiz Valdés (Scrum Master) revisó el **09/12/2026** la primera versión de la implementación (conciliación, tarifa y estados; 19 pruebas) y la aprobó. La versión actual es una ampliación posterior (API, interfaz web, base de datos completa, patrones PD-01..PD-10 y 70 pruebas) y su revisión humana está pendiente: ⚠ CONFIRMAR por el equipo quién la ha revisado, la fecha y el resultado.
 
 ## 4. Coherencia y validación
 
-Salida de las pruebas guardada en `implementacion/salida_pruebas.txt` (19 aprobadas) y de la demostración en `implementacion/salida_demo.txt`.
+Salida de las pruebas guardada en [`implementacion/salida_pruebas.txt`](../implementacion/salida_pruebas.txt) (70 aprobadas) y de la demostración de consola en `implementacion/salida_demo.txt`. Además se recorrieron las pantallas de los tres roles y un flujo completo (alta de cliente → suscripción → factura → emisión) con un navegador automático (Chromium) sin errores de JavaScript; esa comprobación **no** forma parte de las pruebas versionadas.
 
 | Caso de uso | Evidencia de ejecución o prueba | Resultado | Limitaciones |
-| :--- | :--- | :--- | :--- |
-| UC-17 Conciliar cobros | `test_concilia_y_deja_auditoria`, `test_pago_parcial_y_resto` | Cobro conciliado; saldo derivado y estado de cobro correctos; una auditoría por cobro | Solo un evento de un cobro por llamada |
-| UC-17 (FR-067.1) evento duplicado | `test_evento_duplicado_responde_procesado_sin_duplicar`, `test_uk_en_bd_protege_aunque_falle_la_comprobacion_previa` | Segunda entrega → `YA_PROCESADO`; un único cobro y saldo sin doble descuento; la UK protege aunque la comprobación previa no vea el cobro | — |
-| UC-17 fallo de escritura | `test_fallo_en_escritura_revierte_todo_y_reintento_funciona` | Con fallo simulado entre cobro y auditoría no queda cobro, ni auditoría, ni cambio de versión; el reintento concilia | El fallo se simula por inyección, no por caída real del disco |
-| UC-17 concurrencia | `test_entregas_simultaneas_del_mismo_evento` (6 hilos, 6 conexiones) | 1 `CONCILIADO` y 5 `YA_PROCESADO`; un solo cobro | Probado solo con SQLite; el control de versión de la factura (AD-10) se incrementa pero no se prueba un editor concurrente |
-| UC-17 (FR-068) importe distinto | `test_importe_superior_al_saldo_queda_por_conciliar`, `test_factura_desconocida_o_no_emitida_por_conciliar` | Quedan `POR_CONCILIAR`, sin cambiar saldo ni versión | Regla de importe inferior/superior simplificada; la resolución manual (UI-11) no está implementada |
-| AD-09 auditoría | `test_auditoria_es_append_only` | UPDATE y DELETE en `AUDITORIA_LOG` rechazados por triggers | No se prueba la cadena de custodia ni los permisos de BD |
-| UC-08, UC-14 / A-16 | `test_prorrateo_a16_caso_del_enunciado` y otras 4 en `test_tarifas.py` | $890 \times 10 / 31 = 287,10\text{ €}$; descuento del $10\% \rightarrow 258,39\text{ €}$ | A-16 es una propuesta pendiente de validar con el cliente; el redondeo half-up es una suposición |
-| UC-12, UC-16 estados | `test_estados.py` (5 pruebas) | Transiciones válidas aceptadas; las inválidas lanzan `TransicionInvalida` | Solo seis estados de documento; el estado de cobro se deriva en `conciliacion.py` |
+|---|---|---|---|
+| UC-01 acceso | `test_api.py`: login, mensaje genérico, bloqueo, sesión caducada | Dominio y credenciales sin revelar qué falla; bloqueo tras intentos; 401 con aviso de caducidad | Sesiones en memoria; no se prueba la recuperación de contraseña de extremo a extremo |
+| UC-02/UC-03, RB-12 roles y cartera | `test_api.py` (roles, ámbito), `test_proxy.py` | Operativo sin acceso a administración; ámbito por titular/suplente; todo método público de la Facade tiene regla o está en la lista de internos | La lista de internos se mantiene a mano |
+| PD-10 Proxy | `test_proxy.py` (8 pruebas) | Denegación por defecto, solo superadmin reabre, periodo cerrado → 423, denegación auditada | — |
+| UC-06/UC-07/UC-10 clientes | `test_api.py`: alta, duplicado 409, baja con deuda, CSV | NIF validado; duplicado nunca se fusiona; la importación no guarda nada hasta confirmar | La confirmación de importación no tiene prueba propia |
+| UC-08 / A-16 (K-02) | `test_suscripcion_preview_a16_validada`, `test_una_suscripcion_por_cliente_k02`, `test_descuento_sobre_umbral_requiere_aprobacion`, 5 en `test_tarifas.py` | 890 × 10 / 31 = 287,10 €; una suscripción por cliente; descuento sobre el umbral → aprobación | Regla A-16 / RB-02 validada oficialmente por el cliente (días naturales exactos, `HALF_UP` a 2 decimales) |
+| UC-11..UC-13 facturas | `test_facturacion.py`: numeración, doble emisión, edición tras emitir, concurrencia, IVA decimal, datos fiscales | Correlativo sin huecos; doble emisión → 409 sin consumir número; versión obsoleta → 409 | La concurrencia de versión se prueba de forma secuencial, no con hilos |
+| UC-15/UC-16 rectificativa y aprobaciones | `test_facturacion.py` (3 pruebas) | Aprobación por administrador; sin autoaprobación; rechazo con motivo | — |
+| UC-27 / RB-08 cierre | `test_facturacion.py` (2 pruebas) | Borrador en periodo cerrado → 423; no se cierra con pendientes; reabrir solo superadmin; queda auditado | Solo trimestres; el cierre mensual no está implementado |
+| UC-17 conciliación | `test_conciliacion.py` (9), `test_facturacion.py` (webhook, parcial/sobrante, resolver y revertir, rebote) | Idempotencia por evento, atomicidad, discrepancias, reversión auditada, secreto del webhook | Probado solo con SQLite |
+| UC-14/UC-21 barridos | `test_barrido_mensual_es_idempotente`, `test_recordatorios_a_3_y_5_dias` | Segunda ejecución no emite nada | Sin planificador: se lanzan a mano |
+| PDF (PD-07) | `test_pdf_borrador_y_definitivo`, `test_decorators_pdf_…` | `%PDF`; marca BORRADOR solo en borrador; numeración solo en definitivo | No se compara el aspecto visual del PDF |
+| UC-20 adjuntos / comentarios | `test_api.py` | `.exe` rechazado; `.txt` subido y descargado; comentarios restringidos | — |
+| UC-30 API de deuda | `test_api_externa_deuda_requiere_clave` | 401 sin clave; 200 con clave; 404 para NIF desconocido | — |
+| AD-09 auditoría | `test_auditoria_es_append_only_ad09` | UPDATE y DELETE rechazados por triggers | No se prueban permisos de BD |
+| UC-12, UC-16 estados | `test_estados.py` (5) | Transiciones válidas e inválidas | — |
 
 ## 5. Desviaciones del diseño y limitaciones
 
-- **Subconjunto del ER:** solo cuatro tablas, sin `SERIE`, `LINEA_FACTURA`, `USUARIO` ni claves foráneas de usuario; `AUDITORIA_LOG.usuarioId` guarda un texto, no una FK, porque no existe `USUARIO` en el prototipo.
-- **Importes:** se guardan como texto (SQLite no tiene `DECIMAL`); en un motor relacional real serían `DECIMAL(12,2)` como en el ER.
-- **Saldo derivado:** el ER no define una columna de saldo; se calcula, por lo que el «cambio de saldo» es el propio cobro conciliado. Coherente con A-14.
-- **Adapter no implementado:** el servicio recibe un `EventoPago` ya traducido; PD-05 queda sin código.
-- **Control de versión (AD-10):** `FACTURA.version` se incrementa al conciliar, pero con `BEGIN IMMEDIATE` los escritores se serializan; el conflicto de versión está previsto en el código y no se ha probado.
-- **No cubierto:** periodos cerrados, reintento automático por un planificador, Proxy, Command, notificaciones (Observer), PDF, envío, API, interfaz. Ningún resultado de rendimiento ni de carga se afirma.
-- **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo y revisar el aislamiento transaccional de ese motor.
+- **Integraciones simuladas:** Stripe, correo y WhatsApp no se conectan a ningún servicio real; el rebote se simula con direcciones que contienen «rebote».
+- **Importes:** SQLite no tiene `DECIMAL`; se guardan como texto y se operan con `Decimal`. En un motor relacional real serían `DECIMAL(12,2)` como en el ER.
+- **Autenticación:** PBKDF2 y sesiones en memoria (se pierden al reiniciar); sin HTTPS, sin doble factor y sin renovación de token. No es una solución de seguridad para producción.
+- **Segundo plano:** no hay planificador ni cola; los barridos y la generación de informes son síncronos y se lanzan a mano. NFR de rendimiento y disponibilidad: **no medidos**.
+- **Interfaz:** UI-03 sin vistas guardadas ni exportación desde el listado; UI-12 sin preferencias de canal; la numeración UI-xx sigue el catálogo de `DisenoInterfaz.md`. Diseño adaptable (menú inferior y tablas en tarjetas bajo 768 px) revisado en anchos de 320, 360 y 390 px. La verificación visual se hizo con Chromium automatizado; no hay pruebas de accesibilidad automáticas ni pruebas en otros navegadores.
+- **Pendientes del cliente:** Q-02, Q-03, Q-09 y Q-11 siguen abiertas; el prototipo usa valores configurables por defecto (por ejemplo, intentos de acceso y plazos) y los marca como parámetros.
+- **Para producción:** habría que repetir las pruebas de concurrencia en el motor definitivo, sustituir las simulaciones por las integraciones reales y revisar seguridad, copias de seguridad y observabilidad.

@@ -54,7 +54,7 @@ Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz va autoconten
 - **Decisiones tomadas a partir del diseño, no de la IA:** nombres de tablas y columnas, restricciones, reglas A-14 y A-16, patrones PD-01..PD-10, catálogo de pantallas; la IA no ha añadido funcionalidad nueva al diseño.
 - **Decisiones de implementación que introdujo la IA y que el equipo debe aprobar:** SQLite como motor; saldo derivado (no columna); `POR_CONCILIAR` para facturas no emitidas, de otra moneda, desconocidas o con importe superior al saldo; rectificativa como copia en negativo del total emitida al aprobarse; solo ADMIN y SUPERADMIN resuelven aprobaciones; los administradores cierran periodos y solo el superadministrador los reabre; el barrido mensual emite y envía si los datos fiscales están completos y, si no, deja el borrador y notifica; sesiones en memoria; usuario de auditoría «SISTEMA-PASARELA».
 - **Datos de demostración:** inventados para el prototipo (NIF, nombres, importes); no proceden del cliente ni del equipo.
-- **Revisión humana:** ⚠ CONFIRMAR por el equipo quién ha revisado el código, la fecha y el resultado de esa revisión. Hasta que conste, este informe no declara que haya habido revisión humana.
+- **Revisión humana:** Pablo Ruiz Valdés (Scrum Master) revisó el **09/12/2026** la primera versión de la implementación (conciliación, tarifa y estados; 19 pruebas) y la aprobó. La versión actual es una ampliación posterior (API, interfaz web, base de datos completa, patrones PD-01..PD-10 y 70 pruebas) y su revisión humana está pendiente: ⚠ CONFIRMAR por el equipo quién la ha revisado, la fecha y el resultado.
 
 ## 4. Coherencia y validación
 
