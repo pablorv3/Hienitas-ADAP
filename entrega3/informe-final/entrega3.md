@@ -38,12 +38,12 @@ Tablero en Trello (https://trello.com/b/ksnZ8LEf/hienitas) con las listas *Produ
 
 **Estado del Product Backlog al comienzo:** las 12 tareas planificadas en la lista *Sprint Backlog*.
 
-![Sprint 7 · 09/12/2026 · Sprint Planning](Sprint7-Planning.jpg)  
+![Sprint 7 · 09/12/2026 · Sprint Planning](../report/Sprint7-Planning.jpg)  
 *Sprint 7 · 09/12/2026 · Sprint Planning*
 
 **Estado al final:** las 12 tareas completadas en la lista *Hecho (Entrega 3)*.
 
-![Sprint 7 · 09/12/2026 · Sprint Retrospective](Sprint7-Retrospective.jpg)  
+![Sprint 7 · 09/12/2026 · Sprint Retrospective](../report/Sprint7-Retrospective.jpg)  
 *Sprint 7 · 09/12/2026 · Sprint Retrospective*
 
 **Sobre las revisiones cruzadas.** Las correcciones contrastadas en el sprint dejan rastro directo en los artefactos entregados: corrección K-01 en `cambios_entrega2.md`, identificadores corregidos en UI-16 a UI-23 en `DisenoInterfaz.md`, impacto de A-16 en `PatronesDiseno.md` y validación del prototipo en `ImplementacionOpcional.md`.
