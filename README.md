@@ -23,39 +23,55 @@ El proyecto se divide en tres entregas iterativas, gestionadas mediante una adap
 
 ## 📂 Estructura del Repositorio
 
-La organización sigue las plantillas de la Entrega 2:
-
 ```
-├── entrega1-actualizada/
-│   ├── fuentes/                  Requisitos, especificación de casos de uso e informe Scrum (.md)
-│   │   ├── casos-uso/            Diagramas de casos de uso (PlantUML)
-│   │   └── evidencias/           Capturas del tablero de la Entrega 1
-│   └── informe/
-│       └── entrega1_actualizada.pdf
-├── entrega2/
-│   ├── diagramas/                modelo_datos, diagrama_clases y arquitectura (.puml)
-│   │   └── secuencias/           DS-01 a DS-08 (.puml)
+├── entrega1-actualizada/         Entrega 1 actualizada
+│   ├── fuentes/                  Requisitos, casos de uso e informe Scrum (.md)
+│   └── informe/                  entrega1_actualizada.pdf
+├── entrega2/                     Entrega 2 (se conserva intacta)
+│   ├── diagramas/                modelo_datos, diagrama_clases, arquitectura y secuencias DS-01 a DS-08 (.puml)
 │   ├── documentacion/            Explicación de cada modelo (.md)
-│   ├── evidencias/               Capturas del tablero de la Entrega 2
-│   ├── informe.md                Portada e índice del informe
-│   ├── informe_scrum.md
-│   └── cambios_entrega1.md
+│   ├── informe.md, informe_scrum.md, cambios_entrega1.md
+│   └── evidencias/               Capturas del tablero
+├── entrega3/                     Entrega 3: diseño de la interfaz y documentación (ver entrega3/README.md)
+│   ├── report/                   Informe Scrum, diseño de interfaz, patrones de diseño, manual de usuario e implementación con IA (.md y .pdf)
+│   ├── diagrams/, sources/       Diagramas de navegación y patrones (PNG/SVG y fuentes .puml)
+│   ├── prototipos/               Bocetos de las 23 pantallas de escritorio y 2 tableros móviles
+│   ├── entrega2_updated/         ER, clases y arquitectura actualizados + cambios_entrega2.md
+│   ├── implementacion/           Prototipo funcional (FastAPI + SQLite + interfaz web) con 70 pruebas
+│   └── informe-final/            entrega3.md y entrega3.pdf (informe consolidado)
 ├── informe-final/
 │   └── entrega2.pdf              Informe consolidado de la Entrega 2
 ├── .gitignore
 └── README.md
 ```
 
+## ✅ Estado de las entregas
+
+| Entrega | Contenido | Dónde |
+|---|---|---|
+| 1 | Requisitos, casos de uso e informe Scrum | [`entrega1-actualizada/`](entrega1-actualizada/) |
+| 2 | Modelo de datos, clases, arquitectura, secuencias e informe | [`entrega2/`](entrega2/), [`informe-final/entrega2.pdf`](informe-final/entrega2.pdf) |
+| 3 | Interfaz (23 pantallas + 2 móviles), 10 patrones de diseño, manual de usuario, informe Scrum, cambios sobre la Entrega 2 y prototipo funcional | [`entrega3/`](entrega3/README.md), [`entrega3/informe-final/entrega3.pdf`](entrega3/informe-final/entrega3.pdf) |
+
+## ▶️ Probar el prototipo (Entrega 3)
+
+```
+cd entrega3/implementacion
+pip install -r requirements.txt
+python -m turbine            # http://127.0.0.1:8000
+python -m pytest -q          # 70 pruebas
+```
+
+Usuarios de demostración (contraseña `Turbine2026!`): `ana.operativa@turbine.com` (operativo), `marta.admin@turbine.com` (administrador) y `sergio.super@turbine.com` (superadministrador). Instrucciones completas en [`entrega3/implementacion/README.md`](entrega3/implementacion/README.md).
+
+## 🗂️ Ramas
+
+| Rama | Contenido |
+|---|---|
+| `main` | Versión actual del repositorio: Entregas 1, 2 y 3 |
+| `entrega2` | Copia de seguridad del repositorio tal como estaba antes de la Entrega 3 |
+| `entrega3` | Rama de trabajo de la Entrega 3 (fusionada en `main`) |
+
 ---
 
-_Repositorio mantenido y actualizado para la Entrega 2 (Noviembre 2026)._
-
-
-## 🗂️ Versiones
-
-| Versión | Dónde | Contenido |
-|---|---|---|
-| Entrega 2 (copia de seguridad) | rama `entrega2` y etiqueta `entrega2-v1` | Estado del repositorio antes de la Entrega 3, sin modificar |
-| Entrega 3 | rama `entrega3`, carpeta [`entrega3/`](entrega3/README.md) | Interfaz, patrones, manual, informe Scrum, implementación opcional y `entrega2_updated/` con los cambios sobre la Entrega 2 |
-
-En la rama `entrega3` la carpeta `entrega2/` se conserva intacta; los cambios sobre ella están en `entrega3/entrega2_updated/`. Se decidirá más adelante si se retira lo anterior.
+_Repositorio actualizado para la Entrega 3 (Diciembre 2026)._

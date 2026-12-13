@@ -12,7 +12,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 - `sources/`: fuentes PlantUML (`.puml`) de esos diagramas.
 - `prototipos/`: bocetos exportados (PNG y SVG), su generador (`bocetos_lib.py`, `pantallas_*.py`, `generar_bocetos.py`) y [`README`](prototipos/README.md) con el índice.
 - `entrega2_updated/`: modelo ER, diagrama de clases y arquitectura actualizados y [`cambios_entrega2.md`](entrega2_updated/cambios_entrega2.md).
-- `informe-final/`: PDF consolidado de los documentos de la entrega.
+- `informe-final/`: informe consolidado de la entrega (`entrega3.md` y `entrega3.pdf`; `entrega3_outdated.pdf` es la versión anterior).
 - `implementacion/`: prototipo funcional con IA (API FastAPI, interfaz web por roles UI-01..UI-23, SQLite con datos de demostración, patrones PD-01..PD-10, PDF de factura) y 70 pruebas. Instrucciones de arranque en [`implementacion/README.md`](implementacion/README.md) y alcance en [`ImplementacionOpcional.md`](report/ImplementacionOpcional.md).
 
 ## Documentos
@@ -21,7 +21,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 - [Diseño de interfaz](report/DisenoInterfaz.md) ([PDF](report/DisenoInterfaz.pdf))
 - [Patrones de diseño](report/PatronesDiseno.md) ([PDF](report/PatronesDiseno.pdf))
 - [Manual de usuario](report/ManualUsuario.md) ([PDF](report/ManualUsuario.pdf))
-- [Implementación opcional](report/ImplementacionOpcional.md)
+- [Implementación opcional con IA](report/ImplementacionOpcional.md) ([PDF](report/ImplementacionOpcional.pdf))
 - [Cambios respecto a la Entrega 2](entrega2_updated/cambios_entrega2.md) (incluye §5, garantías y escenarios de calidad)
 
 El método de las bolas se gestiona por separado mediante el procedimiento establecido.
