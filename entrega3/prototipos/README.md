@@ -29,17 +29,3 @@ Bocetos de media fidelidad en SVG y PNG, uno por pantalla. Las marcas numeradas 
 | UI-23 | Salud del sistema | [UI-23-salud-sistema.png](UI-23-salud-sistema.png) · [svg](UI-23-salud-sistema.svg) |
 | UI-M1 | Vista móvil: trabajo diario, búsqueda y aprobaciones | [UI-M1-movil-a.png](UI-M1-movil-a.png) · [svg](UI-M1-movil-a.svg) |
 | UI-M2 | Vista móvil: detalle de factura y conciliación | [UI-M2-movil-b.png](UI-M2-movil-b.png) · [svg](UI-M2-movil-b.svg) |
-
-## Regenerar los bocetos
-
-Los bocetos se generan con Python (sin dependencias salvo `rsvg-convert` para el PNG):
-
-```
-python3 generar_bocetos.py
-```
-
-- `bocetos_lib.py`: componentes (botones, campos, tablas, insignias, avisos…) y estructura común (menú lateral, barra superior, móvil).
-- `pantallas_a.py`, `pantallas_b.py`, `pantallas_c.py`: contenido de cada pantalla y su especificación (elementos y situaciones).
-- `pantallas.json`: especificación de todas las pantallas; es la fuente de las tablas de `DisenoInterfaz.md`.
-
-El generador avisa si una marca dibujada no tiene su fila en la tabla de elementos o al revés. Se editan en cualquier editor de SVG, o se modifica el código y se vuelve a generar.
