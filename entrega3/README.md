@@ -47,5 +47,5 @@ Las imágenes (.png y .svg) contenidas en `diagrams/` han sido generados con un 
 - [x] El manual corresponde a los bocetos y a las funcionalidades especificadas.
 - [x] Los documentos enlazan los artefactos y los archivos son legibles.
 - [x] Se han registrado los cambios respecto a entregas anteriores.
-- [X] Informe Scrum: completar los campos marcados **⚠ CONFIRMAR** (fechas de reuniones, reparto, capturas del tablero, retrospectiva).
+- [X] Informe Scrum: completar las fechas de reuniones, el reparto, las capturas del tablero y la retrospectiva.
 - [ ] Bolas: gestionado por separado.
