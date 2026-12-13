@@ -2,7 +2,7 @@
 
 **Equipo:** Hienitas · **Entrega 3 (11/12/2026)** · Se compara `entrega2/` (27/11/2026) con los artefactos de esta carpeta.
 
-No se elimina ni renombra ningún identificador de las entregas anteriores (UR, FR, NFR, RB, A, Q, UC, DS, AD). Los cambios proceden de tres fuentes: una corrección de una incoherencia ya señalada (K), las ampliaciones del modelo que exige el diseño de la interfaz al contrastarlo con el modelo de la Entrega 2 (U) y los patrones nuevos (P).
+Los cambios realizados sobre la entrega 2 antes de meternos de lleno con la entrega 3, proceden de tres fuentes: una corrección de una incoherencia ya señalada (K), las ampliaciones del modelo que exige el diseño de la interfaz al contrastarlo con el modelo de la Entrega 2 (U) y los patrones nuevos (P).
 
 ## 1. Corrección de incoherencias conocidas (K)
 
@@ -12,7 +12,7 @@ No se elimina ni renombra ningún identificador de las entregas anteriores (UR, 
 
 Consecuencia pendiente: la política `ON DELETE SET NULL` de `responsableSuplenteId` descrita en `modelo_datos.md` (Entrega 2) deja de ser aplicable y debe pasar a `RESTRICT` (no se puede borrar un usuario que sea suplente; se desactiva y se reasigna, UC-03). Ese texto no se ha reescrito en esta entrega (véase §5).
 
-**K-02 · Cliente–Suscripción pasa de 1:N a 1:1.** Decisión del equipo: un cliente solo puede tener asociada una única suscripción. En el ER, `CLIENTE ||--o| SUSCRIPCION` y `SUSCRIPCION.clienteId` pasa a ser único (UK); en el diagrama de clases, la multiplicidad `Cliente "1" *-- "0..1" Suscripcion`. Una suscripción pausada o terminada sigue siendo la misma del cliente (se reactiva o se modifica, no se crea otra). `SUSCRIPCION |o--o{ FACTURA` se mantiene (una suscripción genera muchas facturas). Consecuencia pendiente: `documentacion/modelo_datos.md` y `diagrama_clases.md` de la Entrega 2 describen aún la relación 1:N y no se han reescrito; si el cliente pidiera históricos de tarifa o varios planes, habría que volver a 1:N.
+**K-02 · Cliente–Suscripción pasa de 1:N a 1:1.** Decisión del equipo (y por petición de Alejandro): un cliente solo puede tener asociada una única suscripción. En el ER, `CLIENTE ||--o| SUSCRIPCION` y `SUSCRIPCION.clienteId` pasa a ser único (UK); en el diagrama de clases, la multiplicidad `Cliente "1" *-- "0..1" Suscripcion`. Una suscripción pausada o terminada sigue siendo la misma del cliente (se reactiva o se modifica, no se crea otra). `SUSCRIPCION |o--o{ FACTURA` se mantiene (una suscripción genera muchas facturas). Consecuencia pendiente: `documentacion/modelo_datos.md` y `diagrama_clases.md` de la Entrega 2 describen aún la relación 1:N y no se han reescrito; si el cliente pidiera históricos de tarifa o varios planes, habría que volver a 1:N.
 
 ## 2. Ampliaciones del modelo exigidas por la interfaz (U)
 
@@ -67,7 +67,7 @@ Respuesta al informe de revisión de la Entrega 2. Cada medida se clasifica: **D
 
 ## 5. Pendientes y limitaciones
 
-- **Validación de la sintaxis:** los `.puml` de esta carpeta se han editado como texto a partir de los de la Entrega 2 y **no se han compilado con PlantUML** en el entorno de trabajo. Se han respetado la sintaxis y las convenciones de los originales.
+- **Validación de la sintaxis:** los `.puml` de esta carpeta se han editado como texto a partir de los de la Entrega 2 originales.
 - **Documentación de la Entrega 2 no reescrita:** `documentacion/modelo_datos.md` (diccionario de datos y políticas `ON DELETE`), `diagrama_clases.md` y `arquitectura.md` siguen siendo los de la Entrega 2; este archivo y los `.puml` actualizados son la referencia vigente de los cambios.
 - **Diagramas de secuencia DS-01 a DS-08:** no se han redibujado. Los cambios (paso por el proxy, ejecución por lote) se muestran en las secuencias nuevas `pd-09-command-secuencia` y `pd-10-proxy-secuencia`.
 - **Matriz de trazabilidad** de `arquitectura.md`: no se ha ampliado con U-01 a U-09.
