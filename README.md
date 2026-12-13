@@ -40,7 +40,8 @@ El proyecto se divide en tres entregas iterativas, gestionadas mediante una adap
 │   ├── implementacion/           Prototipo funcional (FastAPI + SQLite + interfaz web) con 70 pruebas
 │   └── informe-final/            entrega3.md y entrega3.pdf (informe consolidado)
 ├── informe-final/
-│   └── entrega2.pdf              Informe consolidado de la Entrega 2
+│   ├── entrega2.pdf              Informe consolidado de la Entrega 2
+│   └── entrega3.pdf              Informe consolidado de la Entrega 3 (copia de entrega3/informe-final/entrega3.pdf)
 ├── .gitignore
 └── README.md
 ```
@@ -51,7 +52,7 @@ El proyecto se divide en tres entregas iterativas, gestionadas mediante una adap
 |---|---|---|
 | 1 | Requisitos, casos de uso e informe Scrum | [`entrega1-actualizada/`](entrega1-actualizada/) |
 | 2 | Modelo de datos, clases, arquitectura, secuencias e informe | [`entrega2/`](entrega2/), [`informe-final/entrega2.pdf`](informe-final/entrega2.pdf) |
-| 3 | Interfaz (23 pantallas + 2 móviles), 10 patrones de diseño, manual de usuario, informe Scrum, cambios sobre la Entrega 2 y prototipo funcional | [`entrega3/`](entrega3/README.md), [`entrega3/informe-final/entrega3.pdf`](entrega3/informe-final/entrega3.pdf) |
+| 3 | Interfaz (23 pantallas + 2 móviles), 10 patrones de diseño, manual de usuario, informe Scrum, cambios sobre la Entrega 2 y prototipo funcional | [`entrega3/`](entrega3/README.md), [`informe-final/entrega3.pdf`](informe-final/entrega3.pdf) |
 
 ## ▶️ Probar el prototipo (Entrega 3)
 
