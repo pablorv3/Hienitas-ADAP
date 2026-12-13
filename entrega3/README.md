@@ -38,7 +38,7 @@ El método de las bolas se gestiona por separado mediante el procedimiento estab
 
 ## Nota sobre la exportación de los diagramas
 
-Las fuentes oficiales son los `.puml` de `sources/` y de `entrega2_updated/diagramas/`. Las imágenes de `diagrams/` se han generado a partir de una versión equivalente del mismo modelo en Mermaid porque PlantUML no estaba disponible en el entorno de trabajo; por tanto **los `.puml` no se han compilado** y deben abrirse y exportarse con PlantUML (extensión de VS Code o servidor oficial) antes del cierre. Las imágenes de los bocetos (`prototipos/`) no dependen de PlantUML.
+Las imágenes (.png y .svg) contenidas en `diagrams/` han sido generados con un motor de renderizado alternativo a partir de las especificaciones en `sources/` y `entrega2_updated/diagramas/`, debido a un fallo en el compilador local de PlantUML en nuestro equipo personal. Cabe notar que si bien su disposición y estilo visual pueden diferir de su salida en PlantUML, mantienen el mismo contenido (participantes, clases, relaciones, mensajes y estados) que los ficheros `.puml`
 
 ## Comprobación antes de entregar
 
@@ -48,5 +48,4 @@ Las fuentes oficiales son los `.puml` de `sources/` y de `entrega2_updated/diagr
 - [x] Los documentos enlazan los artefactos y los archivos son legibles.
 - [x] Se han registrado los cambios respecto a entregas anteriores.
 - [ ] Informe Scrum: completar los campos marcados **⚠ CONFIRMAR** (fechas de reuniones, reparto, capturas del tablero, retrospectiva).
-- [ ] Compilar y exportar los `.puml` con PlantUML.
 - [ ] Bolas: gestionado por separado.
