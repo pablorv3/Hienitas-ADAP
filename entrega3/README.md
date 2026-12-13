@@ -3,7 +3,7 @@
 Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 
 **Equipo:** Hienitas — Pablo Ruiz Valdés (Scrum Master), Adrián Pérez Pacheco, Pedro Javier Ortega Fernández, Sergio Cañas Vegas, Jose Fernández Ocon y Sergio Maximiliano Rodríguez Donaire  
-**Fecha prevista:** 11/12/2026 · **Repositorio:** https://github.com/pablorv3/Hienitas-ADAP
+**Fecha prevista:** 14/12/2026 · **Repositorio:** https://github.com/pablorv3/Hienitas-ADAP
 
 ## Organización
 
