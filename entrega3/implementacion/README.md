@@ -2,7 +2,7 @@
 
 Aplicación web autocontenida de facturación y cobros internos: **FastAPI + Uvicorn** sirven la API (`/api/...`) y la interfaz estática en `/`; los datos viven en **SQLite** (`turbine.db`, se crea sola). Es un **prototipo académico**: pasarela de pago, correo y WhatsApp están **simulados**.
 
-## Arranque (3 comandos)
+## Arranque
 
 Requisitos: Python 3.11 o superior (probado con 3.13). La interfaz no necesita internet: el CSS de Tailwind va compilado en `static/css/tailwind.css` (para regenerarlo tras cambiar clases: `sh tools/build_css.sh`, requiere Node).
 
