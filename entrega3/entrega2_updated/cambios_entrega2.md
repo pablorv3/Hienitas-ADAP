@@ -1,6 +1,6 @@
 # Cambios respecto a la Entrega 2
 
-**Equipo:** Hienitas · **Entrega 3 (11/12/2026)** · Se compara `entrega2/` (27/11/2026) con los artefactos de esta carpeta.
+**Equipo:** Hienitas · **Entrega 3 (14/12/2026)** · Se compara `entrega2/` (27/11/2026) con los artefactos de esta carpeta.
 
 Los cambios realizados sobre la entrega 2 antes de meternos de lleno con la entrega 3, proceden de tres fuentes: una corrección de una incoherencia ya señalada (K), las ampliaciones del modelo que exige el diseño de la interfaz al contrastarlo con el modelo de la Entrega 2 (U) y los patrones nuevos (P).
 
