@@ -7,12 +7,12 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 
 ## Organización
 
-- `report/`: documentos Markdown y sus PDF (el PDF del informe Scrum es obligatorio, §4.6 de la guía).
+- `report/`: documentos Markdown y sus PDF.
 - `diagrams/`: diagramas exportados (PNG y SVG) de navegación y patrones.
 - `sources/`: fuentes PlantUML (`.puml`) de esos diagramas.
-- `prototipos/`: bocetos exportados (PNG y SVG), su generador (`bocetos_lib.py`, `pantallas_*.py`, `generar_bocetos.py`) y [`README`](prototipos/README.md) con el índice.
+- `prototipos/`: bocetos exportados (PNG y SVG) y [`README`](prototipos/README.md) con el índice.
 - `entrega2_updated/`: modelo ER, diagrama de clases y arquitectura actualizados y [`cambios_entrega2.md`](entrega2_updated/cambios_entrega2.md).
-- `informe-final/`: informe consolidado (el PDF también está en `../informe-final/entrega3.pdf`, junto al de la Entrega 2) de la entrega (`entrega3.md` y `entrega3.pdf`; `entrega3_outdated.pdf` es la versión anterior).
+- `informe-final/`: informe consolidado (el PDF también está en `../informe-final/entrega3.pdf`, junto al de la Entrega 2) de la entrega (`entrega3.md` y `entrega3.pdf`).
 - `implementacion/`: prototipo funcional con IA (API FastAPI, interfaz web por roles UI-01..UI-23, SQLite con datos de demostración, patrones PD-01..PD-10, PDF de factura) y 70 pruebas. Instrucciones de arranque en [`implementacion/README.md`](implementacion/README.md) y alcance en [`ImplementacionOpcional.md`](report/ImplementacionOpcional.md).
 
 ## Documentos
